@@ -1,4 +1,5 @@
 import { HeaderSketch } from './HeaderSketch.jsx'
+import { AbstractBanner } from './AbstractArt.jsx'
 import { useId } from 'react'
 /* ------------------------------------------------------------------
    Eco line-art doodle library
@@ -1315,12 +1316,20 @@ const STRIPS = {
   },
 }
 
-export function TopArt({ variant = 'home', className = 'h-28 w-full md:h-36' }) {
-  /* A drawn scene replaces the stock nature photo: the photos read as
-     generic and repeated the old banner on every view. */
+export function TopArt({ variant = 'home', className = 'h-24 w-full md:h-32' }) {
+  /* Home keeps the people-on-hills sketch the client approved. Other views
+     take the same drawn language but a different subject: mountains, water,
+     the Earth, or rock strata, so no section repeats another's picture. */
+  if (variant === 'home') {
+    return (
+      <div className={`relative overflow-hidden bg-paper ${className}`}>
+        <HeaderSketch variant="home" className="h-full w-full" />
+      </div>
+    )
+  }
   return (
     <div className={`relative overflow-hidden bg-paper ${className}`}>
-      <HeaderSketch variant={STRIPS[variant] ? variant : 'home'} className="h-full w-full" />
+      <AbstractBanner variant={variant} className="h-full w-full" />
     </div>
   )
 }

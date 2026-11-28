@@ -4,8 +4,8 @@ import { Btn, Chapter, Chip, Pill, Meter, LangNotice } from '../components/ui.js
 import { learnTopics, learnCategories, facts, quizQuestions, videos } from '../data/content.js'
 import { useT, useC } from '../i18n.jsx'
 import { factsPool } from '../data/factpool.js'
-import { TopicSketch } from '../components/TopicSketch.jsx'
-import { explainerRounds } from '../data/explainerLibrary.js'
+import { AbstractArt } from '../components/AbstractArt.jsx'
+import { knowledgeRounds } from '../data/knowledgeLibrary.js'
 import { QUIZ_BONUS } from '../hooks/useProgress.js'
 
 
@@ -176,7 +176,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
   const [cat, setCat] = useState('All')
   const [run, setRun] = useState(0)
   const [explainerRound, setExplainerRound] = useState(0)
-  const topicBank = [learnTopics, ...explainerRounds][explainerRound]
+  const topicBank = [learnTopics, ...knowledgeRounds][explainerRound]
   const list = useMemo(() => (cat === 'All' ? topicBank : topicBank.filter((topic) => topic.category === cat)), [cat, topicBank])
   const [factDeck, setFactDeck] = useState(() => [...originalFacts, ...shuffled(extraFacts)])
   const [factRound, setFactRound] = useState(0)
@@ -187,7 +187,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
     } else setFactRound(n => n + 1)
   }
   const openFreshContent = () => {
-    setExplainerRound(round => (round + 1) % (explainerRounds.length + 1))
+    setExplainerRound(round => (round + 1) % (knowledgeRounds.length + 1))
     setCat('All')
     requestAnimationFrame(() => {
       const section = document.getElementById('learn-explainers')
@@ -350,7 +350,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
           {shownFacts.map((f, n) => (
             <div key={f.text} className={`rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-blush', 'bg-mint-tint', 'bg-sky-tint', 'bg-lilac'][n % 4]}`}>
               <div className="fact-sketch">
-                <TopicSketch name={f.sketch || 'nature'} className="h-full w-full" />
+                <AbstractArt seed={f.text} theme={f.sketch || 'forest'} className="h-full w-full" />
               </div>
               <p className="mt-1.5 text-[0.8125rem] leading-snug text-ink-soft">{c(f.translationKey, f.text)}</p>
             </div>

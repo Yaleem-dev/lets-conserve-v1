@@ -4,7 +4,7 @@ import EcoCreaturesQuiz from '../components/EcoCreaturesQuiz.jsx'
 import { ElNinoTeaser } from './ElNino.jsx'
 import { NewsTeaser } from './News.jsx'
 import { HeaderSketch } from '../components/HeaderSketch.jsx'
-import { TopicSketch } from '../components/TopicSketch.jsx'
+import { AbstractArt } from '../components/AbstractArt.jsx'
 import SaveProgress from '../components/SaveProgress.jsx'
 import { factsPool } from '../data/factpool.js'
 import { Btn, Chapter, Chip, LangNotice } from '../components/ui.jsx'
@@ -240,7 +240,7 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
               className={`rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-blush', 'bg-mint-tint', 'bg-sky-tint', 'bg-lilac'][i % 4]}`}
             >
               <div className="fact-sketch">
-                <TopicSketch name={f.sketch || 'nature'} className="h-full w-full" />
+                <AbstractArt seed={f.text} theme={f.sketch || 'forest'} className="h-full w-full" />
               </div>
               <p className="mt-1.5 text-[0.8125rem] font-semibold leading-snug text-ink-soft">{c(`factpool.${factsPool.indexOf(f)}`, f.text)}</p>
             </div>

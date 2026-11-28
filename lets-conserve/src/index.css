@@ -287,10 +287,12 @@
    crisp and stops it stretching across the card. */
 .fact-sketch {
   display: block;
-  height: 6rem;
+  height: 6.5rem;
   width: 100%;
-  padding: 0.3rem;
+  overflow: hidden;
+  border: 1.5px solid var(--color-ink);
   border-radius: 12px;
   background: var(--color-paper);
   contain: layout paint;
 }
+.fact-sketch svg { height: 100%; width: 100%; display: block; }

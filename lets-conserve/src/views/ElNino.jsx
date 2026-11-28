@@ -88,8 +88,8 @@ export default function ElNino({ go }) {
           </div>
           <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
             <span className="text-[0.8125rem] font-bold text-ink-soft">
-              {t('elnino.videoTitle')}
-              <span className="font-normal text-slate"> &middot; {t('elnino.videoSource')}</span>
+              NOAA SciJinks
+              <span className="font-normal text-slate"> &middot; YouTube</span>
             </span>
             <a
               href="https://www.youtube.com/watch?v=57S0Rw9L_hw"
@@ -97,7 +97,7 @@ export default function ElNino({ go }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep underline underline-offset-4"
             >
-              {t('elnino.videoOpen')}
+              <span className="sr-only">YouTube</span>
               <Icon name="external" className="h-3 w-3" />
             </a>
           </figcaption>

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { learnTopics, resources } from '../src/data/content.js'
-import { explainerRounds } from '../src/data/explainerLibrary.js'
+import { knowledgeRounds } from '../src/data/knowledgeLibrary.js'
 import { WEATHER } from '../src/i18n/ui/weather.js'
 
-const topics = [learnTopics, ...explainerRounds].flat()
-assert.equal(topics.length, 28)
-assert.equal(new Set(topics.map(t => t.id)).size, 28)
-for (const round of explainerRounds) {
+const topics = [learnTopics, ...knowledgeRounds].flat()
+assert.equal(topics.length, 21)
+assert.equal(new Set(topics.map(t => t.id)).size, 21)
+for (const round of knowledgeRounds) {
   assert.equal(round.length, 7)
   for (const topic of round) {
     assert.ok(topic.title && topic.lede && topic.fact && topic.points.length >= 3)
@@ -52,4 +52,9 @@ for (const [ink, bg] of [['3f2202','f2a63c'],['ffffff','c92335'],['741725','ffe5
   assert.ok(contrast >= 4.5, `${ink} on ${bg}: ${contrast}`)
   console.log(`AA contrast: #${ink} on #${bg}: ${contrast.toFixed(2)}:1`)
 }
-console.log('PASS: 28 unique explainers; sources and existing art; global temperature and US heat-impact resources; new quiz banner and search label.')
+/* The refresh button must not hand the reader the same ENSO story again. */
+for (const topic of knowledgeRounds.flat()) {
+  const blob = `${topic.title} ${topic.lede} ${topic.fact} ${topic.points.join(' ')}`
+  assert.doesNotMatch(blob, /El Ni\u00f1o|El Nino|ENSO|La Ni\u00f1a/, `refresh bank must stay free of El Nino: ${topic.id}`)
+}
+console.log('PASS: 21 unique explainers; sources and existing art; global temperature and US heat-impact resources; new quiz banner and search label.')
