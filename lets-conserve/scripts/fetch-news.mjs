@@ -28,6 +28,9 @@ const clean = (s = '') =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&hellip;/g, '…')
+    .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&[a-z]+;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 
@@ -57,9 +60,12 @@ async function ogImage(link) {
     if (!res.ok) return ''
     const html = await res.text()
     const m =
-      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
-      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)
-    let img = m ? m[1] : ''
+      html.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+      html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+itemprop=["']image["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/i)
+    let img = m ? m[1].replace(/\\\//g, '/') : ''
     if (img.startsWith('//')) img = `https:${img}`
     return /^https?:\/\//.test(img) ? img : ''
   } catch {
