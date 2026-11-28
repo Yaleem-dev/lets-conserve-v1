@@ -1,0 +1,34 @@
+name: Refresh daily news
+
+on:
+  schedule:
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch five current environment stories
+        run: node scripts/fetch-news.mjs
+
+      - name: Commit when the feed has changed
+        run: |
+          if git diff --quiet -- public/news.json; then
+            echo "No new stories today."
+            exit 0
+          fi
+          git config user.name "lets-conserve-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/news.json
+          git commit -m "Refresh daily environment news"
+          git push

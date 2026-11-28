@@ -4,6 +4,7 @@ import { Btn, Chapter, Chip, Pill, Meter, LangNotice } from '../components/ui.js
 import { learnTopics, learnCategories, facts, quizQuestions, videos } from '../data/content.js'
 import { useT, useC } from '../i18n.jsx'
 import { factsPool } from '../data/factpool.js'
+import { TopicSketch } from '../components/TopicSketch.jsx'
 import { explainerRounds } from '../data/explainerLibrary.js'
 import { QUIZ_BONUS } from '../hooks/useProgress.js'
 
@@ -348,15 +349,9 @@ export default function Learn({ quiz, recordQuiz, go }) {
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {shownFacts.map((f, n) => (
             <div key={f.text} className={`rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-blush', 'bg-mint-tint', 'bg-sky-tint', 'bg-lilac'][n % 4]}`}>
-              <img
-                src={f.img}
-                alt={f.alt}
-                loading="lazy"
-                decoding="async"
-                width="760"
-                height="507"
-                className="h-24 w-full rounded-[12px] object-cover"
-              />
+              <div className="fact-sketch">
+                <TopicSketch name={f.sketch || 'nature'} className="h-full w-full" />
+              </div>
               <p className="mt-1.5 text-[0.8125rem] leading-snug text-ink-soft">{c(f.translationKey, f.text)}</p>
             </div>
           ))}

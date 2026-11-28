@@ -282,3 +282,15 @@
   .fill-mintflat { background-color: #9fdcbb; }
   .fill-clay { background-color: #e8a98f; }
 }
+
+/* Drawn thumbnails on the knowledge cards: a bounded box keeps the doodle
+   crisp and stops it stretching across the card. */
+.fact-sketch {
+  display: block;
+  height: 6rem;
+  width: 100%;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: var(--color-paper);
+  contain: layout paint;
+}

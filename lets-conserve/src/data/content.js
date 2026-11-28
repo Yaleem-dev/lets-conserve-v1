@@ -19,11 +19,12 @@ export const learnTopics = [
     art: 'climate',
     lede: 'Burning fuel traps heat.',
     points: [
-      'Global emissions hit a record 57.1 GtCO2e in 2023.',
-      'Every region is warming, from Nairobi to Osaka.',
-      'The smallest cuts still add up.',
+      'The air held 422.8 parts per million of carbon dioxide in 2024, the highest in the modern record.',
+      'The ocean has taken up more than 90 percent of the extra heat trapped so far.',
+      'Carbon dioxide stays in the air for centuries, so today\u2019s emissions outlive the people who release them.',
     ],
-    fact: 'Nations would need to cut 42 percent of emissions by 2030 to hold 1.5C.',
+    fact: 'Methane traps far more heat per molecule but clears in decades, so cutting it slows warming fastest.',
+    source: 'https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide',
   },
   {
     id: 'biodiversity',
@@ -84,11 +85,12 @@ export const learnTopics = [
     art: 'water',
     lede: 'Every river ends up here.',
     points: [
-      'The ocean covers 71 percent of the planet.',
-      'It absorbs most of the extra heat we trap.',
-      'Warm water bleaches coral from Fiji to Florida.',
+      'The ocean covers about 71 percent of the planet and has absorbed more than 90 percent of the heat trapped since 1970.',
+      'At least half of the oxygen in the air is made in the sea, mostly by drifting plankton.',
+      'Coral reefs cover under 1 percent of the sea floor yet shelter about a quarter of all marine species.',
     ],
-    fact: 'Coral reefs host a quarter of marine species on a sliver of the sea floor.',
+    fact: 'Seawater is about 30 percent more acidic than before the industrial revolution, which eats into the shells small sea animals build.',
+    source: 'https://science.nasa.gov/earth/explore/the-ocean-and-climate-change/',
   },
   {
     id: 'geography',
@@ -222,6 +224,54 @@ export const quizQuestions = [
     options: ['Heating and runoff', 'Parking', 'Noise from planes'],
     answer: 0,
     why: 'Soil and plants cool the roof and slow rainwater down.',
+  },
+  {
+    q: 'Which share of the trapped extra heat has the ocean absorbed?',
+    options: ['About 30 percent', 'About 60 percent', 'More than 90 percent'],
+    answer: 2,
+    why: 'NASA and NOAA both put ocean heat uptake above 90 percent since 1970.',
+  },
+  {
+    q: 'Where is at least half of the oxygen in the air made?',
+    options: ['Tropical rainforests', 'Plankton in the ocean', 'Grasslands'],
+    answer: 1,
+    why: 'Marine plankton photosynthesise on a vast scale.',
+  },
+  {
+    q: 'How much of the sea floor do coral reefs cover?',
+    options: ['Under 1 percent', 'About 10 percent', 'About 25 percent'],
+    answer: 0,
+    why: 'They shelter about a quarter of marine species on a sliver of the sea floor.',
+  },
+  {
+    q: 'How much more acidic is seawater than before the industrial revolution?',
+    options: ['About 5 percent', 'About 30 percent', 'About 300 percent'],
+    answer: 1,
+    why: 'The ocean absorbs carbon dioxide, which pushes its pH down.',
+  },
+  {
+    q: 'Recycling aluminium saves roughly how much of the energy used to make new metal?',
+    options: ['25 percent', '50 percent', '95 percent'],
+    answer: 2,
+    why: 'Remelting scrap takes a fraction of the electricity smelting ore needs.',
+  },
+  {
+    q: 'How deep must fast-moving floodwater be to knock an adult down?',
+    options: ['Six inches', 'Three feet', 'Six feet'],
+    answer: 0,
+    why: 'Six inches of fast water can move a person; a foot can float most cars.',
+  },
+  {
+    q: 'How much of the food grown worldwide is lost or wasted?',
+    options: ['One tenth', 'One third', 'Half'],
+    answer: 1,
+    why: 'The FAO estimates roughly 1.3 billion tonnes a year.',
+  },
+  {
+    q: 'Global atmospheric carbon dioxide reached about what level by 2024?',
+    options: ['350 ppm', '423 ppm', '600 ppm'],
+    answer: 1,
+    why: 'NOAA\u2019s global average for 2024 was 422.8 ppm.',
   },
 ]
 

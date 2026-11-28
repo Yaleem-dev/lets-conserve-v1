@@ -1,3 +1,4 @@
+import { HeaderSketch } from './HeaderSketch.jsx'
 import { useId } from 'react'
 /* ------------------------------------------------------------------
    Eco line-art doodle library
@@ -1314,19 +1315,12 @@ const STRIPS = {
   },
 }
 
-export function TopArt({ variant = 'home', className = 'h-20 w-full md:h-28' }) {
-  const s = STRIPS[variant] || STRIPS.home
+export function TopArt({ variant = 'home', className = 'h-28 w-full md:h-36' }) {
+  /* A drawn scene replaces the stock nature photo: the photos read as
+     generic and repeated the old banner on every view. */
   return (
-    <div className={`relative overflow-hidden bg-leaf-3 ${className}`}>
-      <img
-        src={s.src}
-        alt={s.alt}
-        width="1200"
-        height="260"
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+    <div className={`relative overflow-hidden bg-paper ${className}`}>
+      <HeaderSketch variant={STRIPS[variant] ? variant : 'home'} className="h-full w-full" />
     </div>
   )
 }

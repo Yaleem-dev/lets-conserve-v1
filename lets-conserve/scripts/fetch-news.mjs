@@ -1,0 +1,136 @@
+/* Pull five current environment stories from newsroom RSS feeds and write
+ * public/news.json. Run by .github/workflows/daily-news.yml every morning,
+ * so the app never ships a stale hardcoded headline.
+ *
+ * Only feeds that answer a plain server request are listed; several large
+ * outlets (BBC, Guardian, Mongabay) return 403 to datacentre IPs.
+ */
+import fs from 'node:fs/promises'
+
+const FEEDS = [
+  { source: 'Inside Climate News', url: 'https://insideclimatenews.org/feed/' },
+  { source: 'Carbon Brief', url: 'https://www.carbonbrief.org/feed/' },
+  { source: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/earth_climate.xml', base: 'https://www.sciencedaily.com' },
+  { source: 'Phys.org', url: 'https://phys.org/rss-feed/earth-news/environment/' },
+  { source: 'Nature Climate Change', url: 'https://www.nature.com/nclimate.rss' },
+]
+
+const UA = 'Mozilla/5.0 (compatible; LetsConserveNews/1.0; +https://lets-conserve.vercel.app)'
+
+const clean = (s = '') =>
+  s
+    .replace(/<!\[CDATA\[|\]\]>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&hellip;/g, '…')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+function pick(block, tag) {
+  const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'))
+  return m ? clean(m[1]) : ''
+}
+
+function attr(block, tag, name) {
+  const m = block.match(new RegExp(`<${tag}[^>]*\\b${name}=["']([^"']+)["']`, 'i'))
+  return m ? m[1] : ''
+}
+
+function feedImage(block) {
+  const media = attr(block, 'media:content', 'url') || attr(block, 'media:thumbnail', 'url')
+  if (media) return media
+  const enc = block.match(/<enclosure[^>]*url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i)
+  if (enc) return enc[1]
+  const inline = block.match(/<img[^>]+src=["']([^"']+)["']/i)
+  if (inline) return inline[1]
+  return ''
+}
+
+async function ogImage(link) {
+  try {
+    const res = await fetch(link, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(9000) })
+    if (!res.ok) return ''
+    const html = await res.text()
+    const m =
+      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)
+    let img = m ? m[1] : ''
+    if (img.startsWith('//')) img = `https:${img}`
+    return /^https?:\/\//.test(img) ? img : ''
+  } catch {
+    return ''
+  }
+}
+
+async function readFeed(feed) {
+  try {
+    const res = await fetch(feed.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(12000) })
+    if (!res.ok) {
+      console.warn(`skip ${feed.source}: HTTP ${res.status}`)
+      return []
+    }
+    const xml = await res.text()
+    const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || []
+    return blocks.slice(0, 6).map((block) => {
+      const title = pick(block, 'title')
+      let link = pick(block, 'link') || attr(block, 'link', 'href')
+      if (link.startsWith('/') && feed.base) link = feed.base + link
+      const date = pick(block, 'pubDate') || pick(block, 'dc:date')
+      const summary = pick(block, 'description').slice(0, 220)
+      return { source: feed.source, title, link, date, summary, image: feedImage(block), credit: '' }
+    })
+  } catch (error) {
+    console.warn(`skip ${feed.source}: ${error.message}`)
+    return []
+  }
+}
+
+const all = []
+for (const feed of FEEDS) all.push(...(await readFeed(feed)))
+
+const seen = new Set()
+const clean_items = all.filter((n) => {
+  if (!n.title || !n.link || !/^https?:\/\//.test(n.link)) return false
+  /* A feed can emit its own channel URL as an item; that lands the reader on
+     an RSS file instead of a story, so drop it. */
+  if (/\/rss|feeds\.|feedburner|\.xml$/i.test(n.link)) return false
+  if (/^https?:\/\/feeds\./i.test(n.link)) return false
+  const key = n.title.toLowerCase().slice(0, 60)
+  if (seen.has(key)) return false
+  seen.add(key)
+  return true
+})
+
+clean_items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+
+/* One story per newsroom first, then fill up to five from whatever is left. */
+const picked = []
+for (const n of clean_items) {
+  if (picked.length >= 5) break
+  if (!picked.some((p) => p.source === n.source)) picked.push(n)
+}
+for (const n of clean_items) {
+  if (picked.length >= 5) break
+  if (!picked.includes(n)) picked.push(n)
+}
+
+for (const n of picked) {
+  if (!n.image) n.image = await ogImage(n.link)
+  if (n.image) n.credit = `Image: ${n.source}`
+  n.date = n.date ? new Date(n.date).toISOString() : ''
+}
+
+const payload = {
+  updated: new Date().toISOString(),
+  items: picked.map(({ source, title, link, date, summary, image, credit }) => ({ source, title, link, date, summary, image, credit })),
+}
+
+await fs.mkdir('public', { recursive: true })
+await fs.writeFile('public/news.json', `${JSON.stringify(payload, null, 2)}\n`)
+console.log(`wrote public/news.json with ${payload.items.length} stories`)
+for (const n of payload.items) console.log(`- ${n.source}: ${n.title.slice(0, 70)}${n.image ? '' : ' (no image)'}`)

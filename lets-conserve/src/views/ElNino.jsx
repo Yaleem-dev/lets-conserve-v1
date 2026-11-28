@@ -74,6 +74,35 @@ export default function ElNino({ go }) {
             <WeatherSketch />
           </div>
         </div>
+                <figure className="weather-panel mt-3 overflow-hidden rounded-[18px] border-[1.5px] border-line bg-paper">
+          <div className="relative aspect-video w-full">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/57S0Rw9L_hw?rel=0&modestbranding=1&playsinline=1"
+              title="What is El Nino? NOAA SciJinks"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          </div>
+          <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <span className="text-[0.8125rem] font-bold text-ink-soft">
+              {t('elnino.videoTitle')}
+              <span className="font-normal text-slate"> &middot; {t('elnino.videoSource')}</span>
+            </span>
+            <a
+              href="https://www.youtube.com/watch?v=57S0Rw9L_hw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep underline underline-offset-4"
+            >
+              {t('elnino.videoOpen')}
+              <Icon name="external" className="h-3 w-3" />
+            </a>
+          </figcaption>
+        </figure>
+
         <aside className="weather-panel mt-3 rounded-2xl border border-alert bg-alert-tint p-4" role="note">
           <h2 className="text-sm font-bold text-alert-ink">{t('elnino.notForecast')}</h2>
           <p className="mt-1 text-sm text-alert-ink">{t('elnino.caution')}</p>

@@ -2,6 +2,10 @@ import { useMemo, useState } from 'react'
 import { Art, Doodle, Icon, HeroArt, TopArt } from '../components/StickmanArt.jsx'
 import EcoCreaturesQuiz from '../components/EcoCreaturesQuiz.jsx'
 import { ElNinoTeaser } from './ElNino.jsx'
+import { NewsTeaser } from './News.jsx'
+import { HeaderSketch } from '../components/HeaderSketch.jsx'
+import { TopicSketch } from '../components/TopicSketch.jsx'
+import SaveProgress from '../components/SaveProgress.jsx'
 import { factsPool } from '../data/factpool.js'
 import { Btn, Chapter, Chip, LangNotice } from '../components/ui.jsx'
 import { organizations, resources } from '../data/content.js'
@@ -71,8 +75,8 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
     <div className="route-view">
       {/* ---------------------------- HERO ---------------------------- */}
       <section className="shell pt-4 md:pt-6">
-        <div className="overflow-hidden rounded-[22px] border-[1.5px] border-line">
-          <TopArt variant="home" />
+        <div className="overflow-hidden rounded-[22px] border-[1.5px] border-line bg-paper">
+          <HeaderSketch variant="home" className="h-28 w-full sm:h-36 md:h-44" />
         </div>
       </section>
 
@@ -157,6 +161,7 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
         <EcoCreaturesQuiz />
       </section>
       <ElNinoTeaser go={go} />
+      <NewsTeaser go={go} />
 
       {/* -------------------------- ENTRY CARDS ---------------------- */}
       <section className="shell mt-4 pb-7">
@@ -234,20 +239,16 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
               key={f.text}
               className={`rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-blush', 'bg-mint-tint', 'bg-sky-tint', 'bg-lilac'][i % 4]}`}
             >
-              <img
-                src={f.img}
-                alt={f.alt}
-                loading="lazy"
-                decoding="async"
-                width="760"
-                height="507"
-                className="h-24 w-full rounded-[12px] object-cover"
-              />
+              <div className="fact-sketch">
+                <TopicSketch name={f.sketch || 'nature'} className="h-full w-full" />
+              </div>
               <p className="mt-1.5 text-[0.8125rem] font-semibold leading-snug text-ink-soft">{c(`factpool.${factsPool.indexOf(f)}`, f.text)}</p>
             </div>
           ))}
         </div>
       </section>
+
+      <SaveProgress />
 
       {/* ---------------------------- SUPPORT ------------------------- */}
       <section className="shell pb-10">
