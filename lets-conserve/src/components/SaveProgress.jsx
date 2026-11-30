@@ -7,6 +7,9 @@ import { useT } from '../i18n.jsx'
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_dqkhq4h'
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_4yhrb2k'
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'b0xqMbo2BicQvXDBG'
+/* Optional: a Google Apps Script web app that appends the row to a Sheet.
+   Set VITE_SHEETS_WEBHOOK to switch the spreadsheet on. */
+const SHEETS_WEBHOOK = import.meta.env.VITE_SHEETS_WEBHOOK || ''
 const SAVED_KEY = 'lc_saved_email'
 const VALID = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -35,6 +38,16 @@ export default function SaveProgress({ compact = false }) {
     if (!VALID.test(address) || !consent || state === 'sending') return
     setState('sending')
     try {
+      if (SHEETS_WEBHOOK) {
+        /* Fire and forget: the Sheet is the tracking copy, EmailJS is the
+           notification. A Sheet hiccup must not block the confirmation. */
+        fetch(SHEETS_WEBHOOK, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ user_email: address, timestamp: new Date().toLocaleString(), source: 'lets-conserve' }),
+        }).catch(() => {})
+      }
       await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,

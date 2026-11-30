@@ -3,8 +3,9 @@ import { Btn, Chapter } from './ui.jsx'
 import { Icon } from './StickmanArt.jsx'
 import { useT } from '../i18n.jsx'
 
-/* A small, local-only diary. Nothing leaves the browser: entries live in
-   localStorage so the section keeps working offline and without an account. */
+/* An open, local-only journal. Nothing leaves the browser: entries live in
+   localStorage so the section works offline and without an account.
+   The page is deliberately empty; prompts only appear when asked for. */
 const KEY = 'lc:diary:v1'
 const THEME_KEY = 'lc:diary:theme:v1'
 
@@ -21,6 +22,7 @@ export const COLORS = [
 ]
 
 const FREE = COLORS.filter((c) => c.free).map((c) => c.id)
+const PROMPTS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']
 
 function readEntries() {
   try {
@@ -49,8 +51,8 @@ export default function Diary() {
   const t = useT()
   const [entries, setEntries] = useState(readEntries)
   const [theme, setTheme] = useState(readTheme)
-  const [draftQ, setDraftQ] = useState('')
-  const [draftA, setDraftA] = useState('')
+  const [draft, setDraft] = useState('')
+  const [showPrompts, setShowPrompts] = useState(false)
   const [unlocked, setUnlocked] = useState(FREE)
 
   const palette = useMemo(() => COLORS, [])
@@ -74,13 +76,9 @@ export default function Diary() {
 
   const add = (event) => {
     event.preventDefault()
-    if (!draftQ.trim() && !draftA.trim()) return
-    setEntries([
-      { id: `${Date.now()}`, at: new Date().toISOString(), q: draftQ.trim(), a: draftA.trim(), color: theme.color },
-      ...entries,
-    ])
-    setDraftQ('')
-    setDraftA('')
+    if (!draft.trim()) return
+    setEntries([{ id: `${Date.now()}`, at: new Date().toISOString(), text: draft.trim(), color: theme.color }, ...entries])
+    setDraft('')
   }
 
   const remove = (id) => setEntries(entries.filter((e) => e.id !== id))
@@ -91,7 +89,7 @@ export default function Diary() {
         <div>
           <Chapter>{t('diary.kicker')}</Chapter>
           <h2 id="diary-title" className="mt-1 text-xl">
-            {theme.title || t('diary.title')}
+            {theme.title || t('diary.headline')}
           </h2>
           <p className="mt-1 max-w-lg text-[0.875rem] leading-snug text-slate">{t('diary.lede')}</p>
         </div>
@@ -116,36 +114,32 @@ export default function Diary() {
 
       <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col gap-3">
-          <blockquote className="rounded-[18px] border-[1.5px] border-line bg-gold-tint p-4">
-            <p className="text-[1.0625rem] font-bold leading-snug text-gold-deep">“{t('diary.quote')}”</p>
-            <footer className="mt-1 text-[0.75rem] font-semibold text-ink-soft">{t('diary.quoteBy')}</footer>
-          </blockquote>
-
           <form onSubmit={add} className="rounded-[18px] border-[1.5px] border-line p-4" style={{ background: tone.bg }}>
-            <label className="block text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: tone.ink }} htmlFor="diary-q">
-              {t('diary.promptQ')}
+            <label className="sr-only" htmlFor="diary-entry">
+              {t('diary.headline')}
             </label>
-            <input
-              id="diary-q"
-              value={draftQ}
-              onChange={(e) => setDraftQ(e.target.value)}
-              placeholder={t('diary.placeholderQ')}
-              className="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-paper/80 px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-leaf-edge"
+            <textarea
+              id="diary-entry"
+              rows={5}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={t('diary.open')}
+              className="w-full resize-y rounded-xl border-[1.5px] border-line bg-paper/85 px-3 py-2.5 text-[0.9375rem] leading-relaxed text-ink outline-none focus:border-leaf-edge"
             />
-            <label className="mt-3 block text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: tone.ink }} htmlFor="diary-a">
-              {t('diary.promptA')}
-            </label>
-            <input
-              id="diary-a"
-              value={draftA}
-              onChange={(e) => setDraftA(e.target.value)}
-              placeholder={t('diary.placeholderA')}
-              className="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-paper/80 px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-leaf-edge"
-            />
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
               <Btn type="submit" className="!px-4 !py-2 !text-[0.8125rem]">
                 {t('diary.save')}
               </Btn>
+              <button
+                type="button"
+                aria-expanded={showPrompts}
+                onClick={() => setShowPrompts(!showPrompts)}
+                className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line bg-paper px-3 py-1.5 text-[0.75rem] font-bold text-green-deep"
+              >
+                <Icon name={showPrompts ? 'close' : 'learn'} className="h-3.5 w-3.5" strokeWidth={2.4} />
+                {t('diary.promptToggle')}
+              </button>
               <button
                 type="button"
                 onClick={() => setUnlocked(COLORS.map((c) => c.id))}
@@ -155,8 +149,32 @@ export default function Diary() {
                 <Icon name="arrow" className="h-3 w-3" strokeWidth={2.4} />
               </button>
             </div>
+
+            {showPrompts && (
+              <div className="mt-2.5 rounded-xl border-[1.5px] border-dashed border-line bg-paper/70 p-2.5">
+                <p className="text-[0.6875rem] font-bold uppercase tracking-wide text-slate">{t('diary.promptsHint')}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {PROMPTS.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setDraft((prev) => (prev ? `${prev} ${t(`diary.${p}`)}` : t(`diary.${p}`)))}
+                      className="rounded-full border-[1.5px] border-line bg-panel px-2.5 py-1 text-left text-[0.75rem] font-semibold text-ink-soft hover:border-leaf-edge hover:bg-leaf-3"
+                    >
+                      {t(`diary.${p}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <p className="mt-2 text-[0.6875rem] leading-snug text-slate">{t('diary.colorsHint')}</p>
           </form>
+
+          <blockquote className="rounded-[18px] border-[1.5px] border-line bg-gold-tint p-4">
+            <p className="text-[1.0625rem] font-bold leading-snug text-gold-deep">“{t('diary.quote')}”</p>
+            <footer className="mt-1 text-[0.75rem] font-semibold text-ink-soft">{t('diary.quoteBy')}</footer>
+          </blockquote>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -183,8 +201,9 @@ export default function Diary() {
                     ×
                   </button>
                 </div>
-                {e.q && <p className="mt-1 text-[0.9375rem] font-bold leading-snug" style={{ color: c.ink }}>{e.q}</p>}
-                {e.a && <p className="mt-1 text-[0.875rem] leading-snug" style={{ color: c.ink }}>{e.a}</p>}
+                <p className="mt-1 whitespace-pre-line text-[0.875rem] leading-snug" style={{ color: c.ink }}>
+                  {e.text}
+                </p>
               </article>
             )
           })}

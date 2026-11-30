@@ -1316,7 +1316,7 @@ const STRIPS = {
   },
 }
 
-export function TopArt({ variant = 'home', className = 'h-24 w-full md:h-32' }) {
+export function TopArt({ variant = 'home', className = 'h-32 w-full sm:h-36 md:h-44' }) {
   /* Home keeps the people-on-hills sketch the client approved. Other views
      take the same drawn language but a different subject: mountains, water,
      the Earth, or rock strata, so no section repeats another's picture. */

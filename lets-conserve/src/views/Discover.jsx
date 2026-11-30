@@ -40,15 +40,6 @@ const BY_TOPIC = {
 
 const accent = (o) => BRAND[o.id] || BY_TOPIC[o.art] || { bar: '#5f9c33', tint: '#eef9dc', ink: '#1a5c3f' }
 
-const initials = (name) =>
-  name
-    .replace(/[^A-Za-z ]/g, '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-
 /* solid tone panels for the action guide cards */
 const GUIDE_TONE = {
   waste: 'fill-terra',
@@ -148,11 +139,9 @@ export default function Discover({ go }) {
                     <div className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[0.6875rem] font-bold tracking-[0.02em] uppercase"
-                        style={{ background: accent(o).tint, color: accent(o).ink }}
-                      >
-                        {initials(o.name)}
-                      </span>
+                        className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ background: accent(o).bar }}
+                      />
                       <h3 className="min-w-0 flex-1 text-[0.9375rem] leading-tight">{o.name}</h3>
                     </div>
                     <p className="mt-2 flex-1 text-[0.8125rem] leading-snug text-slate">{o.note}</p>

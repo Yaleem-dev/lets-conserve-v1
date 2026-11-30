@@ -256,14 +256,14 @@ const BANNER_FOR = {
   news: 'canyon',
 }
 
-export function AbstractBanner({ variant = 'ridge', className = 'h-24 w-full md:h-32' }) {
+export function AbstractBanner({ variant = 'ridge', className = 'h-32 w-full sm:h-36 md:h-44' }) {
   const key = BANNER_FOR[variant] || 'ridge'
   return (
     <svg
       viewBox="0 0 1000 300"
       role="img"
       aria-label="Abstract nature artwork"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMid slice"
       className={className}
       strokeLinejoin="round"
     >

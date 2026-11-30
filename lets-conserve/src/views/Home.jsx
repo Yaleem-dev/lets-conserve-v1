@@ -63,10 +63,10 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
 
   const featured = useMemo(
     () => [
-      { name: 'Sierra Club', region: 'United States', abbr: 'SC', block: 'bg-leaf-3', ink: 'text-green-deep' },
-      { name: 'The Wildlife Trusts', region: 'United Kingdom', abbr: 'WT', block: 'bg-gold-tint', ink: 'text-gold-deep' },
-      { name: 'Wildlife and Environment Society of South Africa (WESSA)', region: 'South Africa', abbr: 'WE', block: 'bg-sky-tint', ink: 'text-sky' },
-      { name: 'Nigerian Conservation Foundation (NCF)', region: 'Nigeria', abbr: 'NC', block: 'bg-blush', ink: 'text-rose' },
+      { name: 'Sierra Club', region: 'United States', dot: '#2f7d4f' },
+      { name: 'The Wildlife Trusts', region: 'United Kingdom', dot: '#b8862f' },
+      { name: 'Wildlife and Environment Society of South Africa (WESSA)', region: 'South Africa', dot: '#1d5fa8' },
+      { name: 'Nigerian Conservation Foundation (NCF)', region: 'Nigeria', dot: '#b8452f' },
     ],
     [],
   )
@@ -198,11 +198,9 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {featured.map((x, i) => (
-            <div key={x.name} className={`rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-leaf-3', 'bg-gold-tint', 'bg-mint-tint', 'bg-blush'][i]}`}>
-              <div className={`flex h-12 items-center justify-center rounded-[12px] ${x.block}`}>
-                <span className={`text-[0.9375rem] font-black tracking-[0.1em] ${x.ink}`}>{x.abbr}</span>
-              </div>
-              <p className="mt-1.5 line-clamp-2 text-[0.8125rem] font-bold leading-snug">{x.name}</p>
+            <div key={x.name} className={`flex flex-col rounded-[18px] border-[1.5px] border-line p-3.5 ${['bg-leaf-3', 'bg-gold-tint', 'bg-mint-tint', 'bg-blush'][i]}`}>
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: x.dot }} />
+              <p className="mt-2 line-clamp-3 text-[0.8125rem] font-bold leading-snug">{x.name}</p>
               <p className="text-[0.6875rem] font-semibold text-slate">{x.region}</p>
             </div>
           ))}

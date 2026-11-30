@@ -129,45 +129,47 @@ const CREATURES = {
   },
 }
 
+/* Plain, everyday questions. Each creature below is reachable, and no
+   prompt is about working in a team. */
 const PROMPTS = [
   {
-    q: 'A group chat needs a plan. You?',
+    q: 'Pick a place you would rather be right now.',
     options: [
-      { label: 'Hold it together and keep everyone steady', for: 'mangrove' },
-      { label: 'Watch first, then say the one thing missed', for: 'glowworm' },
-      { label: 'Check who else is affected before deciding', for: 'penguin' },
+      { label: 'A beach by the sea', for: 'turtle' },
+      { label: 'A mountain trail', for: 'leopard' },
+      { label: 'A garden full of flowers', for: 'bee' },
     ],
   },
   {
-    q: 'Pick the weekend you would actually enjoy.',
+    q: 'A small bug lands on your table.',
     options: [
-      { label: 'A long swim somewhere wild', for: 'turtle' },
-      { label: 'Sorting, fixing, tidying one small corner', for: 'bee' },
-      { label: 'A slow afternoon reading about something strange', for: 'flytrap' },
+      { label: 'Carry it outside', for: 'glowworm' },
+      { label: 'Take a photo of it', for: 'monarch' },
+      { label: 'Leave it alone', for: 'flytrap' },
     ],
   },
   {
-    q: 'Something goes wrong. Your first move?',
+    q: 'Pick a snack.',
     options: [
-      { label: 'Take charge and hand out the jobs', for: 'lion' },
-      { label: 'Move on instinct, decide later', for: 'monarch' },
-      { label: 'Protect the place before the people', for: 'mangrove' },
+      { label: 'Fresh fruit', for: 'gorilla' },
+      { label: 'Something from the sea', for: 'penguin' },
+      { label: 'Coconut water', for: 'mangrove' },
     ],
   },
   {
-    q: 'What kind of progress do you trust?',
+    q: 'Pick an evening.',
     options: [
-      { label: 'The kind nobody claps for', for: 'bee' },
-      { label: 'The kind that holds a whole team up', for: 'penguin' },
-      { label: 'The kind that takes ten years and works', for: 'turtle' },
+      { label: 'A loud party', for: 'lion' },
+      { label: 'A slow walk by the water', for: 'turtle' },
+      { label: 'A quiet night in', for: 'gorilla' },
     ],
   },
   {
-    q: 'Pick a role on a new project.',
+    q: 'Which is most likely to be on your phone?',
     options: [
-      { label: 'The one who reads the whole manual', for: 'flytrap' },
-      { label: 'The one that travels and carries the message', for: 'monarch' },
-      { label: 'The one who decides', for: 'lion' },
+      { label: 'Photos of animals', for: 'monarch' },
+      { label: 'A to-do list', for: 'bee' },
+      { label: 'A map of places to visit', for: 'leopard' },
     ],
   },
 ]
@@ -280,7 +282,7 @@ export default function EcoCreaturesQuiz() {
       </div>
 
       <div className="p-4 sm:p-5">
-        <p className="text-[0.9375rem] font-bold leading-snug">{c(`p.${step}.q`, p.q)}</p>
+        <p className="text-[0.9375rem] font-bold leading-snug">{t(`quiz.${step}.q`) || p.q}</p>
 
         <div className="mt-3 flex flex-col gap-2">
           {p.options.map((o, i) => (
@@ -293,7 +295,7 @@ export default function EcoCreaturesQuiz() {
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line text-[0.625rem] font-bold">
                 {String.fromCharCode(65 + i)}
               </span>
-              <span className="min-w-0">{c(`p.${step}.o${i}`, o.label)}</span>
+              <span className="min-w-0">{t(`quiz.${step}.o${i}`) || o.label}</span>
             </button>
           ))}
         </div>
