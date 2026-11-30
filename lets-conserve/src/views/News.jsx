@@ -12,6 +12,41 @@ export const NEWSROOMS = [
   { name: 'Nature Climate Change', url: 'https://www.nature.com/nclimate/' },
 ]
 
+/* A cover image is never blank: if the outlet has no og:image we draw a
+   small chalk scene from the headline so the card still reads as a story. */
+const COVER_TONES = [
+  { sky: '#dceafa', hill: '#5aa86a', sun: '#f2a63c', water: '#4f93cf' },
+  { sky: '#fbecc4', hill: '#2f7d46', sun: '#d9531e', water: '#3f7fae' },
+  { sky: '#fbe2e2', hill: '#8fbf5f', sun: '#e5b842', water: '#b8452f' },
+  { sky: '#d8f1ea', hill: '#1d5fa8', sun: '#f2a63c', water: '#2e8b7a' },
+  { sky: '#ece4fb', hill: '#5b3fa8', sun: '#e5b842', water: '#7ba7d6' },
+]
+
+function NewsCover({ seed = '' }) {
+  let h = 0
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 100000
+  const tone = COVER_TONES[h % COVER_TONES.length]
+  const peaks = 1 + (h % 3)
+  return (
+    <svg viewBox="0 0 320 160" className="h-40 w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="160" fill={tone.sky} />
+      <circle cx={250 - (h % 40)} cy={38 + (h % 12)} r="16" fill={tone.sun} opacity="0.9" />
+      {Array.from({ length: peaks }).map((_, i) => (
+        <path
+          key={i}
+          d={`M${-20 + i * 100} 160 L${40 + i * 100} ${70 - (i % 2) * 18} L${120 + i * 100} 160 Z`}
+          fill={tone.hill}
+          opacity={0.28 + i * 0.16}
+        />
+      ))}
+      <path d="M0 132q40-16 80 0t80 0 80 0 80 0v28H0Z" fill={tone.water} opacity="0.55" />
+      <g stroke={tone.hill} strokeWidth="3" strokeLinecap="round" fill="none">
+        <path d="M48 122V96m0 8c-10-2-16-9-16-18 10 0 16 6 16 14m0-6c8-2 13-8 13-16-9 1-13 6-13 13" />
+      </g>
+    </svg>
+  )
+}
+
 function when(iso, lang) {
   if (!iso) return ''
   const d = new Date(iso)
@@ -125,9 +160,7 @@ export default function News({ go }) {
                   className="h-40 w-full object-cover"
                 />
               ) : (
-                <div className="flex h-40 w-full items-center justify-center bg-sky-tint">
-                  <span className="text-2xl font-bold text-green-deep">{n.source.slice(0, 2).toUpperCase()}</span>
-                </div>
+                <NewsCover seed={n.title || n.source} />
               )}
               <div className="flex flex-1 flex-col p-3.5">
                 <div className="flex items-center justify-between gap-2">

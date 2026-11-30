@@ -1,35 +1,54 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { Btn, Chapter } from './ui.jsx'
 import { Icon } from './StickmanArt.jsx'
 import { useT } from '../i18n.jsx'
 
-const MAIL = 'team-tariqlawal@proton.me'
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_dqkhq4h'
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_4yhrb2k'
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'b0xqMbo2BicQvXDBG'
+const SAVED_KEY = 'lc_saved_email'
 const VALID = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export default function SaveProgress({ compact = false }) {
   const t = useT()
-  const [email, setEmail] = useState(() => localStorage.getItem('lc-email') || '')
+  const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [state, setState] = useState('idle')
 
-  const fallbackHref = `mailto:${MAIL}?subject=${encodeURIComponent("Save my Let's Conserve progress")}&body=${encodeURIComponent(`Please keep me on the update list: ${email}`)}`
+  /* Someone who already joined sees the confirmation, not the form again. */
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SAVED_KEY)
+      if (saved) {
+        setEmail(saved)
+        setState('done')
+      }
+    } catch {
+      /* storage unavailable · the form still works this session */
+    }
+  }, [])
 
   const submit = async (event) => {
     event.preventDefault()
-    if (!VALID.test(email.trim()) || !consent) return
+    const address = email.trim()
+    if (!VALID.test(address) || !consent || state === 'sending') return
     setState('sending')
     try {
-      const res = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), consent: true, source: 'lets-conserve' }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || !data.ok) throw new Error(data.error || 'failed')
-      localStorage.setItem('lc-email', email.trim())
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        { user_email: address, timestamp: new Date().toLocaleString() },
+        { publicKey: PUBLIC_KEY },
+      )
+      try {
+        localStorage.setItem(SAVED_KEY, address)
+      } catch {
+        /* storage unavailable */
+      }
       setState('done')
     } catch {
-      setState('fallback')
+      setState('error')
     }
   }
 
@@ -47,7 +66,9 @@ export default function SaveProgress({ compact = false }) {
         {state === 'done' ? (
           <p className="flex items-start gap-2 rounded-xl bg-leaf-3 px-3 py-2.5 text-[0.875rem] font-semibold text-green-deep">
             <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={3} />
-            {t('save.done')}
+            <span>
+              {t('save.done')} {t('save.willSend')} <span className="break-all">{email}</span>.
+            </span>
           </p>
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-2.5">
@@ -61,7 +82,10 @@ export default function SaveProgress({ compact = false }) {
                 inputMode="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  if (state === 'error') setState('idle')
+                }}
                 placeholder={t('save.placeholder')}
                 className="min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-paper px-3 py-2.5 text-[0.9375rem] text-ink outline-none focus:border-leaf-edge"
               />
@@ -78,15 +102,9 @@ export default function SaveProgress({ compact = false }) {
               />
               <span>{t('save.consent')}</span>
             </label>
-            {state === 'fallback' && (
-              <p className="rounded-xl bg-butter px-3 py-2 text-[0.8125rem] text-warm-ink">
-                {t('save.fail')}{' '}
-                <a
-                  className="font-bold underline underline-offset-4"
-                  href={fallbackHref}
-                >
-                  {t('save.fallback')}
-                </a>
+            {state === 'error' && (
+              <p role="alert" className="rounded-xl bg-butter px-3 py-2 text-[0.8125rem] font-semibold text-warm-ink">
+                {t('save.error')}
               </p>
             )}
           </form>

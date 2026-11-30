@@ -46,12 +46,21 @@ function attr(block, tag, name) {
 
 function feedImage(block) {
   const media = attr(block, 'media:content', 'url') || attr(block, 'media:thumbnail', 'url')
-  if (media) return media
+  if (media && usableImage(media)) return media
   const enc = block.match(/<enclosure[^>]*url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i)
-  if (enc) return enc[1]
+  if (enc && usableImage(enc[1])) return enc[1]
   const inline = block.match(/<img[^>]+src=["']([^"']+)["']/i)
-  if (inline) return inline[1]
+  if (inline && usableImage(inline[1])) return inline[1]
   return ''
+}
+
+/* A cover must actually be a photograph-like image: logos, sprites, tracking
+   pixels and SVG badges render as blown-up blur on a card. */
+function usableImage(url = '') {
+  if (!/^https?:\/\//i.test(url)) return false
+  if (/\.svg(\?|$)/i.test(url)) return false
+  if (/(logo|favicon|sprite|icon|avatar|placeholder|1x1|pixel)/i.test(url)) return false
+  return /\.(jpe?g|png|webp|avif)(\?|$)/i.test(url) || /(image|photo|media|upload)/i.test(url)
 }
 
 async function ogImage(link) {
@@ -67,7 +76,7 @@ async function ogImage(link) {
       html.match(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/i)
     let img = m ? m[1].replace(/\\\//g, '/') : ''
     if (img.startsWith('//')) img = `https:${img}`
-    return /^https?:\/\//.test(img) ? img : ''
+    return usableImage(img) ? img : ''
   } catch {
     return ''
   }
@@ -114,22 +123,28 @@ const clean_items = all.filter((n) => {
 
 clean_items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
 
-/* One story per newsroom first, then fill up to five from whatever is left. */
+/* Resolve a cover for the most recent stories first, so the cards we end up
+   choosing are the ones that can actually show a picture. */
+const candidates = clean_items.slice(0, 18)
+for (const n of candidates) {
+  if (!n.image) n.image = await ogImage(n.link)
+  if (n.image) n.credit = `Image: ${n.source}`
+}
+
+/* One story per newsroom first, then fill up to five from whatever is left.
+   A covered story outranks an uncovered one everywhere. */
+const rank = (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))
+const bySource = [...candidates].sort(rank)
 const picked = []
-for (const n of clean_items) {
+for (const n of bySource) {
   if (picked.length >= 5) break
   if (!picked.some((p) => p.source === n.source)) picked.push(n)
 }
-for (const n of clean_items) {
+for (const n of [...candidates].sort(rank)) {
   if (picked.length >= 5) break
   if (!picked.includes(n)) picked.push(n)
 }
-
-for (const n of picked) {
-  if (!n.image) n.image = await ogImage(n.link)
-  if (n.image) n.credit = `Image: ${n.source}`
-  n.date = n.date ? new Date(n.date).toISOString() : ''
-}
+for (const n of picked) n.date = n.date ? new Date(n.date).toISOString() : ''
 
 const payload = {
   updated: new Date().toISOString(),

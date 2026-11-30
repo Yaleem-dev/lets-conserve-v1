@@ -248,6 +248,39 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
         </div>
       </section>
 
+      {/* ------------------------- DIARY NUDGE ----------------------- */}
+      <section className="shell pb-6">
+        <button
+          type="button"
+          onClick={() => {
+            go('quest')
+            window.setTimeout(() => {
+              const el = document.getElementById('diary')
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }, 90)
+          }}
+          className="flex w-full flex-wrap items-center justify-between gap-4 rounded-[20px] border-[1.5px] border-line bg-gold-tint p-5 text-left"
+        >
+          <div className="min-w-0 flex-1">
+            <Chip tone="gold">{t('diary.kicker')}</Chip>
+            <h2 className="mt-2 text-xl">{t('home.diaryNudgeTitle')}</h2>
+            <p className="mt-1 max-w-lg text-sm text-ink-soft">{t('home.diaryNudgeText')}</p>
+            <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-green-deep underline underline-offset-4">
+              {t('home.diaryNudgeCta')}
+              <Icon name="arrow" className="h-4 w-4" />
+            </span>
+          </div>
+          <svg width="112" height="88" viewBox="0 0 112 88" fill="none" aria-hidden="true" className="h-20 w-28 shrink-0" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 12h54a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6H14Z" stroke="#b8862b" strokeWidth="2.2" />
+            <path d="M74 18h22v62H74" stroke="#b8862b" strokeWidth="2.2" />
+            <path d="M6 12h8v66H6" stroke="#8fbf5f" strokeWidth="2.2" />
+            <path d="M26 28h34M26 40h34M26 52h26" stroke="#2f7d46" strokeWidth="1.8" />
+            <path d="M26 64c6-6 12 2 18-4" stroke="#1d5fa8" strokeWidth="1.8" />
+            <circle cx="62" cy="68" r="4" stroke="#d9711f" strokeWidth="1.8" />
+          </svg>
+        </button>
+      </section>
+
       <SaveProgress />
 
       {/* ---------------------------- SUPPORT ------------------------- */}

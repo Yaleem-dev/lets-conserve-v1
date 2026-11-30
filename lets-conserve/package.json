@@ -12,6 +12,7 @@
     "check:content": "node scripts/check-weather-content.mjs"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.3.1",

@@ -77,10 +77,9 @@ const en = {
   'save.placeholder': 'you@example.com',
   'save.button': 'Save progress',
   'save.sending': 'Saving',
-  'save.done': 'Saved. Look out for the next update.',
+  'save.done': 'Saved!',
   'save.consent': 'I agree to receive occasional email updates. Unsubscribe at any time.',
-  'save.fail': 'The mailing list is not connected yet.',
-  'save.fallback': 'Send it by email instead',
+  'save.error': 'That did not send. Check your connection and try again.',
 }
 // The full guide and recovery messages are provided for every selectable
 // language. Keep these existing short labels where they were already present.

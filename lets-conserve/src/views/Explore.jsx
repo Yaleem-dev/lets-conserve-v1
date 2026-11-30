@@ -13,7 +13,6 @@ const TOOL_TONE = {
 }
 const toneFor = (c) => TOOL_TONE[c] || { bg: '#2f7d4f', ink: '#ddf3e4' }
 const catOf = (r) => r.category || 'Data'
-const initialOf = (r) => String(catOf(r)).slice(0, 1)
 
 export default function Explore({ go }) {
   const t = useT()
@@ -56,11 +55,9 @@ export default function Explore({ go }) {
               <div className="flex items-center justify-between gap-2">
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 items-center justify-center rounded-[12px] text-[0.875rem] font-bold"
-                  style={{ background: toneFor(catOf(r)).bg, color: toneFor(catOf(r)).ink }}
-                >
-                  {initialOf(r)}
-                </span>
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ background: toneFor(catOf(r)).bg }}
+                />
                 <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-slate">{catOf(r)}</span>
               </div>
               <div className="mt-2.5 flex items-start justify-between gap-2">

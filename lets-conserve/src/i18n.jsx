@@ -7,6 +7,7 @@ import { EXTRAS } from './i18n/ui/extras.js'
 import { GAPS } from './i18n/ui/gaps.js'
 import { SHARING } from './i18n/ui/sharing.js'
 import { WEATHER } from './i18n/ui/weather.js'
+import { DIARY } from './i18n/ui/diary.js'
 import { de, it, nl, pl } from './i18n/ui/europe1.js'
 import * as EA from './i18n/ui/europe-asia.js'
 
@@ -797,6 +798,7 @@ const sw = {
 }
 
 Object.assign(en, WEATHER.en)
+Object.assign(en, DIARY.en)
 
 const BASE = {
   en, es, fr, zh, hi, pt, sw,
@@ -817,7 +819,7 @@ const NEW = {
 Object.assign(BASE, NEW)
 
 export const STRINGS = Object.keys(BASE).reduce((acc, id) => {
-  const merged = { ...BASE[id], ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}) }
+  const merged = { ...BASE[id], ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}) }
   if (id !== 'en') {
     for (const k of Object.keys(en)) if (!merged[k]) merged[k] = en[k]
   }

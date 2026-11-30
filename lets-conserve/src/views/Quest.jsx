@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { useT, useC } from '../i18n.jsx'
 import { Icon, BadgeArt, TopArt } from '../components/StickmanArt.jsx'
 import { Btn, Chapter, Chip, Pill, Meter } from '../components/ui.jsx'
+import Diary from '../components/Diary.jsx'
+import NatureGame from '../components/NatureGame.jsx'
 import { quests, questCategories, badges } from '../data/content.js'
 
 export default function Quest({ points, isDone, toggleQuest, week, reset, go }) {
@@ -179,6 +181,10 @@ export default function Quest({ points, isDone, toggleQuest, week, reset, go }) 
           })}
         </div>
       </section>
+
+      <Diary />
+
+      <NatureGame />
 
       <section className="shell pb-10">
         <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
