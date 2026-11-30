@@ -155,7 +155,7 @@ export default function News({ go }) {
                   src={n.image}
                   alt=""
                   aria-hidden="true"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   className="h-40 w-full object-cover"
                 />

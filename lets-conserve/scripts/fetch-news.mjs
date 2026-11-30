@@ -60,6 +60,8 @@ function usableImage(url = '') {
   if (!/^https?:\/\//i.test(url)) return false
   if (/\.svg(\?|$)/i.test(url)) return false
   if (/(logo|favicon|sprite|icon|avatar|placeholder|1x1|pixel)/i.test(url)) return false
+  /* Feed thumbnails are ~90px wide and blur badly on a card. */
+  if (/\/(tmb|thumb|thumbs|small)\/|[-_](thumb|small)\./i.test(url)) return false
   return /\.(jpe?g|png|webp|avif)(\?|$)/i.test(url) || /(image|photo|media|upload)/i.test(url)
 }
 
