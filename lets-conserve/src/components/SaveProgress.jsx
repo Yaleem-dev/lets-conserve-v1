@@ -48,7 +48,14 @@ export default function SaveProgress({ compact = false }) {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ user_email: address, timestamp: new Date().toLocaleString(), source: 'lets-conserve' }),
+          /* Both key names are sent: the Sheet script may look for either
+             `email` or `user_email`, and older deployments only read one. */
+          body: JSON.stringify({
+            email: address,
+            user_email: address,
+            timestamp: new Date().toLocaleString(),
+            source: 'lets-conserve',
+          }),
         }).catch(() => {})
       }
       await emailjs.send(
