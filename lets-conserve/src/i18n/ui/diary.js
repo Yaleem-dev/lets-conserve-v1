@@ -59,7 +59,7 @@ const en = {
   'home.diaryNudgeTitle': 'Your diary is waiting',
   'home.diaryNudgeText': 'One line about what you noticed outside today.',
   'home.diaryNudgeCta': 'Open the diary',
-  'save.willSend': 'Updates will be sent to',
+  'save.done': "You're on the list. Expect an update from us soon.",
 }
 
 const packs = {
@@ -91,7 +91,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Tu diario te espera',
     'home.diaryNudgeText': 'Una línea sobre lo que viste hoy afuera.',
     'home.diaryNudgeCta': 'Abrir el diario',
-    'save.willSend': 'Las novedades llegarán a',
+    'save.done': 'Estás en la lista. Pronto tendrás noticias nuestras.',
   },
   fr: {
     'diary.kicker': 'Journal',
@@ -121,7 +121,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Votre journal vous attend',
     'home.diaryNudgeText': 'Une ligne sur ce que vous avez remarqué dehors aujourd’hui.',
     'home.diaryNudgeCta': 'Ouvrir le journal',
-    'save.willSend': 'Les nouvelles arriveront à',
+    'save.done': 'Vous êtes sur la liste. Vous aurez bientôt de nos nouvelles.',
   },
   pt: {
     'diary.kicker': 'Diário',
@@ -151,7 +151,7 @@ const packs = {
     'home.diaryNudgeTitle': 'O seu diário espera',
     'home.diaryNudgeText': 'Uma linha sobre o que notou lá fora hoje.',
     'home.diaryNudgeCta': 'Abrir o diário',
-    'save.willSend': 'As novidades chegam a',
+    'save.done': 'Está na lista. Em breve terá notícias nossas.',
   },
   ar: {
     'diary.kicker': 'مفكرة',
@@ -181,7 +181,7 @@ const packs = {
     'home.diaryNudgeTitle': 'مفكرتك تنتظرك',
     'home.diaryNudgeText': 'سطر واحد عما لاحظته في الخارج اليوم.',
     'home.diaryNudgeCta': 'افتح المفكرة',
-    'save.willSend': 'ستصل التحديثات إلى',
+    'save.done': 'أنت على القائمة. ستصلك أخبارنا قريباً.',
   },
   zh: {
     'diary.kicker': '日记',
@@ -211,7 +211,7 @@ const packs = {
     'home.diaryNudgeTitle': '你的日记在等你',
     'home.diaryNudgeText': '写一行今天在外面注意到的事。',
     'home.diaryNudgeCta': '打开日记',
-    'save.willSend': '更新将发送到',
+    'save.done': '你已在名单上。很快就会收到我们的更新。',
   },
   sw: {
     'diary.kicker': 'Shajara',
@@ -241,7 +241,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Shajara yako inakusubiri',
     'home.diaryNudgeText': 'Mstari mmoja kuhusu ulichoona nje leo.',
     'home.diaryNudgeCta': 'Fungua shajara',
-    'save.willSend': 'Taarifa zitatumwa kwa',
+    'save.done': 'Uko kwenye orodha. Utapokea taarifa zetu hivi karibuni.',
   },
   ha: {
     'diary.kicker': 'Diary',
@@ -271,7 +271,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Diary ɗinka yana jiranka',
     'home.diaryNudgeText': 'Layi ɗaya game da abin da ka lura a waje yau.',
     'home.diaryNudgeCta': 'Buɗe diary',
-    'save.willSend': 'Za a aika sabbin labarai zuwa',
+    'save.done': 'Kana cikin jerin. Za ka sami labarinmu nan ba da daɗewa ba.',
   },
   yo: {
     'diary.kicker': 'Ìwé ìrántí',
@@ -301,7 +301,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Ìwé ìrántí rẹ ń dúró dè ọ',
     'home.diaryNudgeText': 'Ìlà kan nípa ohun tí o kíyèsí níta lónìí.',
     'home.diaryNudgeCta': 'Ṣí ìwé ìrántí',
-    'save.willSend': 'Àwọn ìmọ̀ tuntun yóò lọ sí',
+    'save.done': 'O wà nínú àkọsílẹ̀. Ìròyìn wa yóò dé lọ́nà àìpẹ́.',
   },
   ig: {
     'diary.kicker': 'Akwụkwọ ndetu',
@@ -331,7 +331,7 @@ const packs = {
     'home.diaryNudgeTitle': 'Akwụkwọ ndetu gị na-eche gị',
     'home.diaryNudgeText': 'Otu ahịrị gbasara ihe ị hụrụ n’èzí taa.',
     'home.diaryNudgeCta': 'Mepee ndetu',
-    'save.willSend': 'A ga-eziga ozi ọhụrụ na',
+    'save.done': 'Ị nọ na ndepụta. Ị ga-anụ ozi anyị n’oge na-adịghị anya.',
   },
 }
 

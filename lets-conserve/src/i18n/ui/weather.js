@@ -77,7 +77,6 @@ const en = {
   'save.placeholder': 'you@example.com',
   'save.button': 'Save progress',
   'save.sending': 'Saving',
-  'save.done': 'Saved!',
   'save.consent': 'I agree to receive occasional email updates. Unsubscribe at any time.',
   'save.error': 'That did not send. Check your connection and try again.',
 }

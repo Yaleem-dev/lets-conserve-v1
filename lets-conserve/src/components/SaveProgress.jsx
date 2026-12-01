@@ -7,9 +7,12 @@ import { useT } from '../i18n.jsx'
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_dqkhq4h'
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_4yhrb2k'
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'b0xqMbo2BicQvXDBG'
-/* Optional: a Google Apps Script web app that appends the row to a Sheet.
-   Set VITE_SHEETS_WEBHOOK to switch the spreadsheet on. */
-const SHEETS_WEBHOOK = import.meta.env.VITE_SHEETS_WEBHOOK || ''
+/* Google Apps Script web app that appends every sign-up to the owner's
+   Sheet, so the list can be viewed and exported without an inbox. */
+const SHEETS_ID = 'AKfycbxXWOEGLZyaAou4pn0Op9oaBabhCJW-aK8loNHI38Rz1bOocdGuJDdd3CmBvIr0ZSxRhQ'
+const SHEETS_WEBHOOK =
+  import.meta.env.VITE_SHEETS_WEBHOOK ||
+  `https://script.google.com/macros/s/${SHEETS_ID}/exec`
 const SAVED_KEY = 'lc_saved_email'
 const VALID = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -79,9 +82,7 @@ export default function SaveProgress({ compact = false }) {
         {state === 'done' ? (
           <p className="flex items-start gap-2 rounded-xl bg-leaf-3 px-3 py-2.5 text-[0.875rem] font-semibold text-green-deep">
             <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={3} />
-            <span>
-              {t('save.done')} {t('save.willSend')} <span className="break-all">{email}</span>.
-            </span>
+            <span>{t('save.done')}</span>
           </p>
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-2.5">
