@@ -513,4 +513,10 @@ export const videos = [
     topic: 'Forests',
     length: '3 min',
   },
+  {
+    id: 'YpfxiDktSoI',
+    title: 'Greenhouse effect and greenhouse gases',
+    topic: 'Climate',
+    length: '7 min',
+  },
 ]

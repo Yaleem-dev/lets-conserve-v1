@@ -114,6 +114,23 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
               <HeroArt className="h-36 w-full sm:h-44" />
             </div>
           </div>
+
+          <div className="mt-6 overflow-hidden rounded-[18px] border-[1.5px] border-line bg-chalk">
+            <div className="relative aspect-video w-full">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/S2SMvfGe72U?start=302&rel=0&modestbranding=1"
+                title="Lil Dicky, Earth (clean censored version)"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+          </div>
+          <p className="mt-2 text-[0.75rem] font-semibold text-ink-soft">
+            Lil Dicky, Earth (clean censored version) <span className="font-normal text-slate">· 5:02</span>
+          </p>
         </div>
       </section>
 

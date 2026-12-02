@@ -12,6 +12,58 @@ const TOOL_TONE = {
   Other: { bg: '#2e8b7a', ink: '#d9f2ea' },
 }
 const toneFor = (c) => TOOL_TONE[c] || { bg: '#2f7d4f', ink: '#ddf3e4' }
+
+/* A small drawn mark per category, so a card says what it is before you read
+   the label. Each icon takes the colour of its own category. */
+function ToolIcon({ name, className = 'h-4 w-4' }) {
+  const shared = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  }
+  if (name === 'Calculators') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+        <rect x="5" y="3" width="14" height="18" rx="2.4" />
+        <rect x="8" y="6" width="8" height="3.6" rx="1" />
+        <path d="M8.6 13.2h1.2M11.4 13.2h1.2M14.2 13.2h1.2M8.6 16.4h1.2M11.4 16.4h1.2M14.2 16.4h1.2" />
+      </svg>
+    )
+  }
+  if (name === 'Learning') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+        <path d="M4 5.6c3.4-1.2 5.6-.6 8 1.2 2.4-1.8 4.6-2.4 8-1.2v12.4c-3.2-1.1-5.6-.4-8 1.3-2.4-1.7-4.8-2.4-8-1.3Z" />
+        <path d="M12 6.8v12.5" />
+      </svg>
+    )
+  }
+  if (name === 'News') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+        <path d="M4 6h12v13H5.6A1.6 1.6 0 0 1 4 17.4Z" />
+        <path d="M16 9h3.4A1.6 1.6 0 0 1 21 10.6v7A1.4 1.4 0 0 1 19.6 19H16" />
+        <path d="M7 9.4h6M7 12.4h6M7 15.4h4" />
+      </svg>
+    )
+  }
+  if (name === 'Other') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+      <path d="M4 20V9M9 20V13M14 20V6M19 20v-9" />
+      <path d="M3 20h18" />
+    </svg>
+  )
+}
 const catOf = (r) => r.category || 'Data'
 
 export default function Explore({ go }) {
@@ -55,9 +107,15 @@ export default function Explore({ go }) {
               <div className="flex items-center justify-between gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ background: toneFor(catOf(r)).bg }}
-                />
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-[1.5px]"
+                  style={{
+                    color: toneFor(catOf(r)).bg,
+                    borderColor: `${toneFor(catOf(r)).bg}66`,
+                    background: `${toneFor(catOf(r)).bg}14`,
+                  }}
+                >
+                  <ToolIcon name={catOf(r)} />
+                </span>
                 <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-slate">{catOf(r)}</span>
               </div>
               <div className="mt-2.5 flex items-start justify-between gap-2">

@@ -47,6 +47,22 @@ function NewsCover({ seed = '' }) {
   )
 }
 
+/* The list turns over on the reader's own calendar day: the request carries the
+   local date as a cache key, and the stories are rotated by that date so the
+   lead card is different tomorrow without anyone touching a timer. */
+function dayStamp() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function rotateForDay(items, stamp) {
+  if (!Array.isArray(items) || items.length < 2) return Array.isArray(items) ? items : []
+  let h = 0
+  for (let i = 0; i < stamp.length; i += 1) h = (h * 31 + stamp.charCodeAt(i)) % 100003
+  const cut = h % items.length
+  return [...items.slice(cut), ...items.slice(0, cut)]
+}
+
 function when(iso, lang) {
   if (!iso) return ''
   const d = new Date(iso)
@@ -98,11 +114,12 @@ export default function News({ go }) {
 
   useEffect(() => {
     let live = true
-    fetch('/news.json', { cache: 'no-store' })
+    const stamp = dayStamp()
+    fetch(`/news.json?day=${stamp}`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http'))))
       .then((data) => {
         if (!live) return
-        setItems(Array.isArray(data.items) ? data.items.slice(0, 5) : [])
+        setItems(rotateForDay(Array.isArray(data.items) ? data.items : [], stamp).slice(0, 5))
         setUpdated(data.updated || '')
         setState(Array.isArray(data.items) && data.items.length ? 'ready' : 'empty')
       })

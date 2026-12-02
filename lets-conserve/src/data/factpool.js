@@ -82,4 +82,34 @@ export const factsPool = [
     sketch: 'coral',
     alt: '',
   },
+  {
+    text: 'A mature tree can move hundreds of litres of water into the air on a hot day, which cools the street around it.',
+    sketch: 'forest',
+    alt: '',
+  },
+  {
+    text: 'Less than one percent of the water on Earth is fresh water that is easy to reach. Most of it is locked in ice or deep underground.',
+    sketch: 'water',
+    alt: '',
+  },
+  {
+    text: 'Mangrove roots slow waves before they reach the shore, which is why replanting them can shield a village from a storm.',
+    sketch: 'coral',
+    alt: '',
+  },
+  {
+    text: 'Food left to rot in a landfill releases methane, a gas that traps far more heat than carbon dioxide over twenty years.',
+    sketch: 'community',
+    alt: '',
+  },
+  {
+    text: 'A patch of native flowers can feed bees for a whole season, while a mown lawn gives them almost nothing.',
+    sketch: 'nature',
+    alt: '',
+  },
+  {
+    text: 'Dark roofs and asphalt hold the heat of the day. Shade and pale surfaces can cool a city block by a few degrees.',
+    sketch: 'climate',
+    alt: '',
+  },
 ]

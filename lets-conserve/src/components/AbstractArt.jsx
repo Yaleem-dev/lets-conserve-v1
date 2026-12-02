@@ -244,11 +244,27 @@ const BANNERS = {
       <path d="M96 246 q22 20 44 0 M540 254 q22 20 44 0" fill="none" stroke="#6d3a17" strokeWidth="2.4" />
     </>
   ),
+  canopy: (
+    <>
+      <rect width="1000" height="300" fill="#eff8e2" />
+      <path d="M0 186 q96-70 196-26 t196-30 t198 36 t210-34 t200 30 L1000 300 L0 300 Z" fill="#b3dd9f" stroke={INKD} strokeWidth="3" />
+      <path d="M120 208 q74-86 158-40 q56 30 22 78 q-56 58-134 22 q-52-26-46-60 Z" fill="#6fbf83" stroke={INKD} strokeWidth="3" />
+      <path d="M420 214 q68-92 156-46 q60 32 24 82 q-58 56-136 20 q-54-26-44-56 Z" fill="#2f8a52" stroke={INKD} strokeWidth="3" />
+      <path d="M716 206 q70-84 152-38 q58 32 20 78 q-58 54-134 18 q-50-24-38-58 Z" fill="#1d5c37" stroke={INKD} strokeWidth="3" />
+      <path d="M186 254 v40 M484 258 v38 M782 250 v44" fill="none" stroke="#6d3a17" strokeWidth="6" strokeLinecap="round" />
+      <path d="M186 268 l-26-14 M186 282 l26-14 M484 272 l-28-14 M782 266 l-26-14 M782 282 l26-12" fill="none" stroke="#6d3a17" strokeWidth="3.4" strokeLinecap="round" />
+      <ellipse cx="300" cy="120" rx="20" ry="10" transform="rotate(-24 300 120)" fill="#e0716f" stroke={INKD} strokeWidth="2.6" />
+      <ellipse cx="640" cy="96" rx="17" ry="9" transform="rotate(18 640 96)" fill="#f2a63c" stroke={INKD} strokeWidth="2.6" />
+      <ellipse cx="880" cy="128" rx="15" ry="8" transform="rotate(-12 880 128)" fill="#f7c948" stroke={INKD} strokeWidth="2.4" />
+      <path d="M46 250 q26-18 52-4 t52-4" fill="none" stroke="#2f8a52" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M900 268 q30-16 58 0" fill="none" stroke="#2f8a52" strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
 }
 
 const BANNER_FOR = {
   home: 'ridge',
-  learn: 'ridge',
+  learn: 'canopy',
   discover: 'tide',
   quest: 'orbit',
   explore: 'canyon',

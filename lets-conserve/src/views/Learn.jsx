@@ -23,6 +23,40 @@ const learnFactBank = [...originalFacts, ...extraFacts]
 
 const TINTS = ['bg-blush', 'bg-mint-tint', 'bg-sky-tint', 'bg-lilac', 'bg-tan', 'bg-butter', 'bg-panel']
 
+/* One colour per topic, so a reader learns the code at a glance. Ocean is blue
+   everywhere it appears. Every pairing clears AA for bold small text. */
+const CAT_TONES = {
+  All: { bg: '#eef9dc', edge: '#5f9c33', ink: '#10402a' },
+  Climate: { bg: '#fbe2e2', edge: '#b8452f', ink: '#7a2b24' },
+  Nature: { bg: '#ddf3e4', edge: '#2f7d4f', ink: '#1a5c3f' },
+  Ocean: { bg: '#dbeafa', edge: '#1d5fa8', ink: '#17456f' },
+  Geography: { bg: '#dcf1f2', edge: '#1f6f7a', ink: '#14505a' },
+  Waste: { bg: '#fdf1c6', edge: '#b8862f', ink: '#6b4a12' },
+  Forests: { bg: '#e4f4d9', edge: '#17603c', ink: '#12351f' },
+}
+const toneForCat = (id) => CAT_TONES[id] || CAT_TONES.All
+
+function CatPill({ id, active, label, onClick }) {
+  const tone = toneForCat(id)
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      data-cat={id}
+      className="inline-flex items-center gap-2 rounded-full border-[1.5px] px-3.5 py-1.5 text-[0.8125rem] font-bold transition-colors"
+      style={
+        active
+          ? { background: tone.bg, borderColor: tone.edge, color: tone.ink, boxShadow: `inset 0 0 0 1.5px ${tone.edge}` }
+          : { background: '#ffffff', borderColor: `${tone.edge}99`, color: tone.ink }
+      }
+    >
+      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: tone.edge }} />
+      {label}
+    </button>
+  )
+}
+
 function Card({ topic, tint = 'bg-panel' }) {
   const c = useC()
   const t = useT()
@@ -36,7 +70,13 @@ function Card({ topic, tint = 'bg-panel' }) {
           className="h-12 w-20 shrink-0 object-contain"
         />
         <div className="min-w-0 flex-1">
-          <Chip tone="soft">{c(`cat.${topic.category}`, topic.category)}</Chip>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.04em]"
+            style={{ background: toneForCat(topic.category).bg, color: toneForCat(topic.category).ink }}
+          >
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: toneForCat(topic.category).edge }} />
+            {c(`cat.${topic.category}`, topic.category)}
+          </span>
           <h3 className="mt-1 text-[1rem] leading-tight">{c(`t.${topic.id}.title`, topic.title)}</h3>
           {!open && <p className="truncate text-[0.8125rem] text-slate">{c(`t.${topic.id}.lede`, topic.lede)}</p>}
         </div>
@@ -224,9 +264,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
         </div>
         <div className="mb-3.5 flex flex-wrap gap-2">
           {learnCategories.map((k) => (
-            <Pill key={k} active={cat === k} onClick={() => setCat(k)}>
-              {c(`cat.${k}`, k)}
-            </Pill>
+            <CatPill key={k} id={k} active={cat === k} onClick={() => setCat(k)} label={c(`cat.${k}`, k)} />
           ))}
         </div>
         <div className="learn-explainer-list">
