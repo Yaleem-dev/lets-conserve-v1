@@ -1,7 +1,6 @@
 import { Btn, Chapter, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
 import VideoPlayer from '../components/VideoPlayer.jsx'
-import CardGlyph from '../components/CardGlyph.jsx'
 import { DONATE_URL } from '../data/content.js'
 
 /* "Meet Our Founder". The palette is deliberately blue with green growing out of
@@ -96,6 +95,13 @@ const ARTICLES = [
   },
 ]
 
+/* One tint per article card, dark ink on pastel so every line stays legible. */
+const ARTICLE_TONES = [
+  { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' },
+  { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' },
+  { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' },
+]
+
 const COLLAB = {
   eyebrow: 'In collaboration with',
   name: 'Abdulhaleem Saheed-Yusuf',
@@ -164,7 +170,17 @@ export default function Founder({ go }) {
             </picture>
           </div>
         </figure>
-        <p className="mt-2 text-[0.75rem] font-semibold text-slate">Tariq Lawal, Lagos Island</p>
+
+        <div className="mt-4">
+          <Chapter>Something he keeps coming back to</Chapter>
+          <div className="mx-auto mt-2 w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
+            <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
+          </div>
+          <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
+            A whole city built on the idea that every kind of creature belongs in it. That is the
+            picture Let&rsquo;s Conserve keeps in mind.
+          </p>
+        </div>
       </section>
 
       <section className="shell mt-4 pb-7">
@@ -198,27 +214,8 @@ export default function Founder({ go }) {
               the wild geese, harsh &amp; exciting, over &amp; over announcing your place in the family
               of things.&rdquo;
             </blockquote>
-            <figcaption className="mt-2 text-[0.75rem] font-bold uppercase tracking-wide text-slate">
-              Mary Oliver, Wild Geese
-            </figcaption>
           </figure>
         </div>
-      </section>
-
-      <section className="shell mt-4 pb-1" aria-label="Welcome to Zootopia">
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b-[1.5px] border-line pb-2">
-          <Chapter>Something he keeps coming back to</Chapter>
-          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-slate">
-            Zootopia &middot; from 0:05
-          </span>
-        </div>
-        <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
-          <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
-        </div>
-        <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
-          A whole city built on the idea that every kind of creature belongs in it. That is the
-          picture Let&rsquo;s Conserve keeps in mind.
-        </p>
       </section>
 
       <section className="shell pb-7">
@@ -226,50 +223,39 @@ export default function Founder({ go }) {
           <Chapter>Read more about him</Chapter>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
-          {ARTICLES.map((a) => (
-            <a
-              key={a.url}
-              href={a.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col rounded-[18px] border-[2px] border-[#1d5fa8] bg-white p-4 transition-colors hover:bg-[#f2f8ff]"
-            >
-              <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#1d5fa8]">{a.source}</span>
-              <h2 className="mt-1 text-[1rem] leading-snug">{a.title}</h2>
-              <p className="mt-1 text-[0.8125rem] text-slate">{a.note}</p>
-              <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep">
-                Learn more
-                <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="shell pb-7" aria-label="Drawn by Tariq">
-        <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>His sketchbook</Chapter>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {[
-            { glyph: 'butterfly', tone: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870', t: 'Creatures first', d: 'Every campaign starts with the animal it is for, drawn before it is written.' },
-            { glyph: 'forest', tone: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b', t: 'Lagos Island green', d: 'Coastal trees, wet streets and the sea at the end of the road.' },
-            { glyph: 'sun', tone: '#fff0db', edge: '#b56a1f', ink: '#4e2b06', t: 'Made by hand', d: 'The app is drawn and lettered by people, not pulled from a template.' },
-          ].map((a) => (
-            <article
-              key={a.t}
-              className="rounded-[18px] border-[1.5px] p-4"
-              style={{ background: a.tone, borderColor: a.edge }}
-            >
-              <CardGlyph name={a.glyph} color={a.edge} className="h-9 w-9" strokeWidth={1.5} />
-              <h3 className="mt-2.5 text-[0.9375rem] font-bold leading-tight" style={{ color: a.ink }}>
-                {a.t}
-              </h3>
-              <p className="mt-1 text-[0.8125rem] leading-relaxed" style={{ color: a.ink, opacity: 0.9 }}>
-                {a.d}
-              </p>
-            </article>
-          ))}
+          {ARTICLES.map((a, i) => {
+            const tone = ARTICLE_TONES[i % ARTICLE_TONES.length]
+            return (
+              <a
+                key={a.url}
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col rounded-[18px] border-[2px] p-4 transition-transform hover:-translate-y-0.5"
+                style={{ background: tone.bg, borderColor: tone.edge }}
+              >
+                <span
+                  className="text-[0.625rem] font-bold uppercase tracking-[0.08em]"
+                  style={{ color: tone.edge }}
+                >
+                  {a.source}
+                </span>
+                <h2 className="mt-1 text-[1rem] leading-snug" style={{ color: tone.ink }}>
+                  {a.title}
+                </h2>
+                <p className="mt-1 text-[0.8125rem]" style={{ color: tone.ink, opacity: 0.85 }}>
+                  {a.note}
+                </p>
+                <span
+                  className="mt-auto inline-flex items-center gap-1.5 pt-2 text-[0.75rem] font-bold"
+                  style={{ color: tone.edge }}
+                >
+                  Learn more
+                  <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
+                </span>
+              </a>
+            )
+          })}
         </div>
       </section>
 
