@@ -1,12 +1,11 @@
-import { useState } from 'react'
 import { Btn, Chapter, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
 import { DONATE_URL } from '../data/content.js'
 
 /* "Meet Our Founder". The palette is deliberately blue with green growing out of
    it: stars, a moon, a ringed planet and a small ship above, living trees below.
-   The portrait frame looks for /founder/portrait.png and falls back to a drawn
-   emblem, so the page never shows a broken image. */
+   The founder photograph lives at public/founder/tariq-lawal.{webp,jpg} and is
+   shown at its native 1024x572 ratio so nothing in the collage is cropped. */
 
 function CosmicBand() {
   return (
@@ -74,34 +73,6 @@ function CosmicBand() {
   )
 }
 
-function Portrait() {
-  const [broken, setBroken] = useState(false)
-  return (
-    <div className="relative overflow-hidden rounded-[20px] border-[2px] border-[#8fd8e8] bg-[#0b2c4a]">
-      {broken ? (
-        <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Drawn emblem for Tariq Lawal">
-          <rect width="400" height="400" fill="#0b2c4a" />
-          {[[40, 60], [120, 40], [320, 70], [360, 150], [70, 300], [340, 320], [200, 30]].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="2.4" fill="#eaf6ff" opacity="0.8" />
-          ))}
-          <circle cx="200" cy="176" r="92" fill="#1d5c37" stroke="#8fd8e8" strokeWidth="3" />
-          <circle cx="200" cy="176" r="68" fill="#2f8a52" />
-          <path d="M160 250q40-26 80 0" fill="none" stroke="#b3dd9f" strokeWidth="3" strokeLinecap="round" />
-          <text x="200" y="200" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="62" fontWeight="700" fill="#eaf6ff">TL</text>
-          <path d="M108 316q92-22 184 0" fill="none" stroke="#8fd8e8" strokeWidth="2.6" strokeLinecap="round" />
-        </svg>
-      ) : (
-        <img
-          src="/founder/portrait.png"
-          alt="Tariq Lawal, founder of Let's Conserve"
-          onError={() => setBroken(true)}
-          className="h-full w-full object-cover"
-        />
-      )}
-    </div>
-  )
-}
-
 const ARTICLES = [
   {
     title: "Tariq's Climate Awakening",
@@ -141,50 +112,61 @@ export default function Founder({ go }) {
         </h1>
       </section>
 
-      <section className="shell mt-5 pb-7">
-        <div className="grid gap-5 md:grid-cols-[0.85fr_1.15fr] md:items-start">
-          <div className="mx-auto w-full max-w-[300px] md:max-w-none">
-            <div className="aspect-square w-full">
-              <Portrait />
-            </div>
-            <p className="mt-2 text-[0.75rem] font-semibold text-slate">Tariq Lawal, Lagos Island</p>
+      <section className="shell mt-5">
+        <figure className="overflow-hidden rounded-[22px] border-[1.5px] border-line bg-white">
+          <div className="aspect-[1024/572] w-full">
+            <picture>
+              <source srcSet="/founder/tariq-lawal.webp" type="image/webp" />
+              <img
+                src="/founder/tariq-lawal.jpg"
+                alt="Tariq Lawal laughing outdoors with a friend under tall trees, with a drawn picture of him taking a selfie beside him"
+                width="1024"
+                height="572"
+                className="h-full w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </figure>
+        <p className="mt-2 text-[0.75rem] font-semibold text-slate">Tariq Lawal, Lagos Island</p>
+      </section>
+
+      <section className="shell mt-4 pb-7">
+        <div className="grid gap-4 md:grid-cols-2 md:items-start">
+          <div className="rounded-[18px] border-[2px] border-[#2f7da6] bg-white p-4 md:p-5">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-soft">
+              Tariq Lawal is the Earth-loving human behind Let&rsquo;s Conserve. He grew up on Lagos
+              Island, a coastal area of Nigeria&rsquo;s commercial capital. At 17, he organized the
+              first-ever public demonstration for climate change in his community, bringing together
+              kids and teens. Ever since, he has been committed to mobilizing people to take action to
+              protect our natural world.
+            </p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+              However, he soon realized that taking action wasn&rsquo;t accessible to everyone. Efforts
+              to engage people were often focused on educated audiences, while recommended strategies
+              sometimes overlooked the realities of those in the Global Majority. He wasn&rsquo;t okay
+              with that, and it left him feeling restless.
+            </p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+              Over the past two years, he has been relentlessly committed to addressing this gap. This
+              led him to start Let&rsquo;s Conserve, an effort to make taking eco-action accessible to
+              everyday people through technology, culture, and public engagement. He strongly believes
+              that conserving our only home will require the participation of all its inhabitants.
+            </p>
           </div>
 
-          <div className="min-w-0">
-            <div className="rounded-[18px] border-[2px] border-[#2f7da6] bg-white p-4 md:p-5">
-              <p className="text-[0.9375rem] leading-relaxed text-ink-soft">
-                Tariq Lawal is the Earth-loving human behind Let&rsquo;s Conserve. He grew up on Lagos
-                Island, a coastal area of Nigeria&rsquo;s commercial capital. At 17, he organized the
-                first-ever public demonstration for climate change in his community, bringing together
-                kids and teens. Ever since, he has been committed to mobilizing people to take action to
-                protect our natural world.
-              </p>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
-                However, he soon realized that taking action wasn&rsquo;t accessible to everyone. Efforts
-                to engage people were often focused on educated audiences, while recommended strategies
-                sometimes overlooked the realities of those in the Global Majority. He wasn&rsquo;t okay
-                with that, and it left him feeling restless.
-              </p>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
-                Over the past two years, he has been relentlessly committed to addressing this gap. This
-                led him to start Let&rsquo;s Conserve, an effort to make taking eco-action accessible to
-                everyday people through technology, culture, and public engagement. He strongly believes
-                that conserving our only home will require the participation of all its inhabitants.
-              </p>
-            </div>
-
-            <figure className="mt-3 rounded-[18px] border-[2px] border-[#17603c] bg-[#eef9dc] p-4">
-              <blockquote className="text-[0.9375rem] leading-relaxed text-green-deep">
-                He lives by this quote from Mary Oliver&rsquo;s <em>Wild Geese</em>: &ldquo;Whoever you
-                are, no matter how lonely, the world offers itself to your imagination, calls to you like
-                the wild geese, harsh &amp; exciting, over &amp; over announcing your place in the family
-                of things.&rdquo;
-              </blockquote>
-              <figcaption className="mt-2 text-[0.75rem] font-bold uppercase tracking-wide text-slate">
-                Mary Oliver, Wild Geese
-              </figcaption>
-            </figure>
-          </div>
+          <figure className="rounded-[18px] border-[2px] border-[#17603c] bg-[#eef9dc] p-4 md:p-5">
+            <blockquote className="text-[0.9375rem] leading-relaxed text-green-deep">
+              He lives by this quote from Mary Oliver&rsquo;s <em>Wild Geese</em>: &ldquo;Whoever you
+              are, no matter how lonely, the world offers itself to your imagination, calls to you like
+              the wild geese, harsh &amp; exciting, over &amp; over announcing your place in the family
+              of things.&rdquo;
+            </blockquote>
+            <figcaption className="mt-2 text-[0.75rem] font-bold uppercase tracking-wide text-slate">
+              Mary Oliver, Wild Geese
+            </figcaption>
+          </figure>
         </div>
       </section>
 
