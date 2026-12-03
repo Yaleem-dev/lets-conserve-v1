@@ -279,7 +279,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
         </div>
       </section>
 
-      <Flashcards />
+      <Flashcards go={go} />
 
       <section className="shell pb-7">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">

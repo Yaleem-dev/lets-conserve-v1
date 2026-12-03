@@ -2,20 +2,42 @@ import { useMemo, useState } from 'react'
 import { Btn, Chapter } from './ui.jsx'
 import { CARD_CATS, FLASHCARDS } from '../data/flashcards.js'
 
-/* One colour per topic, so the deck reads as a set of colour-coded groups
-   rather than a wall of identical cards. Every pair is dark ink on a pastel
-   fill, well above the 4.5:1 needed for body text. */
-const TONE = {
-  climate: { bg: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b' },
-  energy: { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' },
-  nature: { bg: '#e4f4d9', edge: '#3f7d3a', ink: '#26491f' },
-  water: { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' },
-  waste: { bg: '#fde7e2', edge: '#b8452f', ink: '#7a2b24' },
-  people: { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' },
+/* A wide, deliberately varied palette. Colour is picked from each card's
+   position in the master list (not from its topic), so the deck reads as a
+   spread of colours instead of six repeated tints, and a term keeps the same
+   colour through shuffle and filtering. Every pair is dark ink on a pastel
+   fill, all comfortably above the 4.5:1 WCAG AA floor for body text. */
+export const PALETTE = [
+  { bg: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b' }, // green
+  { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' }, // amber
+  { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' }, // blue
+  { bg: '#fde7e2', edge: '#b8452f', ink: '#7a2b24' }, // coral
+  { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' }, // violet
+  { bg: '#ffe9f3', edge: '#b83f78', ink: '#72203f' }, // pink
+  { bg: '#ddf5f0', edge: '#2c8b7d', ink: '#14453c' }, // teal
+  { bg: '#fff0db', edge: '#b56a1f', ink: '#4e2b06' }, // orange
+  { bg: '#e8f0ff', edge: '#3a63b8', ink: '#1b356b' }, // indigo
+  { bg: '#f7e9ff', edge: '#8a3fb0', ink: '#4d1c69' }, // purple
+  { bg: '#f1f8d4', edge: '#6b8f2a', ink: '#33460f' }, // lime
+  { bg: '#f6ecdf', edge: '#8a6134', ink: '#4a3016' }, // tan
+  { bg: '#e6f7ec', edge: '#2f8a52', ink: '#154b2b' }, // leaf
+  { bg: '#edf2f7', edge: '#4a5b6b', ink: '#22303c' }, // slate
+  { bg: '#fde8f7', edge: '#a63b96', ink: '#5e1a54' }, // magenta
+  { bg: '#e4f6fb', edge: '#2b7f9c', ink: '#0f3f4e' }, // cyan
+]
+
+export function toneFor(index) {
+  return PALETTE[index % PALETTE.length]
 }
 
-function Card({ card, open, onToggle }) {
-  const tone = TONE[card.c] || TONE.climate
+export function catLabel(id) {
+  return CARD_CATS.find((c) => c.id === id)?.label || 'Climate'
+}
+
+/* The card itself is shared by the Learn preview and the full deck page, so a
+   term looks and flips the same wherever it appears. */
+export function Flashcard({ card, index, open, onToggle }) {
+  const tone = toneFor(index)
   return (
     <button
       type="button"
@@ -42,7 +64,7 @@ function Card({ card, open, onToggle }) {
             className="text-[0.5625rem] font-bold uppercase tracking-[0.1em]"
             style={{ color: tone.ink, opacity: 0.75 }}
           >
-            {CARD_CATS.find((c) => c.id === card.c)?.label || 'Climate'}
+            {catLabel(card.c)}
           </span>
           <span className="text-[0.9375rem] font-bold leading-tight" style={{ color: tone.ink }}>
             {card.t}
@@ -57,26 +79,40 @@ function Card({ card, open, onToggle }) {
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
-            background: '#ffffff',
+            background: tone.bg,
             borderColor: tone.edge,
           }}
         >
-          <span className="text-[0.8125rem] leading-snug text-ink-soft">{card.d}</span>
+          <span className="text-[0.8125rem] leading-snug" style={{ color: tone.ink }}>
+            {card.d}
+          </span>
         </span>
       </span>
     </button>
   )
 }
 
-export default function Flashcards() {
-  const [cat, setCat] = useState('all')
-  const [open, setOpen] = useState(() => new Set())
-  const [order, setOrder] = useState(() => FLASHCARDS.map((_, i) => i))
+/* Six cards, one from each topic and each in a different colour from the
+   palette, so the preview shows a spread of six distinct tints rather than the
+   same green twice. A term keeps the same colour here and in the full deck. */
+function previewIndexes() {
+  const cats = new Set()
+  const tones = new Set()
+  const picks = []
+  FLASHCARDS.forEach((c, i) => {
+    if (picks.length >= 6) return
+    const tone = i % PALETTE.length
+    if (cats.has(c.c) || tones.has(tone)) return
+    cats.add(c.c)
+    tones.add(tone)
+    picks.push(i)
+  })
+  return picks
+}
 
-  const list = useMemo(
-    () => order.map((i) => FLASHCARDS[i]).filter((c) => cat === 'all' || c.c === cat),
-    [cat, order],
-  )
+export default function Flashcards({ go }) {
+  const [open, setOpen] = useState(() => new Set())
+  const picks = useMemo(previewIndexes, [])
 
   const toggle = (term) =>
     setOpen((prev) => {
@@ -86,18 +122,6 @@ export default function Flashcards() {
       return next
     })
 
-  const shuffle = () => {
-    const next = order.slice()
-    for (let i = next.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[next[i], next[j]] = [next[j], next[i]]
-    }
-    setOrder(next)
-    setOpen(new Set())
-  }
-
-  const count = (id) => (id === 'all' ? FLASHCARDS.length : FLASHCARDS.filter((c) => c.c === id).length)
-
   return (
     <section id="learn-flashcards" tabIndex={-1} className="shell scroll-mt-28 pb-7">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-line pb-3">
@@ -105,36 +129,28 @@ export default function Flashcards() {
           <Chapter>Flashcards</Chapter>
           <h2 className="mt-1 text-xl">Every word you need, in one line.</h2>
           <p className="mt-1 text-[0.8125rem] text-slate">
-            {FLASHCARDS.length} terms. Tap a card to turn it over.
+            Six to start. {FLASHCARDS.length} terms in the full deck.
           </p>
         </div>
-        <Btn variant="ghost" onClick={shuffle} className="!px-3.5 !py-2 !text-[0.8125rem]">
-          Shuffle
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {picks.map((i) => (
+          <Flashcard
+            key={FLASHCARDS[i].t}
+            card={FLASHCARDS[i]}
+            index={i}
+            open={open.has(FLASHCARDS[i].t)}
+            onToggle={() => toggle(FLASHCARDS[i].t)}
+          />
+        ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Btn onClick={() => go && go('flashcards')} className="!px-4 !py-2 !text-[0.8125rem]">
+          View all {FLASHCARDS.length} cards
         </Btn>
-      </div>
-
-      <div className="mb-4 flex flex-wrap gap-2">
-        {[{ id: 'all', label: 'All' }, ...CARD_CATS].map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            onClick={() => setCat(c.id)}
-            aria-pressed={cat === c.id}
-            className={`rounded-full border-[1.5px] px-3 py-1.5 text-[0.75rem] font-bold transition-colors ${
-              cat === c.id
-                ? 'border-leaf-edge bg-leaf text-green-deep'
-                : 'border-line bg-panel text-ink-soft hover:border-leaf-edge hover:bg-leaf-3'
-            }`}
-          >
-            {c.label} <span className="tabular-nums opacity-60">{count(c.id)}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {list.map((c) => (
-          <Card key={c.t} card={c} open={open.has(c.t)} onToggle={() => toggle(c.t)} />
-        ))}
+        <span className="text-[0.75rem] text-slate">Flip, filter by topic, or shuffle.</span>
       </div>
     </section>
   )

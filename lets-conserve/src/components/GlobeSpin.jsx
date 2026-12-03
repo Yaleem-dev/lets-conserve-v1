@@ -6,7 +6,7 @@ export default function GlobeSpin({ className = 'h-24 w-24' }) {
     <span aria-hidden="true" className={`pointer-events-none block overflow-hidden rounded-full ${className}`}>
       <style>{`
         @keyframes lcGlobeSpin { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .lc-globe-track { animation: lcGlobeSpin 18s linear infinite; }
+        .lc-globe-track { animation: lcGlobeSpin 9s linear infinite; }
         @media (prefers-reduced-motion: reduce) { .lc-globe-track { animation: none; } }
       `}</style>
       <svg viewBox="0 0 100 100" className="h-full w-full">
