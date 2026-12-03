@@ -11,6 +11,7 @@ import Quest from './views/Quest.jsx'
 import Explore from './views/Explore.jsx'
 import ElNino from './views/ElNino.jsx'
 import News from './views/News.jsx'
+import AIEnvironment from './views/AIEnvironment.jsx'
 import Founder from './views/Founder.jsx'
 import Support from './views/Support.jsx'
 import { LangCtx, LangSelect, LangDirSync, LANGS, makeT, makeC, useContentReady } from './i18n.jsx'
@@ -65,7 +66,7 @@ const TABS = [
   { id: 'explore', label: 'Explore', icon: 'explore' },
 ]
 
-const VALID = new Set([...TABS.map((t) => t.id), 'el-nino', 'news', 'founder', 'support'])
+const VALID = new Set([...TABS.map((t) => t.id), 'el-nino', 'news', 'ai-environment', 'founder', 'support'])
 
 /* One section, one real path. "/" is home, every other view owns a clean
    top-level path, so the address bar never shows a hash. The host rewrites
@@ -79,6 +80,7 @@ const PATHS = {
   explore: '/explore',
   'el-nino': '/el-nino',
   news: '/news',
+  'ai-environment': '/ai-environment',
   founder: '/founder',
   support: '/support',
 }
@@ -243,6 +245,7 @@ function AppInner() {
         {view === 'explore' && <Explore go={go} />}
         {view === 'el-nino' && <ElNino go={go} />}
         {view === 'news' && <News go={go} />}
+        {view === 'ai-environment' && <AIEnvironment go={go} />}
         {view === 'founder' && <Founder go={go} />}
         {view === 'support' && <Support go={go} />}
         </Boundary>

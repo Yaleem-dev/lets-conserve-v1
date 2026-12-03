@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Art, Doodle, Icon, TopArt } from '../components/StickmanArt.jsx'
 import { Btn, Chapter, Chip, Pill, Segmented, Ext, LangNotice } from '../components/ui.jsx'
 import { guideGroups, organizations, regions, regionLabel } from '../data/content.js'
+import RecommendOrg from '../components/RecommendOrg.jsx'
 import { useT } from '../i18n.jsx'
 
 const BRAND = {
@@ -92,6 +93,7 @@ export default function Discover({ go }) {
           options={[
             { id: 'orgs', label: t('discover.directory') },
             { id: 'acts', label: t('discover.guides') },
+            { id: 'add', label: 'Add a group' },
           ]}
         />
       </div>
@@ -156,6 +158,8 @@ export default function Discover({ go }) {
           )}
         </section>
       )}
+
+      {tab === 'add' && <RecommendOrg />}
 
       {tab === 'acts' && (
         <section className="shell mt-5 pb-9">

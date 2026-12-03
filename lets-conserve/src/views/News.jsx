@@ -197,6 +197,33 @@ export default function News({ go }) {
         </div>
       </section>
 
+      <section className="shell mt-5 pb-7">
+        <a
+          href="/ai-environment"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+            e.preventDefault()
+            go('ai-environment')
+          }}
+          className="flex flex-col gap-3 rounded-[18px] border-[2px] border-[#17603c] bg-[#eef9dc] p-4 transition-colors hover:bg-[#e3f6c6] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="min-w-0">
+            <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#17603c]">
+              Also under Daily News
+            </span>
+            <h2 className="mt-1 text-[1.0625rem] leading-snug">AI and the environment</h2>
+            <p className="mt-1 max-w-lg text-[0.8125rem] leading-snug text-ink-soft">
+              What training and running a model costs in electricity and water, what it gives back, and
+              ten ways to use it without making things worse.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#17603c] bg-white px-3.5 py-2 text-[0.8125rem] font-bold text-green-deep">
+            Open
+            <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2.4} />
+          </span>
+        </a>
+      </section>
+
       <section className="shell pb-10">
         <Chapter>{t('news.links')}</Chapter>
         <ul className="mt-2 flex flex-wrap gap-2">

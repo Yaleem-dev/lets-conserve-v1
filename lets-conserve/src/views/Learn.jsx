@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Art, Doodle, Icon, TopArt } from '../components/StickmanArt.jsx'
 import { Btn, Chapter, Chip, Pill, Meter, LangNotice } from '../components/ui.jsx'
+import Flashcards from '../components/Flashcards.jsx'
 import { learnTopics, learnCategories, facts, quizQuestions, videos } from '../data/content.js'
 import { useT, useC } from '../i18n.jsx'
 import { factsPool } from '../data/factpool.js'
@@ -277,6 +278,8 @@ export default function Learn({ quiz, recordQuiz, go }) {
           ))}
         </div>
       </section>
+
+      <Flashcards />
 
       <section className="shell pb-7">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
