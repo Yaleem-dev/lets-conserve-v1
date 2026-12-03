@@ -29,7 +29,7 @@ export default function CreatureShareCard({ creature, creatureKey }) {
   const id = useId().replace(/:/g, '')
   const name = c(`c.${creatureKey}.name`, creature.name)
   const trait = c(`c.${creatureKey}.tag`, creature.tag)
-  const url = new URL(window.location.href); url.hash = 'home'; url.searchParams.set('creature', creatureKey)
+  const url = new URL(window.location.href); url.pathname = '/'; url.hash = ''; url.searchParams.set('creature', creatureKey)
   const link = url.toString()
 
   const png = async () => {

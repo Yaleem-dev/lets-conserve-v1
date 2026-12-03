@@ -67,31 +67,86 @@ const TABS = [
 
 const VALID = new Set([...TABS.map((t) => t.id), 'el-nino', 'news', 'founder', 'support'])
 
-function readHash() {
-  const h = window.location.hash.replace('#', '').trim()
-  return VALID.has(h) ? h : 'home'
+/* One section, one real path. "/" is home, every other view owns a clean
+   top-level path, so the address bar never shows a hash. The host rewrites
+   unknown paths back to index.html (see vercel.json), which is what makes a
+   direct hit on /founder survive a refresh. */
+const PATHS = {
+  home: '/',
+  learn: '/learn',
+  discover: '/discover',
+  quest: '/quest',
+  explore: '/explore',
+  'el-nino': '/el-nino',
+  news: '/news',
+  founder: '/founder',
+  support: '/support',
+}
+
+const VIEW_FOR_PATH = Object.fromEntries(Object.entries(PATHS).map(([id, path]) => [path, id]))
+
+export function pathFor(id) {
+  return PATHS[id] || '/'
+}
+
+function pathOf(loc) {
+  const raw = loc.pathname.replace(/\/+$/, '')
+  return raw === '' ? '/' : raw
+}
+
+/* An old #learn link the founder may still have shared: honour it once, then
+   replace it with the clean path. */
+function legacyHashId(loc) {
+  const h = (loc.hash || '').replace('#', '').trim()
+  return VALID.has(h) ? h : null
+}
+
+function initialView() {
+  const legacy = legacyHashId(window.location)
+  if (legacy) return legacy
+  return VIEW_FOR_PATH[pathOf(window.location)] || 'home'
 }
 
 function AppInner() {
   const { t: tr, lang } = useContext(LangCtx)
-  const [view, setView] = useState(readHash)
+  const [view, setView] = useState(initialView)
   const [menu, setMenu] = useState(false)
   const week = useMemo(() => currentWeek(), [])
   const { points, quiz, isDone, toggleQuest, recordQuiz, reset } = useProgress(quests)
 
   useEffect(() => {
-    const onHash = () => setView(readHash())
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    /* legacy /#learn -> /learn, without leaving a hash in the address bar */
+    const legacy = legacyHashId(window.location)
+    if (legacy) window.history.replaceState({ view: legacy }, '', pathFor(legacy))
+
+    const onPop = () => {
+      setView(initialView())
+      setMenu(false)
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   const go = (id) => {
     if (!VALID.has(id)) return
     setView(id)
     setMenu(false)
-    if (window.location.hash !== `#${id}`) window.history.replaceState(null, '', `#${id}`)
+    const path = pathFor(id)
+    if (pathOf(window.location) !== path) window.history.pushState({ view: id }, '', path)
     window.scrollTo({ top: 0 })
   }
+
+  /* real hrefs, so a nav link can be copied, opened in a new tab or indexed,
+     while a plain left click still swaps the view without a reload */
+  const linkProps = (id) => ({
+    href: pathFor(id),
+    onClick: (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      e.preventDefault()
+      go(id)
+    },
+  })
 
   useEffect(() => {
     const label = tr(`nav.${view}`)
@@ -125,17 +180,16 @@ function AppInner() {
 
             <nav aria-label={tr('nav.primary')} className="hidden items-center gap-0.5 md:flex">
               {TABS.map((t) => (
-                <button
+                <a
                   key={t.id}
-                  type="button"
-                  onClick={() => go(t.id)}
+                  {...linkProps(t.id)}
                   aria-current={view === t.id ? 'page' : undefined}
                   className={`relative rounded-full px-3.5 py-2 text-[0.875rem] font-bold transition-colors ${
                     view === t.id ? 'bg-leaf text-green-deep shadow-[inset_0_0_0_1.5px_var(--color-leaf-edge)]' : 'text-ink-soft hover:bg-leaf-3 hover:text-green-deep'
                   }`}
                 >
                   {tr(`nav.${t.id}`)}
-                </button>
+                </a>
               ))}
             </nav>
 
@@ -160,17 +214,16 @@ function AppInner() {
           <nav aria-label={tr('nav.mobile')} className="border-t-[1.5px] border-line bg-card md:hidden">
             <div className="shell py-2">
               {TABS.map((t) => (
-                <button
+                <a
                   key={t.id}
-                  type="button"
-                  onClick={() => go(t.id)}
+                  {...linkProps(t.id)}
                   className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-[0.9375rem] font-bold ${
                     view === t.id ? 'bg-leaf text-green-deep shadow-[inset_0_0_0_1.5px_var(--color-leaf-edge)]' : 'text-ink-soft'
                   }`}
                 >
                   <Icon name={t.icon} className="h-4 w-4" />
                   {tr(`nav.${t.id}`)}
-                </button>
+                </a>
               ))}
             </div>
           </nav>
@@ -220,20 +273,20 @@ function AppInner() {
               <ul className="space-y-1.5">
                 {TABS.filter((t) => t.id !== 'home').map((t) => (
                   <li key={t.id}>
-                    <button type="button" onClick={() => go(t.id)} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
+                    <a {...linkProps(t.id)} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
                       {tr(`nav.${t.id}`)}
-                    </button>
+                    </a>
                   </li>
                 ))}
                 <li>
-                  <button type="button" onClick={() => go('founder')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
+                  <a {...linkProps('founder')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
                     {tr('nav.founder')}
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button type="button" onClick={() => go('support')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
+                  <a {...linkProps('support')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
                     {tr('footer.support')}
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>

@@ -129,13 +129,16 @@ export default function Founder({ go }) {
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#17603c]" />
             Founder &middot; Tariq Lawal
           </span>
-          <a
-            href="#collaboration"
+          <button
+            type="button"
+            onClick={() =>
+              document.getElementById('collaboration')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
             className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#2f7da6] bg-white px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-[#1d5fa8]"
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2f7da6]" />
             Built with Abdulhaleem Saheed-Yusuf
-          </a>
+          </button>
         </div>
       </section>
 
