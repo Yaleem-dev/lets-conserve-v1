@@ -57,12 +57,16 @@ function CatPill({ id, active, label, onClick }) {
   )
 }
 
-function Card({ topic, tint = 'bg-panel' }) {
+function Card({ topic }) {
   const c = useC()
   const t = useT()
   const [open, setOpen] = useState(false)
   return (
-    <article data-explainer={topic.id} className={`learn-explainer overflow-hidden rounded-[18px] border-[1.5px] border-line ${tint}`}>
+    <article
+      data-explainer={topic.id}
+      className="learn-explainer overflow-hidden rounded-[18px] border-[2px] bg-white"
+      style={{ borderColor: toneForCat(topic.category).edge }}
+    >
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 p-4 text-left">
         <img
           src={`/art/ui/learn-${topic.imageKey || topic.id}.png`}
@@ -268,8 +272,8 @@ export default function Learn({ quiz, recordQuiz, go }) {
           ))}
         </div>
         <div className="learn-explainer-list">
-          {list.map((t, n) => (
-            <Card key={t.id} topic={t} tint={TINTS[n % TINTS.length]} />
+          {list.map((t) => (
+            <Card key={t.id} topic={t} />
           ))}
         </div>
       </section>

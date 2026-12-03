@@ -1,0 +1,15 @@
+Copyright (c) 2026 Tariq Lawal. All rights reserved.
+
+Let's Conserve is proprietary software. This repository and the source code,
+design files, copy and artwork in it are not open source and are not licensed
+for reuse, redistribution, resale or for making derivative works, except with
+written permission from the copyright holder.
+
+Reading the code for review or security purposes is welcome. Copying it into
+another product is not.
+
+Third party services keep their own terms: React, Vite and Tailwind CSS remain
+under their respective licences, and YouTube, Crowdr, EmailJS and the news
+feeds named in the app are used under their own terms.
+
+Written permission requests: team-tariqlawal@proton.me

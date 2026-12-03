@@ -9,7 +9,7 @@ import SaveProgress from '../components/SaveProgress.jsx'
 import VideoPlayer from '../components/VideoPlayer.jsx'
 import { factsPool } from '../data/factpool.js'
 import { Btn, Chapter, Chip, LangNotice } from '../components/ui.jsx'
-import { organizations, resources } from '../data/content.js'
+import { organizations, resources, DONATE_URL } from '../data/content.js'
 import { useT, useC } from '../i18n.jsx'
 
 export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
@@ -116,14 +116,18 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-[18px] border-[1.5px] border-line bg-chalk p-2">
-            <VideoPlayer
-              videoId="S2SMvfGe72U"
-              start={302}
-              title="Lil Dicky, Earth (clean censored version)"
-              caption="Lil Dicky, Earth (clean censored version) · 5:02"
-            />
-          </div>
+        </div>
+      </section>
+
+      {/* --------------------------- THE FILM ------------------------ */}
+      <section className="shell mt-4" aria-label="Earth, by Lil Dicky">
+        <div className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-chalk p-2">
+          <VideoPlayer
+            videoId="S2SMvfGe72U"
+            start={302}
+            title="Lil Dicky, Earth (clean censored version)"
+            caption="Lil Dicky, Earth (clean censored version) · 5:02"
+          />
         </div>
       </section>
 
@@ -308,12 +312,21 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href="mailto:team-tariqlawal@proton.me"
-              className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-leaf-edge bg-leaf px-4 py-2 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-leaf-2"
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-warm-edge bg-warm px-4 py-2 text-[0.9375rem] font-bold text-warm-ink transition-colors hover:bg-warm-2"
             >
               <Icon name="arrow" className="h-4 w-4" strokeWidth={2.4} />
-              {t('home.supportUs')}
+              Donate
             </a>
+            <button
+              type="button"
+              onClick={() => go('support')}
+              className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-leaf-edge bg-leaf px-4 py-2 text-[0.9375rem] font-bold text-green-deep transition-colors hover:bg-leaf-2"
+            >
+              {t('home.supportUs')}
+            </button>
             <button
               type="button"
               onClick={copyEmail}

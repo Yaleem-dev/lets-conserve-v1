@@ -11,6 +11,8 @@ import Quest from './views/Quest.jsx'
 import Explore from './views/Explore.jsx'
 import ElNino from './views/ElNino.jsx'
 import News from './views/News.jsx'
+import Founder from './views/Founder.jsx'
+import Support from './views/Support.jsx'
 import { LangCtx, LangSelect, LangDirSync, LANGS, makeT, makeC, useContentReady } from './i18n.jsx'
 
 
@@ -63,7 +65,7 @@ const TABS = [
   { id: 'explore', label: 'Explore', icon: 'explore' },
 ]
 
-const VALID = new Set([...TABS.map((t) => t.id), 'el-nino', 'news'])
+const VALID = new Set([...TABS.map((t) => t.id), 'el-nino', 'news', 'founder', 'support'])
 
 function readHash() {
   const h = window.location.hash.replace('#', '').trim()
@@ -188,6 +190,8 @@ function AppInner() {
         {view === 'explore' && <Explore go={go} />}
         {view === 'el-nino' && <ElNino go={go} />}
         {view === 'news' && <News go={go} />}
+        {view === 'founder' && <Founder go={go} />}
+        {view === 'support' && <Support go={go} />}
         </Boundary>
       </main>
 
@@ -221,6 +225,16 @@ function AppInner() {
                     </button>
                   </li>
                 ))}
+                <li>
+                  <button type="button" onClick={() => go('founder')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
+                    {tr('nav.founder')}
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => go('support')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
+                    {tr('footer.support')}
+                  </button>
+                </li>
               </ul>
             </div>
 

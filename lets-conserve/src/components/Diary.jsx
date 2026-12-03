@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Btn, Chapter } from './ui.jsx'
 import { Icon } from './StickmanArt.jsx'
 import { useT } from '../i18n.jsx'
+import { DONATE_URL, MATTIE_URL } from '../data/content.js'
 
 /* An open, local-only journal. Nothing leaves the browser: entries live in
    localStorage so the section works offline and without an account.
@@ -125,7 +126,7 @@ export default function Diary() {
               rows={5}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder={t('diary.lede')}
+              placeholder="How are you doing today?"
               className="w-full resize-y rounded-xl border-[1.5px] border-line bg-paper/85 px-3 py-2.5 text-[0.9375rem] leading-relaxed text-ink outline-none focus:border-leaf-edge"
             />
 
@@ -142,14 +143,15 @@ export default function Diary() {
                 <Icon name={showPrompts ? 'close' : 'learn'} className="h-3.5 w-3.5" strokeWidth={2.4} />
                 {t('diary.promptToggle')}
               </button>
-              <button
-                type="button"
-                onClick={() => setUnlocked(COLORS.map((c) => c.id))}
+              <a
+                href={DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-warm-edge bg-warm px-3 py-1.5 text-[0.75rem] font-bold text-warm-ink"
               >
                 {t('diary.unlock')}
                 <Icon name="arrow" className="h-3 w-3" strokeWidth={2.4} />
-              </button>
+              </a>
             </div>
 
             {showPrompts && (
@@ -187,7 +189,7 @@ export default function Diary() {
                 ))}
               </span>
               <a
-                href="https://mattiematters.org/about-mattie/"
+                href={MATTIE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[0.75rem] font-bold text-green-deep underline decoration-2 underline-offset-4"

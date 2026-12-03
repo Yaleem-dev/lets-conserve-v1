@@ -7,6 +7,11 @@
 
 export const APP_DESCRIPTION = 'Your personal guide for eco-action'
 
+/* One place for the links the buttons, the journal and the founder page share. */
+export const DONATE_URL = 'https://www.oncrowdr.com/'
+export const MATTIE_URL = 'https://mattiespeacefoundation.org/about-mattie-stepanek'
+export const CONTACT_EMAIL = 'team-tariqlawal@proton.me'
+
 /* -------------------------------- LEARN ---------------------------- */
 
 export const learnCategories = ['All', 'Climate', 'Nature', 'Ocean', 'Geography', 'Waste', 'Forests']
@@ -464,6 +469,11 @@ export const resources = [
   { id: 'grist', name: 'Grist', category: 'News', art: 'climate', url: 'https://grist.org/', why: 'Independent climate reporting.' },
   { id: 'ycc', name: 'Yale Climate Connections', category: 'News', art: 'learn', url: 'https://yaleclimateconnections.org/', why: 'Daily climate news and solutions.' },
   { id: 'inaturalist', name: 'iNaturalist', category: 'Other', art: 'garden', url: 'https://www.inaturalist.org/', why: 'Log species from your phone.' },
+  { id: 'climatescience', name: 'ClimateScience', category: 'Learning', art: 'climate', url: 'https://climatescience.org/', why: 'Free courses, plus a youth olympiad.' },
+  { id: 'khanacademy', name: 'Khan Academy', category: 'Learning', art: 'learn', url: 'https://www.khanacademy.org/science/ap-college-environmental-science', why: 'Free lessons and practice, AP environmental science.' },
+  { id: 'coursera', name: 'Coursera', category: 'Learning', art: 'learn', url: 'https://www.coursera.org/learn/climate-change-mitigation', why: 'University courses on cutting emissions.' },
+  { id: 'edx', name: 'edX', category: 'Learning', art: 'learn', url: 'https://www.edx.org/learn/climate-change', why: 'Climate courses from many universities.' },
+  { id: 'owid', name: 'Our World in Data', category: 'Data', art: 'climate', url: 'https://ourworldindata.org/climate-change', why: 'Long, sourced charts on every climate topic.' },
   { id: 'iucn', name: 'International Union for Conservation of Nature (IUCN)', region: 'Global', kind: 'org', art: 'nature', url: 'https://iucn.org/', note: 'The species Red List.' },
   { id: 'ci', name: 'Conservation International', region: 'Global', kind: 'org', art: 'forest', url: 'https://www.conservation.org/', note: 'Science led protection.' },
   { id: 'birdlife', name: 'BirdLife International', region: 'Global', kind: 'org', art: 'garden', url: 'https://www.birdlife.org/', note: 'Birds and key habitats.' },
