@@ -302,7 +302,11 @@ export default function EcoCreaturesQuiz() {
 
         <div className="mt-3 flex gap-1.5" role="progressbar" aria-label={t('creatures.journey')} aria-valuemin={0} aria-valuemax={PROMPTS.length} aria-valuenow={step}>
           {PROMPTS.map((_, n) => (
-            <span key={n} className={`h-1.5 flex-1 rounded-full ${n < step ? 'bg-alert' : 'bg-line-soft'}`} />
+            <span
+              key={n}
+              className={`h-1.5 flex-1 rounded-full ${n < step ? '' : 'bg-line-soft'}`}
+              style={n < step ? { background: '#17603c' } : undefined}
+            />
           ))}
         </div>
       </div>
