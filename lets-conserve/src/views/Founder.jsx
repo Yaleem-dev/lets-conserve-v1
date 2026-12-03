@@ -94,6 +94,20 @@ const ARTICLES = [
   },
 ]
 
+const COLLAB = {
+  eyebrow: 'In collaboration with',
+  name: 'Abdulhaleem Saheed-Yusuf',
+  role: 'Full-stack developer',
+  body: [
+    "Abdulhaleem Saheed-Yusuf is a Lagos-based full-stack web and mobile developer and an Artificial Intelligence and Robotics student at the University of Lagos (UNILAG). Growing up in Nigeria, he saw firsthand how digital tools are often built without everyday people in mind, sparking his drive to create clean, accessible technology that solves real community challenges.",
+    "Teaming up with Tariq Lawal on Let's Conserve, Abdulhaleem architected, designed, and built the platform from the ground up. He believes technology works best when it removes friction, turning climate education, weekly quests, and daily reflection into an experience anyone can pick up and use.",
+  ],
+  links: [
+    { label: 'Portfolio', url: 'https://yaleem-dev.vercel.app' },
+    { label: 'GitHub', url: 'https://github.com/Yaleem-dev' },
+  ],
+}
+
 export default function Founder({ go }) {
   return (
     <div className="route-view">
@@ -110,6 +124,19 @@ export default function Founder({ go }) {
         <h1 className="display mt-2 max-w-2xl text-[2rem] leading-tight md:text-[2.7rem]">
           The Earth-loving human behind Let&rsquo;s Conserve.
         </h1>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#17603c] bg-[#eef9dc] px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-green-deep">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#17603c]" />
+            Founder &middot; Tariq Lawal
+          </span>
+          <a
+            href="#collaboration"
+            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#2f7da6] bg-white px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-[#1d5fa8]"
+          >
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2f7da6]" />
+            Built with Abdulhaleem Saheed-Yusuf
+          </a>
+        </div>
       </section>
 
       <section className="shell mt-5">
@@ -195,12 +222,44 @@ export default function Founder({ go }) {
         </div>
       </section>
 
+      <section id="collaboration" className="shell scroll-mt-24 pb-4">
+        <article className="rounded-[18px] border-[2px] border-[#17603c] bg-white p-4 md:p-5">
+          <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#17603c]">
+            {COLLAB.eyebrow}
+          </span>
+          <h2 className="mt-1 text-[1.125rem] leading-snug md:text-[1.25rem]">{COLLAB.name}</h2>
+          <p className="mt-0.5 text-[0.75rem] font-semibold text-slate">{COLLAB.role}</p>
+          <div className="mt-2 grid gap-2 md:grid-cols-2">
+            {COLLAB.body.map((para, i) => (
+              <p key={i} className="text-[0.875rem] leading-relaxed text-ink-soft">
+                {para}
+              </p>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t-[1.5px] border-line pt-3">
+            {COLLAB.links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep underline-offset-2 hover:underline"
+              >
+                {l.label}
+                <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
+              </a>
+            ))}
+          </div>
+        </article>
+      </section>
+
       <section className="shell pb-10">
         <div className="card-chalk flex flex-wrap items-center justify-between gap-3 p-5">
           <div className="min-w-0">
             <Chapter tone="dark">Keep it going</Chapter>
             <p className="mt-1 max-w-md text-[0.9375rem] text-leaf-3">
-              Let&rsquo;s Conserve is built by one person and a growing circle of supporters.
+              Let&rsquo;s Conserve is led by Tariq Lawal in collaboration with Abdulhaleem
+              Saheed-Yusuf and a growing circle of supporters.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
