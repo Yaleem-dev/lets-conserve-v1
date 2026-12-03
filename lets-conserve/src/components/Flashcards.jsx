@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Btn, Chapter } from './ui.jsx'
+import CardGlyph, { glyphFor } from './CardGlyph.jsx'
 import { CARD_CATS, FLASHCARDS } from '../data/flashcards.js'
 
 /* A wide, deliberately varied palette. Colour is picked from each card's
@@ -55,27 +56,39 @@ export function Flashcard({ card, index, open, onToggle }) {
           transition: 'transform 420ms ease',
         }}
       >
-        {/* front */}
+        {/* front: a drawn glyph for the word itself, its topic, then the term */}
         <span
-          className="absolute inset-0 flex flex-col justify-between rounded-[16px] border-[1.5px] p-3"
+          className="absolute inset-0 flex flex-col rounded-[16px] border-[1.5px] p-3"
           style={{ backfaceVisibility: 'hidden', background: tone.bg, borderColor: tone.edge }}
         >
-          <span
-            className="text-[0.5625rem] font-bold uppercase tracking-[0.1em]"
-            style={{ color: tone.ink, opacity: 0.75 }}
-          >
-            {catLabel(card.c)}
+          <span className="flex items-start justify-between gap-2">
+            <span
+              className="text-[0.5625rem] font-bold uppercase tracking-[0.1em]"
+              style={{ color: tone.ink, opacity: 0.75 }}
+            >
+              {catLabel(card.c)}
+            </span>
+            <CardGlyph name={glyphFor(card)} color={tone.edge} className="h-5 w-5 shrink-0" strokeWidth={1.6} />
           </span>
-          <span className="text-[0.9375rem] font-bold leading-tight" style={{ color: tone.ink }}>
+          <span
+            className="mt-auto text-[1.0625rem] leading-none"
+            style={{ color: tone.ink, opacity: 0.45 }}
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 48 24" className="h-4 w-10" fill="none" stroke={tone.edge} strokeWidth="2" strokeLinecap="round">
+              <path d="M2 12c6-6 12-6 18 0s12 6 18 0" />
+            </svg>
+          </span>
+          <span className="mt-1 text-[0.9375rem] font-bold leading-tight" style={{ color: tone.ink }}>
             {card.t}
           </span>
-          <span className="text-[0.625rem] font-semibold" style={{ color: tone.ink, opacity: 0.6 }}>
+          <span className="mt-1.5 text-[0.625rem] font-semibold" style={{ color: tone.ink, opacity: 0.6 }}>
             Tap to flip
           </span>
         </span>
-        {/* back */}
+        {/* back: the same glyph, so the word keeps its picture when flipped */}
         <span
-          className="absolute inset-0 flex items-center rounded-[16px] border-[1.5px] p-3"
+          className="absolute inset-0 flex flex-col rounded-[16px] border-[1.5px] p-3"
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
@@ -83,7 +96,13 @@ export function Flashcard({ card, index, open, onToggle }) {
             borderColor: tone.edge,
           }}
         >
-          <span className="text-[0.8125rem] leading-snug" style={{ color: tone.ink }}>
+          <span className="flex items-center gap-1.5">
+            <CardGlyph name={glyphFor(card)} color={tone.edge} className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+            <span className="truncate text-[0.625rem] font-bold uppercase tracking-[0.08em]" style={{ color: tone.ink, opacity: 0.7 }}>
+              {card.t}
+            </span>
+          </span>
+          <span className="mt-1.5 flex-1 overflow-hidden text-[0.75rem] leading-snug" style={{ color: tone.ink }}>
             {card.d}
           </span>
         </span>
