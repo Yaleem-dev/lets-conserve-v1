@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n.jsx'
 
-/* YouTube refuses to autoplay with sound until a visitor has interacted with the
-   page, so this tries the loud version first, keeps the video playing muted if
-   the browser says no, and turns the sound on at the first tap, key press or
-   scroll. Nothing here can override the browser rule; it only reacts to it. */
+/* YouTube will not start a video with sound until the browser trusts the page,
+   so this asks for the loud start once, keeps the picture moving quietly if it
+   is refused, and never touches the volume again on its own.
+
+   Why that matters: calling unMute() on an autoplaying player without a genuine
+   user activation inside the frame makes Chrome pause the video. A phone scroll
+   begins with a touchstart, and a trackpad scroll begins with a wheel event, so
+   any "unmute on gesture" listener that includes those fires on every scroll and
+   silently stops the picture. Sound is therefore only ever turned on by a real
+   click on the button (or the player's own speaker icon), and a passive scroll
+   watchdog does the one thing that is always allowed: keep a muted player
+   playing. */
 
 const API_SRC = 'https://www.youtube.com/iframe_api'
 let apiPromise = null
@@ -30,27 +38,33 @@ function loadApi() {
   return apiPromise
 }
 
-export default function VideoPlayer({
-  videoId,
-  start = 0,
-  title,
-  caption,
-}) {
+const PLAYING = [1, 3] // playing, buffering
+const ENDED = 0
+
+export default function VideoPlayer({ videoId, start = 0, title, caption }) {
   const t = useT()
   const host = useRef(null)
+  const wrap = useRef(null)
   const player = useRef(null)
+  const settled = useRef(false)
   const [status, setStatus] = useState('loading') // loading | loud | muted | unsupported
   const [playing, setPlaying] = useState(false)
+
+  const mark = (key, value) => {
+    if (wrap.current) wrap.current.dataset[key] = value
+  }
 
   useEffect(() => {
     let live = true
     let settle
+    let clock
 
     loadApi().then((YT) => {
       if (!live || !YT || !host.current) {
         if (live) setStatus('unsupported')
         return
       }
+
       player.current = new YT.Player(host.current, {
         videoId,
         host: 'https://www.youtube-nocookie.com',
@@ -67,28 +81,47 @@ export default function VideoPlayer({
         events: {
           onReady: (event) => {
             const p = event.target
+
+            clock = window.setInterval(() => {
+              try {
+                mark('playerTime', p.getCurrentTime().toFixed(1))
+                mark('playerMuted', p.isMuted() ? '1' : '0')
+              } catch {
+                /* player torn down between ticks */
+              }
+            }, 1000)
+
+            /* One loud attempt, and only while the page is still untouched. If
+               the visitor arrived from a click on another page, the browser may
+               already trust us and hand over sound immediately. */
+            let trusted = false
             try {
-              p.unMute()
-              p.setVolume(100)
+              trusted = Boolean(navigator.userActivation?.isActive)
+            } catch {
+              trusted = false
+            }
+            try {
+              if (trusted) {
+                p.unMute()
+                p.setVolume(100)
+              }
               p.playVideo()
             } catch {
-              /* the browser will decide below */
+              /* the settle step decides what happens next */
             }
-            /* Give the browser a moment to accept or refuse the loud start. */
+
             settle = window.setTimeout(() => {
               if (!live) return
               let muted = true
               let running = false
               try {
                 muted = p.isMuted()
-                const code = p.getPlayerState()
-                running = code === 1 || code === 3
+                running = PLAYING.includes(p.getPlayerState())
               } catch {
                 muted = true
               }
+              settled.current = true
               if (muted || !running) {
-                /* Sound was refused, or the loud start left the picture paused.
-                   Either way keep it moving quietly rather than stuck. */
                 try {
                   p.mute()
                   p.playVideo()
@@ -99,11 +132,12 @@ export default function VideoPlayer({
               } else {
                 setStatus('loud')
               }
-            }, 1200)
+            }, 1400)
           },
           onStateChange: (event) => {
             if (!live) return
             setPlaying(event.data === 1)
+            mark('playerState', String(event.data))
           },
         },
       })
@@ -112,6 +146,7 @@ export default function VideoPlayer({
     return () => {
       live = false
       if (settle) window.clearTimeout(settle)
+      if (clock) window.clearInterval(clock)
       try {
         player.current?.destroy?.()
       } catch {
@@ -120,41 +155,103 @@ export default function VideoPlayer({
     }
   }, [videoId, start])
 
-  /* The first real gesture anywhere on the page unlocks sound for good. */
+  /* The scroll watchdog. It waits for the scrolling to pause, then checks the
+     picture. If the browser (or an accidental volume change) stopped it, the
+     player is put back into muted playback, which needs no permission. Volume is
+     never modified here. */
   useEffect(() => {
-    if (status !== 'muted') return
-    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll']
-    const unlock = () => {
-      const p = player.current
-      if (!p) return
-      try {
-        p.unMute()
-        p.setVolume(100)
-        p.playVideo()
-        setStatus('loud')
-      } catch {
-        /* leave the sound off rather than throwing */
-      }
+    let timer
+    const onScroll = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (!settled.current) return
+        const p = player.current
+        if (!p || typeof p.getPlayerState !== 'function') return
+        let code = -1
+        try {
+          code = p.getPlayerState()
+        } catch {
+          return
+        }
+        if (code === ENDED) return
+        if (!PLAYING.includes(code)) {
+          try {
+            p.mute()
+            p.playVideo()
+          } catch {
+            /* give up quietly */
+          }
+          setStatus('muted')
+        }
+      }, 450)
     }
-    events.forEach((e) => window.addEventListener(e, unlock, { once: true, passive: true }))
-    return () => events.forEach((e) => window.removeEventListener(e, unlock))
-  }, [status])
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
+  /* A real click is the only thing that can turn sound on. If the browser still
+     refuses, the picture is put back into muted playback instead of freezing. */
   const turnSoundOn = () => {
     const p = player.current
     if (!p) return
+    const previous = Number(wrap.current?.dataset.playerUnlocks || '0') + 1
+    mark('playerUnlocks', String(previous))
     try {
       p.unMute()
       p.setVolume(100)
       p.playVideo()
-      setStatus('loud')
     } catch {
-      /* keep the muted stream */
+      return
     }
+    window.setTimeout(() => {
+      let code = -1
+      try {
+        code = p.getPlayerState()
+      } catch {
+        return
+      }
+      if (PLAYING.includes(code)) {
+        setStatus('loud')
+        return
+      }
+      try {
+        p.playVideo()
+      } catch {
+        /* fall through */
+      }
+      window.setTimeout(() => {
+        let again = -1
+        try {
+          again = p.getPlayerState()
+        } catch {
+          return
+        }
+        if (PLAYING.includes(again)) setStatus('loud')
+        else {
+          try {
+            p.mute()
+            p.playVideo()
+          } catch {
+            /* nothing else to try */
+          }
+          setStatus('muted')
+        }
+      }, 900)
+    }, 800)
   }
 
   return (
-    <div data-player-status={status} data-player-playing={playing ? '1' : '0'}>
+    <div
+      ref={wrap}
+      data-player-status={status}
+      data-player-playing={playing ? '1' : '0'}
+      data-player-time="0"
+      data-player-muted="1"
+      data-player-unlocks="0"
+    >
       <div className="relative aspect-video w-full overflow-hidden bg-chalk">
         <div ref={host} className="absolute inset-0 h-full w-full" title={title} />
       </div>
