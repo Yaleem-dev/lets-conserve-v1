@@ -41,7 +41,7 @@ function loadApi() {
 const PLAYING = [1, 3] // playing, buffering
 const ENDED = 0
 
-export default function VideoPlayer({ videoId, start = 0, title, caption }) {
+export default function VideoPlayer({ videoId, start = 0, title }) {
   const t = useT()
   const host = useRef(null)
   const wrap = useRef(null)
@@ -254,24 +254,18 @@ export default function VideoPlayer({ videoId, start = 0, title, caption }) {
     >
       <div className="relative aspect-video w-full overflow-hidden bg-chalk">
         <div ref={host} className="absolute inset-0 h-full w-full" title={title} />
-      </div>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[0.75rem] font-semibold text-ink-soft">
-          {caption}
-          {status === 'loud' && <span className="font-normal text-slate"> · {t('video.soundOn')}</span>}
-          {status === 'muted' && <span className="font-normal text-slate"> · {t('video.mutedNote')}</span>}
-        </p>
+
         {status === 'muted' && (
           <button
             type="button"
             onClick={turnSoundOn}
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-leaf-edge bg-leaf px-3 py-1.5 text-[0.75rem] font-bold text-green-deep transition-colors hover:bg-leaf-2"
+            className="absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#17603c] bg-[#eef9dc]/95 px-2.5 py-1.5 text-[0.6875rem] font-bold text-green-deep shadow-[0_1px_6px_rgba(0,0,0,0.18)] transition-colors hover:bg-[#e3f6c6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4z" />
               <path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8" />
             </svg>
-            {t('video.soundButton')}
+            Play our theme song
           </button>
         )}
       </div>

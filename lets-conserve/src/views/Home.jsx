@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Art, Doodle, Icon, HeroArt, TopArt } from '../components/StickmanArt.jsx'
+import GlobeSpin from '../components/GlobeSpin.jsx'
 import EcoCreaturesQuiz from '../components/EcoCreaturesQuiz.jsx'
 import { ElNinoTeaser } from './ElNino.jsx'
 import { NewsTeaser } from './News.jsx'
@@ -82,16 +83,20 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
       </section>
 
       <section className="shell mt-3 md:mt-4">
-        <div className="card-hero relative overflow-hidden px-5 py-6 text-center sm:px-6 sm:py-8 md:px-10 md:py-10">
+        <div
+          className="relative overflow-hidden rounded-[22px] border-[1.5px] px-5 py-6 text-center sm:px-6 sm:py-8 md:px-10 md:py-10"
+          style={{ background: 'linear-gradient(180deg, #eaf6ff 0%, #d8ecfb 100%)', borderColor: '#a9cdea' }}
+        >
           <Chapter>{t('home.welcome')}</Chapter>
           <h1
-            className="display mx-auto mt-3 max-w-2xl text-ink"
-            style={{ fontSize: 'clamp(1.6rem, 6.2vw, 2.9rem)' }}
+            className="display mx-auto mt-3 max-w-2xl"
+            style={{ fontSize: 'clamp(1.6rem, 6.2vw, 2.9rem)', color: '#12406e' }}
           >
             {t('home.heroA')}
             <br />
             {t('home.heroB')} <span className="text-brand-green">{t('home.heroC')}</span>
           </h1>
+          <GlobeSpin className="absolute -right-5 top-1/2 h-20 w-20 -translate-y-1/2 sm:-right-3 sm:h-28 sm:w-28 md:right-4 md:h-32 md:w-32" />
         </div>
       </section>
 
@@ -102,7 +107,6 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
             videoId="S2SMvfGe72U"
             start={302}
             title="Lil Dicky, Earth (clean censored version)"
-            caption="Lil Dicky, Earth (clean censored version) · 5:02"
           />
         </div>
       </section>

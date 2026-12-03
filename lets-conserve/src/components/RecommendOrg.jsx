@@ -167,22 +167,9 @@ export default function RecommendOrg() {
             <ol className="mt-2 space-y-1.5 text-[0.8125rem] leading-snug text-[#3b2870]">
               <li>1. Your suggestion lands in a spreadsheet.</li>
               <li>2. Someone opens the link and checks the group is real and active.</li>
-              <li>3. If it fits, it is added to the directory with its own colour.</li>
+              <li>3. If it fits, it is added to the directory.</li>
             </ol>
           </div>
-
-          {!RECOMMEND_ENDPOINT && (
-            <div className="rounded-[16px] border-[1.5px] border-[#b8862f] bg-[#fdf1c6] p-4">
-              <h3 className="text-[0.875rem] font-bold text-[#5a4409]">Owner note: connect the sheet</h3>
-              <p className="mt-1.5 text-[0.75rem] leading-relaxed text-[#5a4409]">
-                This form is built and working, but no sheet URL is set, so suggestions stay in the
-                visitor’s browser. Paste your Apps Script <code>/exec</code> URL into
-                <code> VITE_RECOMMEND_SHEET_URL</code> (or the constant at the top of
-                <code> src/components/RecommendOrg.jsx</code>) and redeploy. This card disappears on
-                its own once a URL exists.
-              </p>
-            </div>
-          )}
 
           {saved.length > 0 && (
             <div className="rounded-[16px] border-[1.5px] border-line bg-white p-4">
