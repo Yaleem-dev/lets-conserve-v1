@@ -87,16 +87,16 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
           className="relative overflow-hidden rounded-[22px] border-[1.5px] px-5 py-6 text-center sm:px-6 sm:py-8 md:px-10 md:py-10"
           style={{ background: 'linear-gradient(180deg, #eaf6ff 0%, #d8ecfb 100%)', borderColor: '#a9cdea' }}
         >
+          <GlobeSpin className="relative z-10 mx-auto mb-3 h-16 w-16 sm:absolute sm:right-1 sm:top-1/2 sm:mb-0 sm:h-24 sm:w-24 sm:-translate-y-1/2 md:right-4 md:h-32 md:w-32" />
           <Chapter>{t('home.welcome')}</Chapter>
           <h1
-            className="display mx-auto mt-3 max-w-2xl"
-            style={{ fontSize: 'clamp(1.6rem, 6.2vw, 2.9rem)', color: '#12406e' }}
+            className="display mx-auto mt-3 max-w-2xl sm:pr-20 md:pr-28"
+            style={{ fontSize: 'clamp(1.45rem, 6.2vw, 2.9rem)', color: '#12406e' }}
           >
             {t('home.heroA')}
             <br />
             {t('home.heroB')} <span className="text-brand-green">{t('home.heroC')}</span>
           </h1>
-          <GlobeSpin className="absolute -right-5 top-1/2 h-20 w-20 -translate-y-1/2 sm:-right-3 sm:h-28 sm:w-28 md:right-4 md:h-32 md:w-32" />
         </div>
       </section>
 
