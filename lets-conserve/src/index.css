@@ -296,3 +296,28 @@
   contain: layout paint;
 }
 .fact-sketch svg { height: 100%; width: 100%; display: block; }
+
+/* Collaborator card: a soft multi-hue wash with two faint layers on top, so the
+   card reads as drawn artwork rather than a flat fill. Text sits on very light
+   pastel, so every line stays well above the AA contrast floor. */
+.collab-card {
+  isolation: isolate;
+}
+.collab-ribbon {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.78), transparent 62%),
+    radial-gradient(95% 80% at 0% 100%, rgba(255, 255, 255, 0.62), transparent 58%);
+}
+.collab-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(58, 99, 184, 0.18) 1px, transparent 1.2px);
+  background-size: 13px 13px;
+}

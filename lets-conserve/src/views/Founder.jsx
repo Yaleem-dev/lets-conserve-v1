@@ -260,32 +260,62 @@ export default function Founder({ go }) {
       </section>
 
       <section id="collaboration" className="shell scroll-mt-24 pb-4">
-        <article className="rounded-[18px] border-[2px] border-[#17603c] bg-white p-4 md:p-5">
-          <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#17603c]">
-            {COLLAB.eyebrow}
-          </span>
-          <h2 className="mt-1 text-[1.125rem] leading-snug md:text-[1.25rem]">{COLLAB.name}</h2>
-          <p className="mt-0.5 text-[0.75rem] font-semibold text-slate">{COLLAB.role}</p>
-          <div className="mt-2 grid gap-2 md:grid-cols-2">
+        <article
+          className="collab-card relative overflow-hidden rounded-[20px] border-[2px] p-4 md:p-5"
+          style={{
+            background:
+              'linear-gradient(135deg, #e8f0ff 0%, #eae4fb 28%, #ffe9f3 55%, #fff0db 78%, #e6f7ec 100%)',
+            borderColor: '#3a63b8',
+          }}
+        >
+          {/* two faint drawn bands so the card reads as art, not a flat fill */}
+          <span aria-hidden="true" className="collab-ribbon" />
+          <span aria-hidden="true" className="collab-dots" />
+
+          <div className="relative flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3a63b8] px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-white">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#fdf1c6]" />
+              {COLLAB.eyebrow}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#8a3fb0] bg-[#f7e9ff] px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#4d1c69]">
+              Co-designer and builder
+            </span>
+          </div>
+
+          <h2 className="relative mt-2 text-[1.125rem] leading-snug md:text-[1.25rem]" style={{ color: '#22303c' }}>
+            {COLLAB.name}
+          </h2>
+          <p className="relative mt-0.5 text-[0.75rem] font-bold" style={{ color: '#3b2870' }}>
+            {COLLAB.role}
+          </p>
+
+          <div className="relative mt-2 grid gap-2 md:grid-cols-2">
             {COLLAB.body.map((para, i) => (
-              <p key={i} className="text-[0.875rem] leading-relaxed text-ink-soft">
+              <p key={i} className="text-[0.875rem] leading-relaxed" style={{ color: '#22303c' }}>
                 {para}
               </p>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t-[1.5px] border-line pt-3">
-            {COLLAB.links.map((l) => (
-              <a
-                key={l.url}
-                href={l.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep underline-offset-2 hover:underline"
-              >
-                {l.label}
-                <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
-              </a>
-            ))}
+
+          <div className="relative mt-3 flex flex-wrap items-center gap-2 border-t-[1.5px] pt-3" style={{ borderColor: 'rgba(58, 99, 184, 0.28)' }}>
+            {COLLAB.links.map((l, i) => {
+              const chip = i === 0
+                ? { bg: '#ddf5f0', edge: '#2c8b7d', ink: '#14453c' }
+                : { bg: '#fde8f7', edge: '#a63b96', ink: '#5e1a54' }
+              return (
+                <a
+                  key={l.url}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-1.5 text-[0.75rem] font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: chip.bg, borderColor: chip.edge, color: chip.ink }}
+                >
+                  {l.label}
+                  <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
+                </a>
+              )
+            })}
           </div>
         </article>
       </section>
