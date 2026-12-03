@@ -93,7 +93,7 @@ export default function CreatureShareCard({ creature, creatureKey }) {
           {wrap(name, 23).map((line, i) => <text key={i} x="540" y={950 + i * 65} fontSize="58" fontWeight="700">{line}</text>)}
           {wrap(trait).map((line, i) => <text key={i} x="540" y={1082 + i * 40} fontSize="30">{line}</text>)}
           <path d="M440 1180q100 10 200 0" stroke="#28563e" strokeWidth="2" fill="none"/>
-          <text x="540" y="1250" fontSize="27">lets-conserve.vercel.app</text>
+          <text x="540" y="1250" fontSize="27">www.lets-conserve.guide</text>
         </g>
       </svg>
       <div className="mt-3 flex flex-wrap justify-center gap-2">

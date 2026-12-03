@@ -100,7 +100,7 @@ const COLLAB = {
   role: 'Full-stack developer',
   body: [
     "Abdulhaleem Saheed-Yusuf is a Lagos-based full-stack web and mobile developer and an Artificial Intelligence and Robotics student at the University of Lagos (UNILAG). Growing up in Nigeria, he saw firsthand how digital tools are often built without everyday people in mind, sparking his drive to create clean, accessible technology that solves real community challenges.",
-    "Teaming up with Tariq Lawal on Let's Conserve, Abdulhaleem architected, designed, and built the platform from the ground up. He believes technology works best when it removes friction, turning climate education, weekly quests, and daily reflection into an experience anyone can pick up and use.",
+    "Teaming up with Tariq Lawal on Let's Conserve, Abdulhaleem co-designed and built the platform from the ground up. He believes technology works best when it removes friction, turning climate education, weekly quests, and daily reflection into an experience anyone can pick up and use.",
   ],
   links: [
     { label: 'Portfolio', url: 'https://yaleem-dev.vercel.app' },
@@ -125,8 +125,8 @@ export default function Founder({ go }) {
           The Earth-loving human behind Let&rsquo;s Conserve.
         </h1>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#17603c] bg-[#eef9dc] px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-green-deep">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#17603c]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#12406e] bg-[#1d5fa8] px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-white">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" />
             Founder &middot; Tariq Lawal
           </span>
           <button
@@ -164,21 +164,21 @@ export default function Founder({ go }) {
 
       <section className="shell mt-4 pb-7">
         <div className="grid gap-4 md:grid-cols-2 md:items-start">
-          <div className="rounded-[18px] border-[2px] border-[#2f7da6] bg-white p-4 md:p-5">
-            <p className="text-[0.9375rem] leading-relaxed text-ink-soft">
+          <div className="rounded-[18px] border-[2px] border-[#12406e] bg-[#1d5fa8] p-4 md:p-5">
+            <p className="text-[0.9375rem] leading-relaxed text-white">
               Tariq Lawal is the Earth-loving human behind Let&rsquo;s Conserve. He grew up on Lagos
               Island, a coastal area of Nigeria&rsquo;s commercial capital. At 17, he organized the
               first-ever public demonstration for climate change in his community, bringing together
               kids and teens. Ever since, he has been committed to mobilizing people to take action to
               protect our natural world.
             </p>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
               However, he soon realized that taking action wasn&rsquo;t accessible to everyone. Efforts
               to engage people were often focused on educated audiences, while recommended strategies
               sometimes overlooked the realities of those in the Global Majority. He wasn&rsquo;t okay
               with that, and it left him feeling restless.
             </p>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
               Over the past two years, he has been relentlessly committed to addressing this gap. This
               led him to start Let&rsquo;s Conserve, an effort to make taking eco-action accessible to
               everyday people through technology, culture, and public engagement. He strongly believes
