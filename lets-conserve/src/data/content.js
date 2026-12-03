@@ -8,7 +8,8 @@
 export const APP_DESCRIPTION = 'Your personal guide for eco-action'
 
 /* One place for the links the buttons, the journal and the founder page share. */
-export const DONATE_URL = 'https://www.oncrowdr.com/'
+export const DONATE_URL =
+  'https://www.oncrowdr.com/explore/c/make-taking-action-to-conserve-the-earth-more-accesible'
 export const MATTIE_URL = 'https://mattiespeacefoundation.org/about-mattie-stepanek'
 export const CONTACT_EMAIL = 'team-tariqlawal@proton.me'
 

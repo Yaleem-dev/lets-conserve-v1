@@ -1,5 +1,7 @@
 import { Btn, Chapter, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
+import VideoPlayer from '../components/VideoPlayer.jsx'
+import CardGlyph from '../components/CardGlyph.jsx'
 import { DONATE_URL } from '../data/content.js'
 
 /* "Meet Our Founder". The palette is deliberately blue with green growing out of
@@ -121,7 +123,10 @@ export default function Founder({ go }) {
 
       <section className="shell mt-4">
         <Chapter>Meet our founder</Chapter>
-        <h1 className="display mt-2 max-w-2xl text-[2rem] leading-tight md:text-[2.7rem]">
+        <h1
+          className="display mt-2 max-w-2xl text-[2rem] leading-tight md:text-[2.7rem]"
+          style={{ color: '#12406e' }}
+        >
           The Earth-loving human behind Let&rsquo;s Conserve.
         </h1>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -200,6 +205,22 @@ export default function Founder({ go }) {
         </div>
       </section>
 
+      <section className="shell mt-4 pb-1" aria-label="Welcome to Zootopia">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b-[1.5px] border-line pb-2">
+          <Chapter>Something he keeps coming back to</Chapter>
+          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-slate">
+            Zootopia &middot; from 0:05
+          </span>
+        </div>
+        <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
+          <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
+        </div>
+        <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
+          A whole city built on the idea that every kind of creature belongs in it. That is the
+          picture Let&rsquo;s Conserve keeps in mind.
+        </p>
+      </section>
+
       <section className="shell pb-7">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
           <Chapter>Read more about him</Chapter>
@@ -221,6 +242,33 @@ export default function Founder({ go }) {
                 <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
               </span>
             </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell pb-7" aria-label="Drawn by Tariq">
+        <div className="mb-3 border-b-[1.5px] border-line pb-3">
+          <Chapter>His sketchbook</Chapter>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { glyph: 'butterfly', tone: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870', t: 'Creatures first', d: 'Every campaign starts with the animal it is for, drawn before it is written.' },
+            { glyph: 'forest', tone: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b', t: 'Lagos Island green', d: 'Coastal trees, wet streets and the sea at the end of the road.' },
+            { glyph: 'sun', tone: '#fff0db', edge: '#b56a1f', ink: '#4e2b06', t: 'Made by hand', d: 'The app is drawn and lettered by people, not pulled from a template.' },
+          ].map((a) => (
+            <article
+              key={a.t}
+              className="rounded-[18px] border-[1.5px] p-4"
+              style={{ background: a.tone, borderColor: a.edge }}
+            >
+              <CardGlyph name={a.glyph} color={a.edge} className="h-9 w-9" strokeWidth={1.5} />
+              <h3 className="mt-2.5 text-[0.9375rem] font-bold leading-tight" style={{ color: a.ink }}>
+                {a.t}
+              </h3>
+              <p className="mt-1 text-[0.8125rem] leading-relaxed" style={{ color: a.ink, opacity: 0.9 }}>
+                {a.d}
+              </p>
+            </article>
           ))}
         </div>
       </section>

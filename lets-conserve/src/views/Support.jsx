@@ -23,8 +23,8 @@ const USES = [
     tone: '#b8862f',
   },
   {
-    title: 'Young contributors',
-    body: 'Paying writers, translators and illustrators for work they do for the app.',
+    title: 'Compensating contributors',
+    body: 'Compensating writers, translators and illustrators for work they do for the app.',
     tone: '#b8452f',
   },
 ]

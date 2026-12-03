@@ -286,6 +286,12 @@ function AppInner() {
                     </a>
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="chapter mb-2.5 text-leaf">{tr('footer.about')}</p>
+              <ul className="space-y-1.5">
                 <li>
                   <a {...linkProps('founder')} className="text-[0.8125rem] text-paper/85 hover:text-leaf">
                     {tr('nav.founder')}

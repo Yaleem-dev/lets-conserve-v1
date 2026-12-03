@@ -800,6 +800,66 @@ const sw = {
 Object.assign(en, WEATHER.en)
 Object.assign(en, DIARY.en)
 
+/* The footer splits its links into two labelled groups. Keeping the second
+   label here means every locale names it, instead of falling back to English. */
+const ABOUT = {
+  en: { 'footer.about': 'About' },
+  es: { 'footer.about': 'Acerca de' },
+  fr: { 'footer.about': 'À propos' },
+  zh: { 'footer.about': '关于' },
+  hi: { 'footer.about': 'परिचय' },
+  pt: { 'footer.about': 'Sobre' },
+  sw: { 'footer.about': 'Kuhusu' },
+  ar: { 'footer.about': 'حول' },
+  ti: { 'footer.about': 'ብዛዕባ' },
+  om: { 'footer.about': 'Waa’ee' },
+  ha: { 'footer.about': 'Game da' },
+  yo: { 'footer.about': 'Nipa' },
+  ig: { 'footer.about': 'Banyere' },
+  pcm: { 'footer.about': 'About us' },
+  ff: { 'footer.about': 'Baɗte' },
+  wo: { 'footer.about': 'Ci seen' },
+  zu: { 'footer.about': 'Mayelana' },
+  xh: { 'footer.about': 'Malunga' },
+  af: { 'footer.about': 'Oor' },
+  sn: { 'footer.about': 'Nezve' },
+  rw: { 'footer.about': 'Ibyerekeye' },
+  bm: { 'footer.about': 'A kɔrɔ' },
+  tw: { 'footer.about': 'Fa ho' },
+  am: { 'footer.about': 'ስለ' },
+  so: { 'footer.about': 'Ku saabsan' },
+  mg: { 'footer.about': 'Mombamomba' },
+  de: { 'footer.about': 'Über uns' },
+  it: { 'footer.about': 'Chi siamo' },
+  nl: { 'footer.about': 'Over ons' },
+  pl: { 'footer.about': 'O nas' },
+  ja: { 'footer.about': '概要' },
+  ko: { 'footer.about': '소개' },
+  vi: { 'footer.about': 'Giới thiệu' },
+  th: { 'footer.about': 'เกี่ยวกับ' },
+  id: { 'footer.about': 'Tentang' },
+  ms: { 'footer.about': 'Tentang' },
+  tl: { 'footer.about': 'Tungkol' },
+  bn: { 'footer.about': 'সম্পর্কে' },
+  ur: { 'footer.about': 'تعارف' },
+  fa: { 'footer.about': 'درباره' },
+  tr: { 'footer.about': 'Hakkında' },
+  ta: { 'footer.about': 'பற்றி' },
+  ne: { 'footer.about': 'बारेमा' },
+  sv: { 'footer.about': 'Om oss' },
+  da: { 'footer.about': 'Om os' },
+  nb: { 'footer.about': 'Om oss' },
+  fi: { 'footer.about': 'Tietoja' },
+  el: { 'footer.about': 'Σχετικά' },
+  cs: { 'footer.about': 'O nás' },
+  hu: { 'footer.about': 'Rólunk' },
+  ro: { 'footer.about': 'Despre' },
+  ru: { 'footer.about': 'О нас' },
+  uk: { 'footer.about': 'Про нас' },
+  hr: { 'footer.about': 'O nama' },
+  ca: { 'footer.about': 'Sobre' },
+}
+
 const BASE = {
   en, es, fr, zh, hi, pt, sw,
   ar, ti, om,
@@ -819,7 +879,7 @@ const NEW = {
 Object.assign(BASE, NEW)
 
 export const STRINGS = Object.keys(BASE).reduce((acc, id) => {
-  const merged = { ...BASE[id], ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}) }
+  const merged = { ...BASE[id], ...(ABOUT[id] || {}), ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}) }
   if (id !== 'en') {
     for (const k of Object.keys(en)) if (!merged[k]) merged[k] = en[k]
   }
