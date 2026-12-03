@@ -12,6 +12,7 @@ import Explore from './views/Explore.jsx'
 import ElNino from './views/ElNino.jsx'
 import News from './views/News.jsx'
 import AIEnvironment from './views/AIEnvironment.jsx'
+import IntroSplash from './components/IntroSplash.jsx'
 import Founder from './views/Founder.jsx'
 import Support from './views/Support.jsx'
 import { LangCtx, LangSelect, LangDirSync, LANGS, makeT, makeC, useContentReady } from './i18n.jsx'
@@ -161,6 +162,7 @@ function AppInner() {
 
   return (
     <div className="min-h-screen">
+      <IntroSplash />
       <Analytics />
       <LangDirSync />
       <LookDefs />

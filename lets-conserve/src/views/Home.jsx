@@ -82,25 +82,43 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
       </section>
 
       <section className="shell mt-3 md:mt-4">
-        <div className="card-hero relative overflow-hidden px-5 py-7 sm:px-6 sm:py-8 md:px-10 md:py-11">
-          <div className="relative grid items-center gap-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8">
+        <div className="card-hero relative overflow-hidden px-5 py-6 text-center sm:px-6 sm:py-8 md:px-10 md:py-10">
+          <Chapter>{t('home.welcome')}</Chapter>
+          <h1
+            className="display mx-auto mt-3 max-w-2xl text-ink"
+            style={{ fontSize: 'clamp(1.6rem, 6.2vw, 2.9rem)' }}
+          >
+            {t('home.heroA')}
+            <br />
+            {t('home.heroB')} <span className="text-brand-green">{t('home.heroC')}</span>
+          </h1>
+        </div>
+      </section>
+
+      {/* --------------------------- THE FILM ------------------------ */}
+      <section className="shell mt-4" aria-label="Earth, by Lil Dicky">
+        <div className="mx-auto w-full max-w-[400px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5 sm:max-w-[460px]">
+          <VideoPlayer
+            videoId="S2SMvfGe72U"
+            start={302}
+            title="Lil Dicky, Earth (clean censored version)"
+            caption="Lil Dicky, Earth (clean censored version) · 5:02"
+          />
+        </div>
+      </section>
+
+      {/* ----------------- RAINBOW, THE THREE LINES, ACTIONS ---------- */}
+      <section className="shell mt-4">
+        <div className="card relative overflow-hidden p-5">
+          <div className="grid items-center gap-5 md:grid-cols-[0.85fr_1.15fr]">
+            <HeroArt className="mx-auto h-32 w-full max-w-[240px] sm:h-40" />
             <div className="min-w-0">
-              <Chapter>{t('home.welcome')}</Chapter>
-              <h1
-                className="display mt-3 text-ink"
-                style={{ fontSize: 'clamp(1.65rem, 6.6vw, 3.1rem)' }}
-              >
-                {t('home.heroA')}
-                <br />
-                {t('home.heroB')} <span className="text-brand-green">{t('home.heroC')}</span>
-              </h1>
-              <p className="mt-3 flex flex-col gap-0.5 text-[0.9375rem] font-bold leading-snug">
+              <p className="flex flex-col gap-0.5 text-[1rem] font-bold leading-snug">
                 <span className="text-brand-blue">{t('home.line1')}</span>
                 <span className="text-blush-ink">{t('home.line2')}</span>
                 <span className="text-mint-ink">{t('home.line3')}</span>
               </p>
-
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-wrap gap-2.5">
                 <Btn variant="warm" onClick={() => go('quest')}>
                   {t('home.weekQuest')}
                   <Icon name="arrow" className="h-4 w-4" />
@@ -110,24 +128,7 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
                 </Btn>
               </div>
             </div>
-
-            <div className="w-full min-w-0">
-              <HeroArt className="h-36 w-full sm:h-44" />
-            </div>
           </div>
-
-        </div>
-      </section>
-
-      {/* --------------------------- THE FILM ------------------------ */}
-      <section className="shell mt-4" aria-label="Earth, by Lil Dicky">
-        <div className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-chalk p-2">
-          <VideoPlayer
-            videoId="S2SMvfGe72U"
-            start={302}
-            title="Lil Dicky, Earth (clean censored version)"
-            caption="Lil Dicky, Earth (clean censored version) · 5:02"
-          />
         </div>
       </section>
 
