@@ -51,7 +51,7 @@ const en = {
   'video.soundOn': 'Sound on',
   'video.mutedNote': 'Sound off, tap to listen',
   'video.soundButton': 'Tap for sound',
-  'nav.founder': 'Meet our Founder',
+  'nav.founder': 'Meet our founder',
   'game.kicker': 'Game',
   'game.title': 'Nature tic-tac-toe',
   'game.lede': 'You are the leaf. The rain plays against you.',

@@ -126,7 +126,7 @@ export default function Diary() {
               rows={5}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="How are you doing today?"
+              placeholder={t('diary.placeholder')}
               className="w-full resize-y rounded-xl border-[1.5px] border-line bg-paper/85 px-3 py-2.5 text-[0.9375rem] leading-relaxed text-ink outline-none focus:border-leaf-edge"
             />
 
