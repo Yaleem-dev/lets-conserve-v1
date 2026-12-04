@@ -93,6 +93,12 @@ const ARTICLES = [
     url: 'https://www.wearefamilyfoundation.org/2026-gtls/tariq-lawal',
     note: 'A profile among young leaders from around the world.',
   },
+  {
+    title: 'Tariq Lawal, Young Planet Leader',
+    source: 'Young Planet Leaders',
+    url: 'https://youngplanetleaders.org/leaders/tariq-lawal',
+    note: 'His profile in a global network of young conservation leaders.',
+  },
 ]
 
 /* One tint per article card, dark ink on pastel so every line stays legible. */
@@ -100,6 +106,7 @@ const ARTICLE_TONES = [
   { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' },
   { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' },
   { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' },
+  { bg: '#fde7e2', edge: '#a5462e', ink: '#6d2a1a' },
 ]
 
 const COLLAB = {
@@ -171,16 +178,6 @@ export default function Founder({ go }) {
           </div>
         </figure>
 
-        <div className="mt-4">
-          <Chapter>Something he keeps coming back to</Chapter>
-          <div className="mx-auto mt-2 w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
-            <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
-          </div>
-          <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
-            A whole city built on the idea that every kind of creature belongs in it. That is the
-            picture Let&rsquo;s Conserve keeps in mind.
-          </p>
-        </div>
       </section>
 
       <section className="shell mt-4 pb-7">
@@ -216,6 +213,20 @@ export default function Founder({ go }) {
             </blockquote>
           </figure>
         </div>
+      </section>
+
+      {/* The film sits below the bio: read who he is first, then watch. */}
+      <section className="shell mt-5">
+        <div className="mb-3 border-b-[1.5px] border-line pb-3">
+          <Chapter>Something he keeps coming back to</Chapter>
+        </div>
+        <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
+          <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
+        </div>
+        <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
+          A whole city built on the idea that every kind of creature belongs in it. That is the
+          picture Let&rsquo;s Conserve keeps in mind.
+        </p>
       </section>
 
       <section className="shell pb-7">
