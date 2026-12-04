@@ -33,8 +33,6 @@ export default function FlashcardsPage({ go }) {
     setOpen(new Set())
   }
 
-  const count = (id) => (id === 'all' ? FLASHCARDS.length : FLASHCARDS.filter((c) => c.c === id).length)
-
   return (
     <div className="route-view">
       <section className="shell pt-4 pb-7">
@@ -69,7 +67,7 @@ export default function FlashcardsPage({ go }) {
                   : 'border-line bg-panel text-ink-soft hover:border-leaf-edge hover:bg-leaf-3'
               }`}
             >
-              {c.label} <span className="tabular-nums opacity-60">{count(c.id)}</span>
+              {c.label}
             </button>
           ))}
         </div>
