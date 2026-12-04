@@ -4,6 +4,7 @@
    for these keys only; everything else on the site still translates. */
 
 const en = {
+  'diary.headline': 'Write from your heart.',
   'diary.placeholder': 'How are you doing today?',
   'nav.founder': 'Meet our founder',
 
@@ -49,6 +50,7 @@ const en = {
 }
 
 const es = {
+  'diary.headline': 'Escribe desde el corazón.',
   'diary.placeholder': '¿Cómo estás hoy?',
   'nav.founder': 'Conoce a nuestro fundador',
 
@@ -94,6 +96,7 @@ const es = {
 }
 
 const fr = {
+  'diary.headline': 'Écrivez avec le cœur.',
   'diary.placeholder': 'Comment allez-vous aujourd’hui ?',
   'nav.founder': 'Rencontrez notre fondateur',
 
@@ -139,6 +142,7 @@ const fr = {
 }
 
 const pt = {
+  'diary.headline': 'Escreva do coração.',
   'diary.placeholder': 'Como você está hoje?',
   'nav.founder': 'Conheça nosso fundador',
 
@@ -184,6 +188,7 @@ const pt = {
 }
 
 const ar = {
+  'diary.headline': 'اكتب من قلبك.',
   'diary.placeholder': 'كيف حالك اليوم؟',
   'nav.founder': 'تعرّف على مؤسسنا',
 
@@ -229,6 +234,7 @@ const ar = {
 }
 
 const zh = {
+  'diary.headline': '用心去写。',
   'diary.placeholder': '你今天好吗？',
   'nav.founder': '认识我们的创始人',
 
@@ -272,6 +278,7 @@ const zh = {
 }
 
 const hi = {
+  'diary.headline': 'दिल से लिखिए।',
   'diary.placeholder': 'आज आप कैसे हैं?',
   'nav.founder': 'हमारे संस्थापक से मिलें',
 
@@ -317,6 +324,7 @@ const hi = {
 }
 
 const sw = {
+  'diary.headline': 'Andika kwa moyo wako.',
   'diary.placeholder': 'Habari yako leo?',
   'nav.founder': 'Mfahamu mwanzilishi wetu',
 
@@ -362,6 +370,7 @@ const sw = {
 }
 
 const ha = {
+  'diary.headline': 'Rubuta daga zuciyarka.',
   'diary.placeholder': 'Yaya kake a yau?',
   'nav.founder': 'Haɗu da wanda ya kafa mu',
 
@@ -407,6 +416,7 @@ const ha = {
 }
 
 const yo = {
+  'diary.headline': 'Kọ̀wé láti inú ọkàn rẹ.',
   'diary.placeholder': 'Báwo ni o ṣe wà lónìí?',
   'nav.founder': 'Pàdé olùdásílẹ̀ wa',
 
@@ -452,6 +462,7 @@ const yo = {
 }
 
 const ig = {
+  'diary.headline': 'Dee site n’obi gị.',
   'diary.placeholder': 'Kelee ka dị taa?',
   'nav.founder': 'Zute onye guzobere anyị',
 
@@ -498,6 +509,7 @@ const ig = {
 }
 
 const pcm = {
+  'diary.headline': 'Write from your heart.',
   'diary.placeholder': 'How you dey today?',
   'nav.founder': 'Meet our founder',
 
@@ -543,6 +555,7 @@ const pcm = {
 }
 
 const de = {
+  'diary.headline': 'Schreib aus dem Herzen.',
   'diary.placeholder': 'Wie geht es dir heute?',
   'nav.founder': 'Unseren Gründer kennenlernen',
 
