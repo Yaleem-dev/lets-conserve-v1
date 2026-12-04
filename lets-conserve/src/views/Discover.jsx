@@ -93,7 +93,7 @@ export default function Discover({ go }) {
           options={[
             { id: 'orgs', label: t('discover.directory') },
             { id: 'acts', label: t('discover.guides') },
-            { id: 'add', label: 'Add a group' },
+            { id: 'add', label: t('discover.addGroup') },
           ]}
         />
       </div>

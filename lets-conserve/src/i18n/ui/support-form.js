@@ -4,6 +4,8 @@
    for these keys only; everything else on the site still translates. */
 
 const en = {
+  'discover.addGroup': 'Add a group',
+  'diary.promptToggle': 'Need a prompt?',
   'diary.headline': 'Write from your heart.',
   'diary.placeholder': 'How are you doing today?',
   'nav.founder': 'Meet our founder',
@@ -50,6 +52,8 @@ const en = {
 }
 
 const es = {
+  'discover.addGroup': 'Añadir un grupo',
+  'diary.promptToggle': '¿Necesitas una idea?',
   'diary.headline': 'Escribe desde el corazón.',
   'diary.placeholder': '¿Cómo estás hoy?',
   'nav.founder': 'Conoce a nuestro fundador',
@@ -96,6 +100,8 @@ const es = {
 }
 
 const fr = {
+  'discover.addGroup': 'Ajouter un groupe',
+  'diary.promptToggle': 'Besoin d’une idée ?',
   'diary.headline': 'Écrivez avec le cœur.',
   'diary.placeholder': 'Comment allez-vous aujourd’hui ?',
   'nav.founder': 'Rencontrez notre fondateur',
@@ -142,6 +148,8 @@ const fr = {
 }
 
 const pt = {
+  'discover.addGroup': 'Adicionar um grupo',
+  'diary.promptToggle': 'Precisa de uma ideia?',
   'diary.headline': 'Escreva do coração.',
   'diary.placeholder': 'Como você está hoje?',
   'nav.founder': 'Conheça nosso fundador',
@@ -188,6 +196,8 @@ const pt = {
 }
 
 const ar = {
+  'discover.addGroup': 'أضف مجموعة',
+  'diary.promptToggle': 'تحتاج فكرة؟',
   'diary.headline': 'اكتب من قلبك.',
   'diary.placeholder': 'كيف حالك اليوم؟',
   'nav.founder': 'تعرّف على مؤسسنا',
@@ -234,6 +244,8 @@ const ar = {
 }
 
 const zh = {
+  'discover.addGroup': '添加组织',
+  'diary.promptToggle': '需要提示吗？',
   'diary.headline': '用心去写。',
   'diary.placeholder': '你今天好吗？',
   'nav.founder': '认识我们的创始人',
@@ -278,6 +290,8 @@ const zh = {
 }
 
 const hi = {
+  'discover.addGroup': 'समूह जोड़ें',
+  'diary.promptToggle': 'कोई सुझाव चाहिए?',
   'diary.headline': 'दिल से लिखिए।',
   'diary.placeholder': 'आज आप कैसे हैं?',
   'nav.founder': 'हमारे संस्थापक से मिलें',
@@ -324,6 +338,8 @@ const hi = {
 }
 
 const sw = {
+  'discover.addGroup': 'Ongeza kikundi',
+  'diary.promptToggle': 'Unahitaji kidokezo?',
   'diary.headline': 'Andika kwa moyo wako.',
   'diary.placeholder': 'Habari yako leo?',
   'nav.founder': 'Mfahamu mwanzilishi wetu',
@@ -370,6 +386,8 @@ const sw = {
 }
 
 const ha = {
+  'discover.addGroup': 'Ƙara ƙungiya',
+  'diary.promptToggle': 'Kana bukatar shawara?',
   'diary.headline': 'Rubuta daga zuciyarka.',
   'diary.placeholder': 'Yaya kake a yau?',
   'nav.founder': 'Haɗu da wanda ya kafa mu',
@@ -416,6 +434,8 @@ const ha = {
 }
 
 const yo = {
+  'discover.addGroup': 'Fi ẹgbẹ́ kún',
+  'diary.promptToggle': 'Ṣé o nílò àbá?',
   'diary.headline': 'Kọ̀wé láti inú ọkàn rẹ.',
   'diary.placeholder': 'Báwo ni o ṣe wà lónìí?',
   'nav.founder': 'Pàdé olùdásílẹ̀ wa',
@@ -462,6 +482,8 @@ const yo = {
 }
 
 const ig = {
+  'discover.addGroup': 'Tinye otu',
+  'diary.promptToggle': 'Ị chọrọ ntụnye?',
   'diary.headline': 'Dee site n’obi gị.',
   'diary.placeholder': 'Kelee ka dị taa?',
   'nav.founder': 'Zute onye guzobere anyị',
@@ -509,6 +531,8 @@ const ig = {
 }
 
 const pcm = {
+  'discover.addGroup': 'Add a group',
+  'diary.promptToggle': 'You need prompt?',
   'diary.headline': 'Write from your heart.',
   'diary.placeholder': 'How you dey today?',
   'nav.founder': 'Meet our founder',
@@ -555,6 +579,8 @@ const pcm = {
 }
 
 const de = {
+  'discover.addGroup': 'Gruppe hinzufügen',
+  'diary.promptToggle': 'Brauchst du einen Impuls?',
   'diary.headline': 'Schreib aus dem Herzen.',
   'diary.placeholder': 'Wie geht es dir heute?',
   'nav.founder': 'Unseren Gründer kennenlernen',
