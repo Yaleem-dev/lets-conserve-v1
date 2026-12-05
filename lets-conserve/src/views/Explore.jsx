@@ -9,6 +9,7 @@ const TOOL_TONE = {
   Calculators: { bg: '#f2a63c', ink: '#3f2202' },
   Learning: { bg: '#5b3fa8', ink: '#eae4fb' },
   News: { bg: '#b8452f', ink: '#fbe2e2' },
+  Documentaries: { bg: '#7a2b24', ink: '#fbe2e2' },
   Other: { bg: '#2e8b7a', ink: '#d9f2ea' },
 }
 const toneFor = (c) => TOOL_TONE[c] || { bg: '#2f7d4f', ink: '#ddf3e4' }
@@ -46,6 +47,15 @@ function ToolIcon({ name, className = 'h-4 w-4' }) {
         <path d="M4 6h12v13H5.6A1.6 1.6 0 0 1 4 17.4Z" />
         <path d="M16 9h3.4A1.6 1.6 0 0 1 21 10.6v7A1.4 1.4 0 0 1 19.6 19H16" />
         <path d="M7 9.4h6M7 12.4h6M7 15.4h4" />
+      </svg>
+    )
+  }
+  if (name === 'Documentaries') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...shared}>
+        <rect x="3" y="6.4" width="18" height="12.6" rx="2.2" />
+        <path d="M7.4 6.4 9.6 3.4M12 6.4l2.2-3M16.6 6.4l2.2-3" />
+        <path d="M10.2 10.4v4.6l3.8-2.3Z" />
       </svg>
     )
   }

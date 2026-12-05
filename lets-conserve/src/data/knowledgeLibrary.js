@@ -15,6 +15,8 @@ const EPA_ALUMINIUM = 'https://archive.epa.gov/wastes/conserve/tools/localgov/we
 const IPBES_POLLEN = 'https://www.ipbes.net/article/press-release-pollinators-vital-our-food-supply-under-threat'
 const WHO_HEAT = 'https://www.who.int/news-room/questions-and-answers/item/heatwaves-how-to-stay-cool'
 const CLIMATE_CO2 = 'https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide'
+const WMO_2024 = 'https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level'
+const EPA_HEAT = 'https://www.epa.gov/heatislands'
 
 const imageFor = { Climate: 'climate', Nature: 'pollution', Ocean: 'ocean', Geography: 'geography', Waste: 'circular', Forests: 'forests' }
 function topic(id, category, title, lede, points, fact, source) {
@@ -95,6 +97,50 @@ export const knowledgeRounds = [
       'Warming therefore tracks the running total emitted, not the current yearly rate.',
       'Cutting methane and other short-lived gases slows the rate sooner.',
     ], 'The total is the thermostat; the rate is how fast the dial turns.', CLIMATE_CO2),
+  ],
+  [
+    topic('deep-current', 'Ocean', 'The slow conveyor', 'Cold water sinks and travels.', [
+      'Cold, salty water sinks near the poles and creeps along the sea floor.',
+      'The loop carries heat around the planet over centuries, not days.',
+      'Melting ice adds fresh water, which can weaken that sinking.',
+    ], 'The ocean moves heat the way the atmosphere moves weather, only slower.', UN_OCEAN),
+    topic('half-a-degree', 'Climate', 'Why half a degree matters', 'Small averages, large extremes.', [
+      '2024 averaged about 1.55 degrees Celsius above the 1850 to 1900 baseline.',
+      'Impacts grow faster than the average suggests, because extremes move further than the mean.',
+      'The gap between 1.5 and 2 degrees shows up as longer heatwaves and more reef loss.',
+    ], 'A decimal place in an average can mean weeks of extra heat in a summer.', WMO_2024),
+    topic('repair-first', 'Waste', 'Repair beats replace', 'Most emissions happen before you switch it on.', [
+      'Making a new device costs far more emissions than using it does.',
+      'A spare part, a battery swap or a repair cafe keeps materials in service.',
+      'Buying used keeps the metal and plastic already mined in use.',
+    ], 'The greenest device is usually the one already in your hand.', EPA_ALUMINIUM),
+    topic('delta-cities', 'Geography', 'Cities built on deltas', 'Land sinks while water rises.', [
+      'Many large cities sit on river deltas that subside as groundwater is pumped out.',
+      'Sinking ground and rising seas add up in the same flood risk.',
+      'Wetlands at the edge of a delta break storm waves before they reach streets.',
+    ], 'A delta city can flood from both directions, river behind and sea in front.', READY_FLOOD),
+  ],
+  [
+    topic('green-roof', 'Nature', 'Roofs that grow', 'A meadow with a drainage plan.', [
+      'Planted roofs shade the building and cool it by evaporating water.',
+      'They hold back rain, so drains receive it more slowly.',
+      'They need structural support and plants that survive drought.',
+    ], 'A green roof is a small meadow with an engineering budget.', IPBES_POLLEN),
+    topic('street-canopy', 'Forests', 'Counting the canopy', 'Shade is not shared evenly.', [
+      'Canopy cover is measured block by block, not city by city.',
+      'Lower income districts often have fewer trees and hotter afternoons.',
+      'Planting programmes only work when someone waters for the first years.',
+    ], 'A city can meet its tree target and still leave whole neighbourhoods bare.', EPA_HEAT),
+    topic('harder-rain', 'Climate', 'Why rain arrives harder', 'Warmer air carries more water.', [
+      'Warmer air holds more moisture, so a storm can release more of it at once.',
+      'Short intense downpours overwhelm drains designed for gentler rain.',
+      'Permeable surfaces and planted strips give that water somewhere to go.',
+    ], 'The same monthly rainfall floods more when it lands in an hour instead of a week.', READY_FLOOD),
+    topic('mangrove-edge', 'Ocean', 'Mangroves at the edge', 'Trees that drink salt water.', [
+      'Mangroves grow in salt water along tropical coastlines.',
+      'Their roots slow waves and trap mud, building land instead of losing it.',
+      'Waterlogged soil holds carbon for a very long time.',
+    ], 'A mangrove belt is coastal defence that repairs itself.', UN_OCEAN),
   ],
 ]
 

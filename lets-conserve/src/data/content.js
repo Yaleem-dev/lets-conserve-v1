@@ -111,9 +111,192 @@ export const learnTopics = [
     ],
     fact: 'A river running through five nations is only as clean as its furthest source.',
   },
+  {
+    id: 'warmest-year',
+    title: 'The warmest year on record',
+    category: 'Climate',
+    art: 'climate',
+    lede: 'One hot year, one long trend.',
+    points: [
+      '2024 was the warmest year in the global record, about 1.55 degrees Celsius above the 1850 to 1900 average.',
+      'A single hot year does not settle a long run average, which is what climate targets track.',
+      'What people notice is the pattern across years: hotter spells, heavier rain, longer dry stretches.',
+    ],
+    fact: 'Records keep breaking because the baseline keeps rising, not because one summer was unlucky.',
+    source: 'https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level',
+  },
+  {
+    id: 'methane-fast',
+    title: 'The gas that clears fast',
+    category: 'Climate',
+    art: 'energy',
+    lede: 'Methane is a short, sharp lever.',
+    points: [
+      'Methane traps far more heat per molecule than carbon dioxide does.',
+      'It breaks down in about a decade, while carbon dioxide lingers for centuries.',
+      'Plugging leaks from gas pipes, landfills and livestock slows warming soonest.',
+    ],
+    fact: 'Short lived gases work like a brake; carbon dioxide sets the direction of travel.',
+    source: 'https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide',
+  },
+  {
+    id: 'pollinators',
+    title: 'Who feeds the harvest',
+    category: 'Nature',
+    art: 'pollinator',
+    lede: 'Pollinators are unpaid farm staff.',
+    points: [
+      'About three quarters of the world leading food crops depend at least partly on animal pollination.',
+      'Pollinators need flowers across the whole season, not one burst in spring.',
+      'A pot of local flowers and fewer sprays help wherever you live.',
+    ],
+    fact: 'Some crops set far more fruit with pollinators present than without them.',
+    source: 'https://www.ipbes.net/article/press-release-pollinators-vital-our-food-supply-under-threat',
+  },
+  {
+    id: 'hot-street',
+    title: 'Why your street runs hotter',
+    category: 'Geography',
+    art: 'place',
+    lede: 'Paving holds the day.',
+    points: [
+      'Roads and roofs soak up heat and release it slowly, so cities stay warm after sunset.',
+      'Tree shade and pale surfaces cool a street measurably.',
+      'Local heat maps and planting plans show where shade helps most.',
+    ],
+    fact: 'One city can hold several different microclimates, block by block.',
+    source: 'https://www.epa.gov/heatislands',
+  },
+  {
+    id: 'acid-sea',
+    title: 'The sea turns sour, slowly',
+    category: 'Ocean',
+    art: 'water',
+    lede: 'Carbon changes the water itself.',
+    points: [
+      'The ocean absorbs carbon dioxide, which forms a weak acid in seawater.',
+      'Surface pH has fallen about 0.1 units since the industrial era, roughly a 30 percent rise in acidity.',
+      'Corals, oysters and plankton build shells from the same chemistry that is shifting.',
+    ],
+    fact: 'Acidification arrives alongside warming, so marine life absorbs both at once.',
+    source: 'https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification',
+  },
+  {
+    id: 'ewaste',
+    title: 'The drawer of old phones',
+    category: 'Waste',
+    art: 'waste',
+    lede: 'Old devices are still materials.',
+    points: [
+      'The world generated a record 62 million tonnes of electronic waste in 2022.',
+      'Only about 22.3 percent was documented as formally collected and recycled.',
+      'Keeping a phone two extra years avoids most of the carbon spent making a new one.',
+    ],
+    fact: 'Electronic waste is growing about five times faster than the systems that recycle it.',
+    source: 'https://ewastemonitor.info/the-global-e-waste-monitor-2024/',
+  },
+  {
+    id: 'food-waste',
+    title: 'Food that is grown and binned',
+    category: 'Waste',
+    art: 'harvest',
+    lede: 'Waste starts long before the bin.',
+    points: [
+      'About 1.05 billion tonnes of food were wasted in 2022, close to a fifth of what reached consumers.',
+      'Food that is never eaten accounts for roughly 8 to 10 percent of global greenhouse gas emissions.',
+      'Planning meals and eating leftovers beats composting, which comes after.',
+    ],
+    fact: 'Throwing food away throws away the water, fuel and land used to grow it.',
+    source: 'https://www.unep.org/resources/publication/food-waste-index-report-2024',
+  },
+  {
+    id: 'forest-sponge',
+    title: 'Forests are sponges',
+    category: 'Forests',
+    art: 'forest',
+    lede: 'Trees slow the rain down.',
+    points: [
+      'A canopy breaks rainfall so water soaks in instead of running off.',
+      'Roots hold soil, so slopes lose less ground in heavy rain.',
+      'Keeping a standing tree usually shelters and cools more than planting a new one.',
+    ],
+    fact: 'Forests shade streams, keeping the water cooler for fish and insects.',
+  },
+  {
+    id: 'coasts-first',
+    title: 'Coasts take it first',
+    category: 'Geography',
+    art: 'water',
+    lede: 'The shoreline is the front door.',
+    points: [
+      'Storms push water inland hardest where land is low and close to sea level.',
+      'Wetlands, dunes and mangroves absorb wave energy before it reaches houses.',
+      'Knowing your local flood map and evacuation route is practical preparation.',
+    ],
+    fact: 'Soft shorelines often cost less to repair than concrete walls.',
+    source: 'https://www.ready.gov/floods',
+  },
+  {
+    id: 'air-and-climate',
+    title: 'Air quality and climate',
+    category: 'Climate',
+    art: 'transport',
+    lede: 'Two problems, shared causes.',
+    points: [
+      'Burning fuel releases the gases that warm the climate and the particles that harm lungs.',
+      'Cleaning up one usually improves the other.',
+      'Live air quality readings tell you when to move exercise indoors.',
+    ],
+    fact: 'The particles small enough to reach the bloodstream come mostly from combustion.',
+    source: 'https://www.iqair.com/world-air-quality',
+  },
+  {
+    id: 'soil-alive',
+    title: 'Soil is alive',
+    category: 'Nature',
+    art: 'garden',
+    lede: 'A handful is an ecosystem.',
+    points: [
+      'A teaspoon of healthy soil can hold billions of microorganisms.',
+      'Fungi and roots trade sugar and water underground all season.',
+      'Mulch and compost feed that community; bare soil bakes and washes away.',
+    ],
+    fact: 'Covered soil keeps water; bare soil sheds it.',
+  },
+  {
+    id: 'shade',
+    title: 'Shade is infrastructure',
+    category: 'Forests',
+    art: 'outdoors',
+    lede: 'Trees are cooling equipment.',
+    points: [
+      'Shade lowers surface temperature far more than an awning in the same spot.',
+      'Street trees cut the heat a pavement stores during the day.',
+      'Watering and protecting young trees is what makes them survive.',
+    ],
+    fact: 'The biggest gains come from keeping the trees already standing.',
+  },
 ]
 
 export const facts = [
+  {
+    text: 'The world generated 62 million tonnes of electronic waste in 2022, and only about a fifth of it was formally recycled.',
+  },
+  {
+    text: 'About 1.05 billion tonnes of food were wasted in 2022, close to a fifth of the food that reached consumers.',
+  },
+  {
+    text: 'Surface ocean water has become roughly 30 percent more acidic since the industrial era.',
+  },
+  {
+    text: '2024 was the warmest year in the global record, about 1.55 degrees Celsius above the 1850 to 1900 average.',
+  },
+  {
+    text: 'Roughly three quarters of the world leading food crops depend at least partly on animal pollination.',
+  },
+  {
+    text: 'Paved streets and roofs release stored heat overnight, so cities often stay warmer than nearby countryside after dark.',
+  },
   {
     text: 'Half of the world\u2019s mangrove ecosystems are at risk of collapse, and they shelter coastlines on every continent.',
     art: 'forest',
@@ -453,7 +636,7 @@ export const badges = [
 
 /* ------------------------------- EXPLORE --------------------------- */
 
-export const exploreCategories = ['All', 'Data', 'Calculators', 'Learning', 'News', 'Other']
+export const exploreCategories = ['All', 'Data', 'Calculators', 'Learning', 'News', 'Documentaries', 'Other']
 
 export const resources = [
   { id: 'global-temperature', name: 'Zoom Earth Temperature Map', category: 'Data', art: 'climate', region: 'Global', url: 'https://zoom.earth/maps/temperature/', why: 'Global forecast air temperatures by location and time. Not an official heat-warning map.' },
@@ -469,7 +652,7 @@ export const resources = [
   { id: 'foei', name: 'Friends of the Earth', category: 'News', art: 'community', url: 'https://www.foei.org/', why: 'Grassroots justice reporting.' },
   { id: 'grist', name: 'Grist', category: 'News', art: 'climate', url: 'https://grist.org/', why: 'Independent climate reporting.' },
   { id: 'ycc', name: 'Yale Climate Connections', category: 'News', art: 'learn', url: 'https://yaleclimateconnections.org/', why: 'Daily climate news and solutions.' },
-  { id: 'inaturalist', name: 'iNaturalist', category: 'Other', art: 'garden', url: 'https://www.inaturalist.org/', why: 'Log species from your phone.' },
+  { id: 'inaturalist', name: 'iNaturalist', category: 'Other', art: 'garden', url: 'https://www.inaturalist.org/', why: 'Identify and document local plants and wildlife' },
   { id: 'climatescience', name: 'ClimateScience', category: 'Learning', art: 'climate', url: 'https://climatescience.org/', why: 'Free courses, plus a youth olympiad.' },
   { id: 'khanacademy', name: 'Khan Academy', category: 'Learning', art: 'learn', url: 'https://www.khanacademy.org/science/ap-college-environmental-science', why: 'Free lessons and practice, AP environmental science.' },
   { id: 'coursera', name: 'Coursera', category: 'Learning', art: 'learn', url: 'https://www.coursera.org/learn/climate-change-mitigation', why: 'University courses on cutting emissions.' },
@@ -484,6 +667,16 @@ export const resources = [
   { id: 'gpintl', name: 'Greenpeace International', region: 'Global', kind: 'vol', art: 'climate', url: 'https://www.greenpeace.org/international/', note: 'Campaigns and organising.' },
   { id: 'ebird', name: 'eBird', region: 'Global', kind: 'vol', art: 'explore', url: 'https://ebird.org/home', note: 'Share your bird lists.' },
 
+  { id: 'drawdown', name: 'Project Drawdown', category: 'Learning', art: 'climate', region: 'Global', url: 'https://drawdown.org/', why: 'Ranked climate solutions, with the maths behind each one.' },
+  { id: 'ecosia', name: 'Ecosia', category: 'Other', art: 'forest', region: 'Global', url: 'https://www.ecosia.org/', why: 'Search the web while supporting environmental projects' },
+  { id: 'earthhero', name: 'Earth Hero', category: 'Calculators', art: 'climate', region: 'Global', url: 'https://earthhero.org/', why: 'Set personal climate goals and track progress' },
+  { id: 'olio', name: 'Olio', category: 'Other', art: 'harvest', region: 'Global', url: 'https://olioapp.com/', why: 'Share surplus food and household items' },
+  { id: 'openfoodfacts', name: 'Open Food Facts', category: 'Data', art: 'harvest', region: 'Global', url: 'https://world.openfoodfacts.org/', why: 'Research food ingredients and environmental information' },
+  { id: 'earth5r', name: 'Earth5R', category: 'Other', art: 'community', region: 'India', url: 'https://earth5r.org/', why: 'Record community environmental activities' },
+  { id: 'chasing-coral', name: 'Chasing Coral', category: 'Documentaries', art: 'ocean', region: 'Global', url: 'https://chasingcoral.com/the-film/', why: 'Divers and scientists film a reef bleaching in real time.' },
+  { id: 'our-planet', name: 'Our Planet', category: 'Documentaries', art: 'nature', region: 'Global', url: 'https://www.ourplanet.com/en/', why: 'WWF and Netflix series on habitats and the species in them.' },
+  { id: 'kiss-the-ground', name: 'Kiss the Ground', category: 'Documentaries', art: 'harvest', region: 'Global', url: 'https://kissthegroundmovie.com/', why: 'How soil and farming can hold carbon.' },
+  { id: 'before-the-flood', name: 'Before the Flood', category: 'Documentaries', art: 'climate', region: 'Global', url: 'https://www.natgeotv.com/uk/shows/natgeo/before-the-flood', why: 'Leonardo DiCaprio traces climate impacts across five continents.' },
 ]
 /* Khan Academy lessons. Every id below was checked against the @khanacademy
    channel before it was added, so none of them point at a re-upload. */
