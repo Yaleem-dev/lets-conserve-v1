@@ -25,6 +25,50 @@ function Column({ heading, tone, items }) {
   )
 }
 
+/* Home-page entry point. Same shape as the El Nino and News teasers, given its
+   own lilac accent so the three read as three different places to go. */
+export function AITeaser({ go }) {
+  return (
+    <section className="shell mt-4" aria-labelledby="ai-teaser-title" data-ai-teaser>
+      <button
+        type="button"
+        onClick={() => go('ai-environment')}
+        className="ai-teaser flex w-full flex-wrap items-center justify-between gap-4 rounded-[20px] border-[1.5px] border-[#5b3fa8] bg-[#eae4fb] p-5 text-left text-[#3b2870] transition-colors hover:bg-[#e2d9f8]"
+      >
+        <div className="min-w-0 flex-1">
+          <span className="inline-block rounded-full border-[1.5px] border-[#5b3fa8] bg-white px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-[#432c7a]">
+            Also under Daily News
+          </span>
+          <h2 id="ai-teaser-title" className="mt-2 text-xl">AI and the environment</h2>
+          <p className="mt-1 max-w-lg text-sm">
+            What training and running a model costs in electricity and water, what it gives back, and
+            ten ways to use it without making things worse.
+          </p>
+          <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
+            Open
+            <Icon name="arrow" className="h-4 w-4" />
+          </span>
+        </div>
+        <svg
+          width="128" height="92" viewBox="0 0 128 92" fill="none" aria-hidden="true"
+          className="h-20 w-28 shrink-0" strokeLinecap="round" strokeLinejoin="round"
+        >
+          {/* a chip with a leaf growing out of it */}
+          <rect x="10" y="24" width="52" height="44" rx="6" stroke="#5b3fa8" strokeWidth="2" />
+          <rect x="22" y="36" width="28" height="20" rx="3" stroke="#8a63c9" strokeWidth="1.8" />
+          <path d="M10 36H2M10 46H2M10 56H2M62 36h8M62 46h8M62 56h8" stroke="#5b3fa8" strokeWidth="1.8" />
+          <path d="M84 46v-8" stroke="#1f7a4d" strokeWidth="2" />
+          <path d="M84 38c-9 1-14-4-14-11 9-1 14 4 14 11ZM84 33c8-1 12-6 12-13-8 0-12 5-12 13Z" stroke="#2c7a4b" strokeWidth="1.8" />
+          <path d="M76 62c8 6 18 6 26 0" stroke="#1d5fa8" strokeWidth="1.8" strokeDasharray="4 5" />
+          <circle cx="112" cy="26" r="6" stroke="#b8862f" strokeWidth="2" />
+          <path d="M112 15v-4M112 41v4M101 26h-4M123 26h4" stroke="#b8862f" strokeWidth="1.8" />
+          <path d="M100 70q6-5 12 0t12 0" stroke="#7a2b24" strokeWidth="1.8" />
+        </svg>
+      </button>
+    </section>
+  )
+}
+
 export default function AIEnvironment({ go }) {
   const t = useT()
   const [step, setStep] = useState(0)

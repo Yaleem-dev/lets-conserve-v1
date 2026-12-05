@@ -4,6 +4,7 @@ import GlobeSpin from '../components/GlobeSpin.jsx'
 import EcoCreaturesQuiz from '../components/EcoCreaturesQuiz.jsx'
 import { ElNinoTeaser } from './ElNino.jsx'
 import { NewsTeaser } from './News.jsx'
+import { AITeaser } from './AIEnvironment.jsx'
 import { HeaderSketch } from '../components/HeaderSketch.jsx'
 import { AbstractArt } from '../components/AbstractArt.jsx'
 import SaveProgress from '../components/SaveProgress.jsx'
@@ -181,6 +182,7 @@ export default function Home({ quest, points, isDone, toggleQuest, go, week }) {
       </section>
       <ElNinoTeaser go={go} />
       <NewsTeaser go={go} />
+      <AITeaser go={go} />
 
       {/* -------------------------- ENTRY CARDS ---------------------- */}
       <section className="shell mt-4 pb-7">
