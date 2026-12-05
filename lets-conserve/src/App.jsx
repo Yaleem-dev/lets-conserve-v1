@@ -258,7 +258,10 @@ function AppInner() {
 
       {/* --------------------------- FOOTER --------------------------- */}
       <footer className="site-footer mt-3 overflow-hidden border-t-[1.5px] border-line bg-chalk text-paper">
-        <div className="shell py-8">
+        {/* The floating feedback pill is fixed to the bottom right of the
+            viewport, so the footer keeps a matching strip of clear space under
+            its last row. Without it the pill sits on top of "Support us". */}
+        <div className="shell pb-24 pt-8 sm:pb-20">
           <div className="footer-art-panel mb-7">
             <img src="/art/ui/footer-horizon.png" width="320" height="90" alt="" aria-hidden="true" className="block h-20 w-full max-w-[520px] object-contain" />
           </div>
