@@ -72,6 +72,7 @@ function Card({ topic }) {
         <img
           src={`/art/ui/learn-${topic.imageKey || topic.id}.png`}
           width="80" height="48" alt="" aria-hidden="true"
+          onError={(e) => { e.currentTarget.style.visibility = 'hidden' }}
           className="h-12 w-20 shrink-0 object-contain"
         />
         <div className="min-w-0 flex-1">

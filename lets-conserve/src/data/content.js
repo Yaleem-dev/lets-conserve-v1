@@ -116,6 +116,7 @@ export const learnTopics = [
     title: 'The warmest year on record',
     category: 'Climate',
     art: 'climate',
+    imageKey: 'climate',
     lede: 'One hot year, one long trend.',
     points: [
       '2024 was the warmest year in the global record, about 1.55 degrees Celsius above the 1850 to 1900 average.',
@@ -130,6 +131,7 @@ export const learnTopics = [
     title: 'The gas that clears fast',
     category: 'Climate',
     art: 'energy',
+    imageKey: 'climate',
     lede: 'Methane is a short, sharp lever.',
     points: [
       'Methane traps far more heat per molecule than carbon dioxide does.',
@@ -144,6 +146,7 @@ export const learnTopics = [
     title: 'Who feeds the harvest',
     category: 'Nature',
     art: 'pollinator',
+    imageKey: 'biodiversity',
     lede: 'Pollinators are unpaid farm staff.',
     points: [
       'About three quarters of the world leading food crops depend at least partly on animal pollination.',
@@ -158,6 +161,7 @@ export const learnTopics = [
     title: 'Why your street runs hotter',
     category: 'Geography',
     art: 'place',
+    imageKey: 'geography',
     lede: 'Paving holds the day.',
     points: [
       'Roads and roofs soak up heat and release it slowly, so cities stay warm after sunset.',
@@ -172,6 +176,7 @@ export const learnTopics = [
     title: 'The sea turns sour, slowly',
     category: 'Ocean',
     art: 'water',
+    imageKey: 'ocean',
     lede: 'Carbon changes the water itself.',
     points: [
       'The ocean absorbs carbon dioxide, which forms a weak acid in seawater.',
@@ -186,6 +191,7 @@ export const learnTopics = [
     title: 'The drawer of old phones',
     category: 'Waste',
     art: 'waste',
+    imageKey: 'circular',
     lede: 'Old devices are still materials.',
     points: [
       'The world generated a record 62 million tonnes of electronic waste in 2022.',
@@ -200,6 +206,7 @@ export const learnTopics = [
     title: 'Food that is grown and binned',
     category: 'Waste',
     art: 'harvest',
+    imageKey: 'pollution',
     lede: 'Waste starts long before the bin.',
     points: [
       'About 1.05 billion tonnes of food were wasted in 2022, close to a fifth of what reached consumers.',
@@ -214,6 +221,7 @@ export const learnTopics = [
     title: 'Forests are sponges',
     category: 'Forests',
     art: 'forest',
+    imageKey: 'forests',
     lede: 'Trees slow the rain down.',
     points: [
       'A canopy breaks rainfall so water soaks in instead of running off.',
@@ -227,6 +235,7 @@ export const learnTopics = [
     title: 'Coasts take it first',
     category: 'Geography',
     art: 'water',
+    imageKey: 'geography',
     lede: 'The shoreline is the front door.',
     points: [
       'Storms push water inland hardest where land is low and close to sea level.',
@@ -241,6 +250,7 @@ export const learnTopics = [
     title: 'Air quality and climate',
     category: 'Climate',
     art: 'transport',
+    imageKey: 'pollution',
     lede: 'Two problems, shared causes.',
     points: [
       'Burning fuel releases the gases that warm the climate and the particles that harm lungs.',
@@ -255,6 +265,7 @@ export const learnTopics = [
     title: 'Soil is alive',
     category: 'Nature',
     art: 'garden',
+    imageKey: 'biodiversity',
     lede: 'A handful is an ecosystem.',
     points: [
       'A teaspoon of healthy soil can hold billions of microorganisms.',
@@ -268,6 +279,7 @@ export const learnTopics = [
     title: 'Shade is infrastructure',
     category: 'Forests',
     art: 'outdoors',
+    imageKey: 'forests',
     lede: 'Trees are cooling equipment.',
     points: [
       'Shade lowers surface temperature far more than an awning in the same spot.',

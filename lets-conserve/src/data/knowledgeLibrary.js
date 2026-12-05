@@ -119,6 +119,21 @@ export const knowledgeRounds = [
       'Sinking ground and rising seas add up in the same flood risk.',
       'Wetlands at the edge of a delta break storm waves before they reach streets.',
     ], 'A delta city can flood from both directions, river behind and sea in front.', READY_FLOOD),
+    topic('reef-fish', 'Ocean', 'A quarter of the catch', 'Reefs feed people directly.', [
+      'Reefs cover under 1 percent of the sea floor but host about a quarter of marine species.',
+      'Coastal communities draw protein and income from reef fish.',
+      'Bleaching strips the structure that young fish use as shelter.',
+    ], 'A reef is habitat first and scenery second.', NOAA_CORAL),
+    topic('half-degree', 'Climate', 'Half a degree, twice the heat', 'Extremes move faster than averages.', [
+      'Global average temperature in 2024 was about 1.55 degrees Celsius above the 1850 to 1900 baseline.',
+      'Heatwaves lengthen and intensify faster than the annual average moves.',
+      'Small shifts in an average turn rare events into regular ones.',
+    ], 'The tail of the range, not its middle, causes most of the harm.', WMO_2024),
+    topic('bottle-second-life', 'Waste', 'A bottle is a resource', 'Metal and glass loop back.', [
+      'Recycling aluminium takes far less energy than smelting it from ore.',
+      'Clean, dry and sorted material is what actually gets processed.',
+      'Reuse beats recycling wherever a container can go back intact.',
+    ], 'Sorting does the work the recycling plant cannot do for you.', EPA_ALUMINIUM),
   ],
   [
     topic('green-roof', 'Nature', 'Roofs that grow', 'A meadow with a drainage plan.', [
@@ -141,6 +156,21 @@ export const knowledgeRounds = [
       'Their roots slow waves and trap mud, building land instead of losing it.',
       'Waterlogged soil holds carbon for a very long time.',
     ], 'A mangrove belt is coastal defence that repairs itself.', UN_OCEAN),
+    topic('flowers-all-season', 'Nature', 'Flowers all season', 'Pollinators need the gaps filled.', [
+      'Pollinators need nectar through the whole season, not one flowering week.',
+      'A few late flowering plants bridge the hungry weeks.',
+      'Different flower shapes suit different pollinators.',
+    ], 'The hungry gap decides which pollinators return next year.', IPBES_POLLEN),
+    topic('shade-on-the-way', 'Forests', 'Shade on the walk', 'The route matters as much as the park.', [
+      'Tree lined streets are measurably cooler than bare pavement.',
+      'Shade along a walking route protects the people who use it daily.',
+      'Young trees need watering through their first two dry seasons.',
+    ], 'A planted tree is a promise that someone keeps watering it.', EPA_HEAT),
+    topic('heat-health', 'Climate', 'Heat is a health event', 'The body carries the risk.', [
+      'Heat exhaustion and heat stroke are medical emergencies, not discomfort.',
+      'Older adults, infants and outdoor workers carry the highest risk.',
+      'Cooling centres and drinking water turn warnings into protection.',
+    ], 'Every heat warning is aimed at a body, not at a thermometer.', WHO_HEAT),
   ],
 ]
 

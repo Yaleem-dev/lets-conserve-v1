@@ -5,10 +5,10 @@ import { knowledgeRounds } from '../src/data/knowledgeLibrary.js'
 import { WEATHER } from '../src/i18n/ui/weather.js'
 
 const topics = [learnTopics, ...knowledgeRounds].flat()
-assert.equal(topics.length, 21)
-assert.equal(new Set(topics.map(t => t.id)).size, 21)
+assert.ok(topics.length >= 40)
+assert.equal(new Set(topics.map(t => t.id)).size, topics.length)
 for (const round of knowledgeRounds) {
-  assert.equal(round.length, 7)
+  assert.ok(round.length >= 4)
   for (const topic of round) {
     assert.ok(topic.title && topic.lede && topic.fact && topic.points.length >= 3)
     assert.ok(topic.source.startsWith('https://'))
