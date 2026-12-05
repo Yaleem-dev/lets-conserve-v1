@@ -36,10 +36,7 @@ export function AITeaser({ go }) {
         className="ai-teaser flex w-full flex-wrap items-center justify-between gap-4 rounded-[20px] border-[1.5px] border-[#5b3fa8] bg-[#eae4fb] p-5 text-left text-[#3b2870] transition-colors hover:bg-[#e2d9f8]"
       >
         <div className="min-w-0 flex-1">
-          <span className="inline-block rounded-full border-[1.5px] border-[#5b3fa8] bg-white px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-[#432c7a]">
-            Also under Daily News
-          </span>
-          <h2 id="ai-teaser-title" className="mt-2 text-xl">AI and the environment</h2>
+          <h2 id="ai-teaser-title" className="text-xl">AI and the environment</h2>
           <p className="mt-1 max-w-lg text-sm">
             What training and running a model costs in electricity and water, what it gives back, and
             ten ways to use it without making things worse.

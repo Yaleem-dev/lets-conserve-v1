@@ -8,7 +8,7 @@ const topics = [learnTopics, ...knowledgeRounds].flat()
 assert.ok(topics.length >= 40)
 assert.equal(new Set(topics.map(t => t.id)).size, topics.length)
 for (const round of knowledgeRounds) {
-  assert.ok(round.length >= 4)
+  assert.ok(round.length >= 6)
   for (const topic of round) {
     assert.ok(topic.title && topic.lede && topic.fact && topic.points.length >= 3)
     assert.ok(topic.source.startsWith('https://'))

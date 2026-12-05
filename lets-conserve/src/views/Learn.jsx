@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Art, Doodle, Icon, TopArt } from '../components/StickmanArt.jsx'
 import { Btn, Chapter, Chip, Pill, Meter, LangNotice } from '../components/ui.jsx'
 import Flashcards from '../components/Flashcards.jsx'
@@ -221,8 +221,10 @@ export default function Learn({ quiz, recordQuiz, go }) {
     const c = useC()
   const [cat, setCat] = useState('All')
   const [run, setRun] = useState(0)
+  const seenRounds = useRef([0])
   const [explainerRound, setExplainerRound] = useState(0)
-  const topicBank = [learnTopics, ...knowledgeRounds][explainerRound]
+  const banks = useMemo(() => [learnTopics, ...knowledgeRounds], [])
+  const topicBank = banks[explainerRound]
   const list = useMemo(() => (cat === 'All' ? topicBank : topicBank.filter((topic) => topic.category === cat)), [cat, topicBank])
   const [factDeck, setFactDeck] = useState(() => [...originalFacts, ...shuffled(extraFacts)])
   const [factRound, setFactRound] = useState(0)
@@ -232,8 +234,20 @@ export default function Learn({ quiz, recordQuiz, go }) {
       setFactDeck(shuffled(learnFactBank)); setFactRound(0)
     } else setFactRound(n => n + 1)
   }
+  /* Each bank now mixes six themes, and the visited list stops a bank coming
+     round twice until all seven have shown, so repeated presses keep handing
+     the reader different subjects instead of the same two. */
   const openFreshContent = () => {
-    setExplainerRound(round => (round + 1) % (knowledgeRounds.length + 1))
+    setExplainerRound((round) => {
+      const total = banks.length
+      let next = (round + 1) % total
+      for (let step = 1; seenRounds.current.includes(next) && step < total; step += 1) {
+        next = (round + 1 + step) % total
+      }
+      if (seenRounds.current.length >= total) seenRounds.current = [round]
+      seenRounds.current.push(next)
+      return next
+    })
     setCat('All')
     requestAnimationFrame(() => {
       const section = document.getElementById('learn-explainers')

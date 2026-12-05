@@ -76,6 +76,50 @@ function ToolIcon({ name, className = 'h-4 w-4' }) {
 }
 const catOf = (r) => r.category || 'Data'
 
+/* A documentary card shows its own poster; tapping it swaps in that film's
+   official trailer in the same box. The button's accessible name is the film
+   title, so no extra wording needs translating. */
+function DocPoster({ r }) {
+  const [play, setPlay] = useState(false)
+  if (play) {
+    return (
+      <div className="relative mb-2.5 aspect-video overflow-hidden rounded-xl border-[1.5px] border-line bg-black">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${r.video}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+          title={r.name}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full"
+        />
+      </div>
+    )
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => setPlay(true)}
+      aria-label={r.name}
+      className="group relative mb-2.5 block w-full overflow-hidden rounded-xl border-[1.5px] border-line"
+    >
+      <img
+        src={r.poster}
+        alt=""
+        aria-hidden="true"
+        width="1280"
+        height="720"
+        className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-ink/20">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border-[2px] border-white/85 bg-ink/70">
+          <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-white">
+            <path d="M8 5v14l11-7Z" />
+          </svg>
+        </span>
+      </span>
+    </button>
+  )
+}
+
 export default function Explore({ go }) {
   const t = useT()
     const [cat, setCat] = useState('All')
@@ -114,6 +158,7 @@ export default function Explore({ go }) {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((r, n) => (
             <article key={r.id} className={`rounded-[18px] border-[1.5px] border-line p-4 ${['bg-mint-tint', 'bg-sky-tint', 'bg-blush', 'bg-lilac'][n % 4]}`}>
+              {r.poster && <DocPoster r={r} />}
               <div className="flex items-center justify-between gap-2">
                 <span
                   aria-hidden="true"

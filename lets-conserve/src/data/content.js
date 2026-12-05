@@ -685,10 +685,10 @@ export const resources = [
   { id: 'olio', name: 'Olio', category: 'Other', art: 'harvest', region: 'Global', url: 'https://olioapp.com/', why: 'Share surplus food and household items' },
   { id: 'openfoodfacts', name: 'Open Food Facts', category: 'Data', art: 'harvest', region: 'Global', url: 'https://world.openfoodfacts.org/', why: 'Research food ingredients and environmental information' },
   { id: 'earth5r', name: 'Earth5R', category: 'Other', art: 'community', region: 'India', url: 'https://earth5r.org/', why: 'Record community environmental activities' },
-  { id: 'chasing-coral', name: 'Chasing Coral', category: 'Documentaries', art: 'ocean', region: 'Global', url: 'https://chasingcoral.com/the-film/', why: 'Divers and scientists film a reef bleaching in real time.' },
-  { id: 'our-planet', name: 'Our Planet', category: 'Documentaries', art: 'nature', region: 'Global', url: 'https://www.ourplanet.com/en/', why: 'WWF and Netflix series on habitats and the species in them.' },
-  { id: 'kiss-the-ground', name: 'Kiss the Ground', category: 'Documentaries', art: 'harvest', region: 'Global', url: 'https://kissthegroundmovie.com/', why: 'How soil and farming can hold carbon.' },
-  { id: 'before-the-flood', name: 'Before the Flood', category: 'Documentaries', art: 'climate', region: 'Global', url: 'https://www.natgeotv.com/uk/shows/natgeo/before-the-flood', why: 'Leonardo DiCaprio traces climate impacts across five continents.' },
+  { id: 'chasing-coral', name: 'Chasing Coral', category: 'Documentaries', art: 'ocean', region: 'Global', url: 'https://chasingcoral.com/the-film/', why: 'Divers and scientists film a reef bleaching in real time.' , poster: '/art/docs/chasing-coral.jpg', video: 'b6fHA9R2cKI' },
+  { id: 'our-planet', name: 'Our Planet', category: 'Documentaries', art: 'nature', region: 'Global', url: 'https://www.ourplanet.com/en/', why: 'WWF and Netflix series on habitats and the species in them.' , poster: '/art/docs/our-planet.jpg', video: 'aETNYyrqNYE' },
+  { id: 'kiss-the-ground', name: 'Kiss the Ground', category: 'Documentaries', art: 'harvest', region: 'Global', url: 'https://kissthegroundmovie.com/', why: 'How soil and farming can hold carbon.' , poster: '/art/docs/kiss-the-ground.jpg', video: 'K3-V1j-zMZw' },
+  { id: 'before-the-flood', name: 'Before the Flood', category: 'Documentaries', art: 'climate', region: 'Global', url: 'https://www.natgeotv.com/uk/shows/natgeo/before-the-flood', why: 'Leonardo DiCaprio traces climate impacts across five continents.' , poster: '/art/docs/before-the-flood.jpg', video: 'D9xFFyUOpXo' },
 ]
 /* Khan Academy lessons. Every id below was checked against the @khanacademy
    channel before it was added, so none of them point at a re-upload. */
