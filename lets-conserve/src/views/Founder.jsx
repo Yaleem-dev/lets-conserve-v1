@@ -91,7 +91,7 @@ const ARTICLES = [
     title: 'Global Teen Leader, class of 2026',
     source: 'We Are Family Foundation',
     url: 'https://www.wearefamilyfoundation.org/2026-gtls/tariq-lawal',
-    note: 'A profile among young leaders from around the world.',
+    note: 'Recognized as one of the thirty teens leading impactful change globally.',
   },
   {
     title: 'Tariq Lawal, Young Planet Leader',
@@ -103,10 +103,10 @@ const ARTICLES = [
 
 /* One tint per article card, dark ink on pastel so every line stays legible. */
 const ARTICLE_TONES = [
-  { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' },
-  { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' },
-  { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' },
-  { bg: '#fde7e2', edge: '#a5462e', ink: '#6d2a1a' },
+  { bg: '#dbeafa', edge: '#2f7da6', ink: '#14405f' },  /* UNICEF, sky */
+  { bg: '#fdf1c6', edge: '#b8862f', ink: '#5a4409' },  /* UNODC, gold */
+  { bg: '#eae4fb', edge: '#5b3fa8', ink: '#3b2870' },  /* We Are Family, lilac */
+  { bg: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b' },  /* Young Planet Leaders, green */
 ]
 
 const COLLAB = {

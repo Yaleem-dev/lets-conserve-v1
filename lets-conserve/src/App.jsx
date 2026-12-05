@@ -336,7 +336,7 @@ function AppInner() {
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-leaf bg-leaf px-3.5 py-1.5 text-[0.75rem] font-bold text-green-deep transition-colors hover:bg-leaf-2"
               >
                 <Icon name="hand" className="h-3.5 w-3.5" strokeWidth={2} />
-                Send feedback
+                Give us feedback
                 <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
               </a>
               <a
@@ -350,6 +350,19 @@ function AppInner() {
           </div>
         </div>
       </footer>
+
+      {/* Always reachable, on every page: a reader who hits a bug or has an idea
+          should not have to scroll to the footer to tell us. */}
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSdJVaSxzIgQorXD924EEiFDmvdgn4j2e5OHPmKWb947XK-VJg/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-feedback-float
+        className="group fixed bottom-4 right-4 z-[90] inline-flex items-center gap-2 rounded-full border-[1.5px] border-leaf-edge bg-leaf px-4 py-2.5 text-[0.8125rem] font-bold text-green-deep shadow-[0_6px_20px_rgba(15,35,24,0.28)] transition-transform hover:-translate-y-0.5 hover:bg-leaf-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep sm:text-[0.875rem]"
+      >
+        <Icon name="hand" className="h-4 w-4" strokeWidth={2.2} />
+        Give us feedback
+      </a>
     </div>
   )
 }
