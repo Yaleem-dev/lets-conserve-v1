@@ -10,6 +10,29 @@ export const AI_VIDEO = {
   watch: 'https://www.youtube.com/watch?v=b0C56yqIkbk',
 }
 
+/* Two more films beside the BBC one, so the page opens on moving pictures
+   rather than a single embed. Each id was resolved and title-checked. */
+export const AI_MORE_VIDEOS = [
+  {
+    id: 'z3Y-gsBKChc',
+    title: 'Why are AI data centers using so much electricity?',
+    channel: 'TED-Ed',
+    length: '6:37',
+  },
+  {
+    id: 'cz3AYYZBiGs',
+    title: 'How much electricity does AI actually use?',
+    channel: 'International Energy Agency',
+    length: '4:34',
+  },
+]
+
+export const AI_VIDEOS = [
+  { ...AI_VIDEO, note: 'Water' },
+  { ...AI_MORE_VIDEOS[0], note: 'Power' },
+  { ...AI_MORE_VIDEOS[1], note: 'The numbers' },
+]
+
 export const AI_FACTS = [
   {
     n: '415 TWh',

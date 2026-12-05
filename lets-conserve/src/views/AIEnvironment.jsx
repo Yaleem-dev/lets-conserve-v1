@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Btn, Chapter, Chip, Ext } from '../components/ui.jsx'
-import { Icon, TopArt } from '../components/StickmanArt.jsx'
+import { Icon } from '../components/StickmanArt.jsx'
 import { useT } from '../i18n.jsx'
-import { AI_COSTS, AI_FACTS, AI_GAINS, AI_LINKS, AI_STEPS, AI_VIDEO } from '../data/aiEnvironment.js'
+import { AI_COSTS, AI_FACTS, AI_GAINS, AI_LINKS, AI_STEPS, AI_VIDEOS } from '../data/aiEnvironment.js'
 
 /* Two-tone by design: costs in clay red, gains in green, so a reader can tell
    which column a sentence belongs to before reading it. */
@@ -22,6 +22,60 @@ function Column({ heading, tone, items }) {
         ))}
       </ul>
     </div>
+  )
+}
+
+/* A poster that becomes the film. Nothing loads from YouTube until the card is
+   clicked, so the page stays light on a phone. */
+function VideoCard({ v }) {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <article className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-panel">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#14271f]">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title={`${v.title} (${v.channel})`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={v.title}
+            className="group/v absolute inset-0 h-full w-full"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-85 transition group-hover/v:opacity-100"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-[#0f2318]/55 to-transparent" />
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-[#f2a63c] px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#3f2202]">
+              {v.note}
+            </span>
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid h-12 w-12 place-items-center rounded-full border-[2px] border-[#0f2318] bg-[#c9ee9c] text-[#0f2318] shadow-[0_6px_18px_rgba(15,35,24,0.4)] transition-transform group-hover/v:scale-110">
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.2v13.6L19 12z" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="border-t-[1.5px] border-line p-3">
+        <p className="text-[0.8125rem] font-bold leading-snug text-ink">{v.title}</p>
+        <p className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-slate">
+          {v.channel} · {v.length}
+        </p>
+      </div>
+    </article>
   )
 }
 
@@ -75,8 +129,14 @@ export default function AIEnvironment({ go }) {
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
-        <div className="overflow-hidden rounded-[22px] border-[1.5px] border-line">
-          <TopArt variant="explore" />
+        <div className="relative overflow-hidden rounded-[22px] border-[1.5px] border-line bg-[#eae4fb]">
+          <img
+            src="/art/ui/ai-abstract.webp"
+            alt=""
+            aria-hidden="true"
+            className="h-[170px] w-full object-cover sm:h-[230px] md:h-[290px]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2318]/45 via-transparent to-transparent" />
         </div>
       </section>
 
@@ -116,26 +176,16 @@ export default function AIEnvironment({ go }) {
         ))}
       </section>
 
-      {/* video */}
+      {/* three films, poster first so nothing streams until asked */}
       <section className="shell mt-6">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
           <Chapter>Watch first</Chapter>
+          <h2 className="mt-1 text-xl">Three films on what AI costs.</h2>
         </div>
-        <div className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
-          <div className="aspect-video w-full">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${AI_VIDEO.id}?rel=0&modestbranding=1&playsinline=1`}
-              title={`${AI_VIDEO.title} (${AI_VIDEO.channel})`}
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="h-full w-full border-0"
-            />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t-[1.5px] border-line p-3">
-            <p className="text-[0.8125rem] font-bold">{AI_VIDEO.title}</p>
-            <p className="text-[0.75rem] text-slate">{AI_VIDEO.channel} · {AI_VIDEO.length}</p>
-          </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {AI_VIDEOS.map((v) => (
+            <VideoCard key={v.id} v={v} />
+          ))}
         </div>
       </section>
 

@@ -304,13 +304,20 @@ export default function Learn({ quiz, recordQuiz, go }) {
           href="https://climatescience.org/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-line bg-lilac p-4 transition-colors hover:border-leaf-2 sm:flex-row sm:items-center sm:justify-between"
+          className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-lilac p-3 transition-colors hover:border-leaf-2"
         >
-          <div className="min-w-0">
+          <img
+            src="/art/ui/climatescience.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="h-[64px] w-[64px] shrink-0 rounded-[12px] border-[1.5px] border-line object-cover sm:h-[76px] sm:w-[76px]"
+          />
+          <div className="min-w-0 flex-1">
             <h3 className="text-[1rem]">ClimateScience</h3>
             <p className="mt-0.5 text-[0.8125rem] text-slate">Free courses, plus a global youth olympiad.</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-bold text-green-deep">
+          <span className="hidden shrink-0 items-center gap-1.5 text-[0.8125rem] font-bold text-green-deep sm:inline-flex">
             climatescience.org
             <Icon name="external" className="h-3.5 w-3.5" strokeWidth={2.4} />
           </span>
@@ -444,18 +451,25 @@ export default function Learn({ quiz, recordQuiz, go }) {
         <button
           type="button"
           onClick={() => go('discover')}
-          className="card flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left transition hover:border-leaf-edge hover:bg-leaf-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+          className="cta-act group w-full rounded-[24px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-deep"
         >
-          <div>
-            <Chapter>{t('learn.next')}</Chapter>
-            <h3 className="mt-1 text-lg">{t('learn.findWay')}</h3>
-          </div>
-          <svg viewBox="0 0 56 34" className="h-10 w-16 shrink-0" fill="none" stroke="var(--color-warm-2)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="13" cy="17" r="8.5" />
-              <path d="M13 12.5v9M8.5 17h9" />
-              <path d="M27 17h15M37 12l5.5 5-5.5 5" />
-              <path d="M47 8l3.5-3M50 16h4M47 25l3.5 3" opacity="0.65" />
-            </svg>
+          <span className="cta-act-inner flex flex-wrap items-center justify-between gap-4">
+            <span className="min-w-0">
+              <Chapter className="cta-act-kicker">{t('learn.next')}</Chapter>
+              <span className="display cta-act-title mt-1 block text-[1.5rem] leading-[1.08] sm:text-[1.9rem]">
+                {t('learn.findWay')}
+              </span>
+            </span>
+            <span aria-hidden="true" className="cta-act-badge">
+              <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6.5 16h17" />
+                <path d="M16.5 9l7 7-7 7" />
+              </svg>
+            </span>
+          </span>
+          <span aria-hidden="true" className="cta-act-rule">
+            <span /><span /><span />
+          </span>
         </button>
       </section>
     </div>

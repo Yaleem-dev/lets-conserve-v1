@@ -217,6 +217,27 @@ export default function Support({ go }) {
         </ul>
       </section>
 
+      <section className="shell pb-7">
+        <div className="rounded-[18px] border-[2px] border-[#5b3fa8] bg-[#eae4fb] p-4">
+          <Chapter className="!text-[#5b3fa8]">Tell us what to fix</Chapter>
+          <p className="mt-1.5 max-w-xl text-[0.875rem] leading-relaxed text-[#3b2870]">
+            A broken page, a wrong fact, a language that reads badly. Two questions, and a person reads
+            every answer.
+          </p>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdJVaSxzIgQorXD924EEiFDmvdgn4j2e5OHPmKWb947XK-VJg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-feedback-support
+            className="mt-3 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#5b3fa8] bg-[#c9ee9c] px-4 py-2 text-[0.8125rem] font-bold text-[#1c5238] transition-colors hover:bg-[#b6e57f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b3fa8]"
+          >
+            <Icon name="hand" className="h-4 w-4" strokeWidth={2} />
+            Give us feedback
+            <Icon name="external" className="h-3.5 w-3.5" strokeWidth={2.4} />
+          </a>
+        </div>
+      </section>
+
       <section className="shell pb-10">
         <div className="flex flex-wrap items-center gap-2">
           <Btn variant="ghost" onClick={() => go('founder')}>

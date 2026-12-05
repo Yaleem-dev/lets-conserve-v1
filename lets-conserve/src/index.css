@@ -321,3 +321,68 @@
   background-image: radial-gradient(rgba(58, 99, 184, 0.18) 1px, transparent 1.2px);
   background-size: 13px 13px;
 }
+
+/* Closing call to action on Learn. A warm ticket with a dashed inner rule and a
+   green arrow that slides, so it reads as a door rather than a grey card. */
+.cta-act {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #17603c;
+  padding: 1.25rem 1.25rem 2rem;
+  background:
+    radial-gradient(120% 150% at 92% -30%, #fdf0c8 0%, rgba(253, 240, 200, 0) 62%),
+    linear-gradient(135deg, #fbe0b4 0%, #f7c98e 100%);
+  box-shadow: 0 9px 0 -4px rgba(23, 96, 60, 0.16), 0 20px 34px -24px rgba(15, 35, 24, 0.5);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.cta-act::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(122, 43, 36, 0.34);
+  border-radius: 17px;
+  pointer-events: none;
+}
+.cta-act:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 0 -4px rgba(23, 96, 60, 0.2), 0 28px 40px -24px rgba(15, 35, 24, 0.55);
+}
+.cta-act-inner { position: relative; z-index: 1; }
+.cta-act-kicker { color: #8a3a2c !important; letter-spacing: 0.2em; }
+.cta-act-title { color: #3f2202; }
+.cta-act-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  border: 2px solid #17603c;
+  background: #c9ee9c;
+  color: #14432c;
+  transition: transform 200ms ease, background 200ms ease;
+}
+.cta-act:hover .cta-act-badge {
+  transform: translateX(6px) rotate(-4deg);
+  background: #b6e57f;
+}
+.cta-act-rule {
+  position: absolute;
+  left: 1.35rem;
+  right: 1.35rem;
+  bottom: 0.95rem;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+}
+.cta-act-rule > span {
+  height: 4px;
+  border-radius: 999px;
+  background: #17603c;
+  opacity: 0.24;
+}
+.cta-act-rule > span:nth-child(1) { flex: 3; }
+.cta-act-rule > span:nth-child(2) { flex: 1; opacity: 0.16; }
+.cta-act-rule > span:nth-child(3) { flex: 0.4; opacity: 0.1; }
+@media (min-width: 640px) {
+  .cta-act { padding: 1.6rem 1.6rem 2.3rem; }
+}
