@@ -223,13 +223,13 @@ export default function Founder({ go }) {
         <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
           <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
         </div>
-        <p className="mx-auto mt-2 max-w-[520px] text-[0.75rem] leading-relaxed text-slate">
+        <p className="mx-auto mt-3 max-w-[520px] text-[0.8125rem] leading-[1.7] text-slate md:mt-2 md:text-[0.75rem] md:leading-relaxed">
           A whole city built on the idea that every kind of creature belongs in it. That is the
           picture Let&rsquo;s Conserve keeps in mind.
         </p>
       </section>
 
-      <section className="shell pb-7">
+      <section className="shell mt-9 pb-7 md:mt-0">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
           <Chapter>Read more about him</Chapter>
         </div>
