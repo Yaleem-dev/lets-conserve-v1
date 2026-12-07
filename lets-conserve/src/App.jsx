@@ -177,9 +177,9 @@ function AppInner() {
       <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-page">
         <div className="shell">
           <div className="flex h-16 items-center justify-between gap-2">
-            <button type="button" onClick={() => go('home')} className="flex min-w-0 items-center gap-2 md:gap-2.5" aria-label={tr('home.letsHome')}>
+            <button type="button" onClick={() => go('home')} className="flex min-w-0 flex-1 items-center gap-2 md:flex-none md:gap-2.5" aria-label={tr('home.letsHome')}>
               <EarthMark className="h-9 w-9 shrink-0" />
-              <span className="text-left leading-none">
+              <span className="min-w-0 text-left leading-none">
                 <span className="block truncate text-[0.9375rem] font-bold tracking-tight text-brand-green sm:text-[1.0625rem]">Let’s Conserve</span>
               </span>
             </button>
