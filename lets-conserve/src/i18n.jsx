@@ -986,7 +986,7 @@ export function LangSelect({ className = '' }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-1.5 w-[16rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border-[1.5px] border-line bg-card shadow-[0_18px_40px_-12px_rgba(15,45,30,0.45)]">
+        <div className="fixed inset-x-3 top-[4.5rem] z-50 overflow-hidden rounded-2xl border-[1.5px] border-line bg-card shadow-[0_18px_40px_-12px_rgba(15,45,30,0.45)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-[16rem]">
           <div className="border-b border-line p-2">
             <input
               value={q}
@@ -997,7 +997,7 @@ export function LangSelect({ className = '' }) {
               className="w-full rounded-lg border-[1.5px] border-line bg-page px-2.5 py-1.5 text-[0.8125rem] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-deep"
             />
           </div>
-          <ul role="listbox" aria-label={t('lang.title')} className="max-h-[min(56vh,17rem)] overflow-y-auto overscroll-contain p-1">
+          <ul role="listbox" aria-label={t('lang.title')} className="max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain p-1 sm:max-h-[min(56vh,17rem)]">
             {list.map((l) => (
               <li key={l.id}>
                 <button
