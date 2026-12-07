@@ -191,7 +191,7 @@ export default function Explore({ go }) {
               drawing, so a wide screen shows a balanced pair instead of a
               paragraph on the left and a cluster stranded on the right. */}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-            <div className="min-w-0 sm:max-w-[27rem]">
+            <div className="min-w-0 sm:max-w-[23rem]">
               <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
               <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
               <Btn variant="leaf" className="mt-3" onClick={() => go('quest')}>
@@ -201,8 +201,8 @@ export default function Explore({ go }) {
             </div>
             {/* the plate takes whatever width is left, so the drawing sits
                 beside the words instead of leaving a dead stretch between them */}
-            <div className="h-[9rem] w-full rounded-[16px] border border-paper/15 bg-paper/[0.06] px-2 py-1.5 sm:min-w-0 sm:flex-1 md:h-[10rem]">
-              <CartoonTools className="h-full w-full" />
+            <div className="w-full rounded-[16px] bg-paper/[0.05] p-2 sm:min-w-0 sm:flex-1 sm:p-3">
+              <CartoonTools className="h-auto w-full" />
             </div>
           </div>
         </div>

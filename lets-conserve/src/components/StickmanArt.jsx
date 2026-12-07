@@ -1076,53 +1076,42 @@ export function BannerArt({ variant = 'park', className = 'h-24 w-full' }) {
    Filled, chunky outline cartoon props. Used where the page needs
    personality rather than another nature sketch. No people.
 =================================================== */
-export function CartoonTools({ className = 'h-32 w-full' }) {
+export function CartoonTools({ className = 'h-auto w-full' }) {
   return (
-    <svg viewBox="0 0 260 150" className={className} fill="none" aria-hidden="true" focusable="false">
-      {/* one ground line ties the three objects into a single scene */}
-      <path d="M16 128h228" stroke="#f1f1e8" strokeWidth="2" strokeLinecap="round" opacity="0.22" strokeDasharray="3 7" />
+    <svg viewBox="0 0 520 160" className={className} fill="none" aria-hidden="true" focusable="false">
+      {/* a shared table line: books, an open page read through a lens, and
+          something growing, all standing on the same surface */}
+      <path d="M24 132h458" stroke="#f1f1e8" strokeWidth="2" strokeLinecap="round" opacity="0.2" strokeDasharray="3 8" />
 
-      {/* a short stack of books: the list itself */}
+      <g stroke="#0f2318" strokeWidth="1.8" strokeLinejoin="round">
+        {/* the list itself, as a short stack of books */}
+        <rect x="30" y="118" width="76" height="14" rx="3.5" fill="#9fd0f5" />
+        <rect x="36" y="104" width="64" height="14" rx="3.5" fill="#ffd27a" />
+        <rect x="42" y="90" width="56" height="14" rx="3.5" fill="#a6e5c0" />
+        <path d="M44 125h12M50 111h10M54 97h9" strokeWidth="1.4" opacity="0.55" strokeLinecap="round" />
+
+        {/* one page, ticked */}
+        <rect x="196" y="76" width="78" height="56" rx="7" fill="#f7f4e3" />
+        <path d="M207 92h46M207 103h46M207 114h24" stroke="#b9b39a" strokeWidth="2.6" strokeLinecap="round" />
+        <circle cx="260" cy="120" r="9" fill="#a6e5c0" />
+        <path d="M256 120l3.2 3.6 5.4-6.4" strokeWidth="2.2" strokeLinecap="round" />
+
+        {/* the plant: what the list is protecting */}
+        <path d="M400 114h52l-6 18h-40z" fill="#f2a63c" />
+        <path d="M398 118h56" strokeWidth="1.4" opacity="0.35" />
+        <path d="M426 116V86" stroke="#a6e5c0" strokeWidth="3.2" strokeLinecap="round" />
+      </g>
       <g stroke="#0f2318" strokeWidth="1.6" strokeLinejoin="round">
-        <rect x="24" y="112" width="62" height="12" rx="3" fill="#9fd0f5" />
-        <rect x="28" y="100" width="54" height="12" rx="3" fill="#ffd27a" />
-        <rect x="33" y="88" width="45" height="12" rx="3" fill="#a6e5c0" />
-      </g>
-      <g stroke="#0f2318" strokeWidth="1.4" strokeLinecap="round" opacity="0.5">
-        <path d="M34 118h10M44 106h8M46 94h8" />
+        <path d="M426 96c-13 0-19-8-19-17 12 0 19 7 19 17z" fill="#a6e5c0" />
+        <path d="M427 90c12 0 17-7 17-15-11 0-17 7-17 15z" fill="#7ac48a" />
       </g>
 
-      {/* the checked page, read through a lens */}
+      {/* a lens laid over the page, because someone actually reads it */}
       <g>
-        <rect x="98" y="74" width="66" height="52" rx="7" fill="#f7f4e3" stroke="#0f2318" strokeWidth="1.6" />
-        <g stroke="#b9b39a" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M107 88h40M107 98h40M107 108h22" />
-        </g>
-        <circle cx="152" cy="116" r="8" fill="#a6e5c0" stroke="#0f2318" strokeWidth="1.6" />
-        <path d="M148.5 116l2.6 3 4.4-5" stroke="#0f2318" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M146 112l12 12" stroke="#9fd0f5" strokeWidth="5" strokeLinecap="round" opacity="0" />
+        <circle cx="236" cy="100" r="26" fill="#9fd0f5" fillOpacity="0.2" stroke="#9fd0f5" strokeWidth="3.4" />
+        <path d="M255 119l13 13" stroke="#9fd0f5" strokeWidth="6" strokeLinecap="round" />
+        <path d="M227 92a11 11 0 0 1 7-4.6" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
       </g>
-      <g>
-        <circle cx="130" cy="94" r="21" fill="#9fd0f5" fillOpacity="0.26" stroke="#9fd0f5" strokeWidth="3" />
-        <path d="M145 109l11 11" stroke="#9fd0f5" strokeWidth="6" strokeLinecap="round" />
-        <path d="M122 88a10 10 0 016-4" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.85" />
-      </g>
-
-      {/* something growing, because the list is about living things */}
-      <g>
-        <path d="M198 108h36l-5 20h-26z" fill="#f2a63c" stroke="#0f2318" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M216 108V84" stroke="#a6e5c0" strokeWidth="3" strokeLinecap="round" />
-        <path d="M216 92c-11 0-16-7-16-14 10 0 16 6 16 14z" fill="#a6e5c0" stroke="#0f2318" strokeWidth="1.4" strokeLinejoin="round" />
-        <path d="M217 86c10 0 14-6 14-13-9 0-14 6-14 13z" fill="#7ac48a" stroke="#0f2318" strokeWidth="1.4" strokeLinejoin="round" />
-      </g>
-
-      {/* two marks of interest, kept close to the objects they touch */}
-      <g stroke="#ffd27a" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M88 56v-9M83.5 51.5h9" />
-        <path d="M170 44v-7M166.5 40.5h7" />
-      </g>
-      <circle cx="66" cy="70" r="2.4" fill="#c9b8f2" />
-      <circle cx="243" cy="96" r="2.2" fill="#e39ab8" />
     </svg>
   )
 }
