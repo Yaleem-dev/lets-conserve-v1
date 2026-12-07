@@ -304,20 +304,29 @@ export default function Learn({ quiz, recordQuiz, go }) {
           href="https://climatescience.org/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-lilac p-3 transition-colors hover:border-leaf-2"
+          className="block rounded-[18px] border-[1.5px] border-line bg-lilac p-3.5 transition-colors hover:border-leaf-2 sm:p-4"
         >
-          <img
-            src="/art/ui/climatescience.webp"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="h-[64px] w-[64px] shrink-0 rounded-[12px] border-[1.5px] border-line object-cover sm:h-[76px] sm:w-[76px]"
-          />
-          <div className="min-w-0 flex-1">
-            <h3 className="text-[1rem]">ClimateScience</h3>
-            <p className="mt-0.5 text-[0.8125rem] text-slate">Free courses, plus a global youth olympiad.</p>
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="text-[1.0625rem] sm:text-[1.1875rem]">ClimateScience</h3>
+            <span className="hidden shrink-0 items-center gap-1.5 pt-1 text-[0.8125rem] font-bold text-green-deep sm:inline-flex">
+              climatescience.org
+              <Icon name="external" className="h-3.5 w-3.5" strokeWidth={2.4} />
+            </span>
           </div>
-          <span className="hidden shrink-0 items-center gap-1.5 text-[0.8125rem] font-bold text-green-deep sm:inline-flex">
+          <p className="mt-1 text-[0.8125rem] text-slate">Free courses, plus a global youth olympiad.</p>
+
+          {/* Their own course illustration, straight from climatescience.org,
+              sitting under the wordmark and scaled up from the old 64px chip. */}
+          <div className="mt-3 overflow-hidden rounded-[14px] border-[1.5px] border-line bg-[#fdfcf5]">
+            <img
+              src="/art/ui/climatescience-course.webp"
+              alt="ClimateScience course illustration: a cutaway Earth with its core, waves, rain, sun and leaves."
+              loading="lazy"
+              className="mx-auto block h-auto w-full max-w-[212px] object-contain sm:max-w-[244px]"
+            />
+          </div>
+
+          <span className="mt-3 inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-green-deep sm:hidden">
             climatescience.org
             <Icon name="external" className="h-3.5 w-3.5" strokeWidth={2.4} />
           </span>
