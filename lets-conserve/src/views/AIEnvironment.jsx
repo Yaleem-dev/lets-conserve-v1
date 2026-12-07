@@ -129,20 +129,20 @@ export default function AIEnvironment({ go }) {
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
-        {/* A photograph, not a drawing: the aisle of racks with the grid it
-            draws from visible at the end. Two crops so a phone is not a strip.
-            A light bottom scrim only, so the picture still reads. */}
+        {/* The subject has to be unmistakably the machine, not the building:
+            an AI accelerator chip with moss and a fern growing into its pins.
+            Two crops so a phone never gets a letterboxed strip. */}
         <div className="relative overflow-hidden rounded-[22px] border-[1.5px] border-line" data-ai-banner>
           <picture>
-            <source media="(max-width: 639px)" srcSet="/art/ui/ai-datacentre-tall.webp" />
+            <source media="(max-width: 639px)" srcSet="/art/ui/ai-chip-tall.webp" />
             <img
-              src="/art/ui/ai-datacentre-wide.webp"
-              alt="A data centre aisle of racks lit by status lights, with high-voltage pylons visible through the window at the far end."
+              src="/art/ui/ai-chip-wide.webp"
+              alt="Close-up of an AI accelerator chip with gold contact pins and a heatsink, green moss and a fern growing between its circuit traces."
               loading="lazy"
               className="block h-[210px] w-full object-cover sm:h-[250px] md:h-[300px]"
             />
           </picture>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0a1a13]/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06140e]/60 to-transparent" />
         </div>
       </section>
 
