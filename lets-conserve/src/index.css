@@ -330,16 +330,16 @@
   border: 2px solid #17603c;
   padding: 1.25rem 1.25rem 2rem;
   background:
-    radial-gradient(120% 150% at 92% -30%, #fdf0c8 0%, rgba(253, 240, 200, 0) 62%),
-    linear-gradient(135deg, #fbe0b4 0%, #f7c98e 100%);
-  box-shadow: 0 9px 0 -4px rgba(23, 96, 60, 0.16), 0 20px 34px -24px rgba(15, 35, 24, 0.5);
+    radial-gradient(120% 150% at 92% -30%, #fbffb0 0%, rgba(251, 255, 176, 0) 62%),
+    linear-gradient(135deg, #e9fb6d 0%, #b3ec5a 100%);
+  box-shadow: 0 9px 0 -4px rgba(23, 96, 60, 0.2), 0 20px 34px -24px rgba(15, 35, 24, 0.5);
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 .cta-act::after {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1.5px dashed rgba(122, 43, 36, 0.34);
+  border: 1.5px dashed rgba(20, 67, 44, 0.34);
   border-radius: 17px;
   pointer-events: none;
 }
@@ -348,22 +348,22 @@
   box-shadow: 0 14px 0 -4px rgba(23, 96, 60, 0.2), 0 28px 40px -24px rgba(15, 35, 24, 0.55);
 }
 .cta-act-inner { position: relative; z-index: 1; }
-.cta-act-kicker { color: #8a3a2c !important; letter-spacing: 0.2em; }
-.cta-act-title { color: #3f2202; }
+.cta-act-kicker { color: #14512f !important; letter-spacing: 0.2em; }
+.cta-act-title { color: #10361f; }
 .cta-act-badge {
   display: inline-grid;
   place-items: center;
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 999px;
-  border: 2px solid #17603c;
-  background: #c9ee9c;
-  color: #14432c;
+  border: 2px solid #0f3d26;
+  background: #17603c;
+  color: #eaffc9;
   transition: transform 200ms ease, background 200ms ease;
 }
 .cta-act:hover .cta-act-badge {
   transform: translateX(6px) rotate(-4deg);
-  background: #b6e57f;
+  background: #0f3d26;
 }
 .cta-act-rule {
   position: absolute;
@@ -378,7 +378,7 @@
   height: 4px;
   border-radius: 999px;
   background: #17603c;
-  opacity: 0.24;
+  opacity: 0.34;
 }
 .cta-act-rule > span:nth-child(1) { flex: 3; }
 .cta-act-rule > span:nth-child(2) { flex: 1; opacity: 0.16; }
