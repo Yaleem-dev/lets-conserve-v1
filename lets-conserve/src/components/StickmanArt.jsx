@@ -1079,45 +1079,45 @@ export function BannerArt({ variant = 'park', className = 'h-24 w-full' }) {
 export function CartoonTools({ className = 'h-auto w-full' }) {
   return (
     <svg
-      viewBox="0 0 520 200"
+      viewBox="0 0 560 156"
       className={className}
       fill="none"
       preserveAspectRatio="xMaxYMid slice"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Drawn to bleed off the right edge of the card, so it reads as one
-          object entering the frame instead of icons floating in the middle. */}
-      <path d="M120 176h400" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.22" strokeDasharray="4 10" />
+      {/* Everything stands on one surface line and nothing leaves the safe
+          band (y 26 to 136), so the panel never crops a stem or a pot. */}
+      <path d="M132 132h412" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.2" strokeDasharray="4 10" />
 
       <g stroke="#f1f1e8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
         {/* the list itself, as a short stack of books */}
-        <rect x="150" y="152" width="104" height="20" rx="5" fill="#9fd0f5" />
-        <rect x="158" y="132" width="88" height="20" rx="5" fill="#ffd27a" />
-        <rect x="166" y="112" width="76" height="20" rx="5" fill="#a6e5c0" />
-        <path d="M168 162h16M176 142h14M182 122h12" strokeWidth="2" opacity="0.6" />
+        <rect x="150" y="116" width="104" height="16" rx="4" fill="#9fd0f5" />
+        <rect x="158" y="100" width="88" height="16" rx="4" fill="#ffd27a" />
+        <rect x="166" y="84" width="76" height="16" rx="4" fill="#a6e5c0" />
+        <path d="M166 124h14M174 108h12M180 92h10" strokeWidth="2" opacity="0.6" />
 
         {/* one page, read and ticked */}
-        <rect x="316" y="92" width="112" height="84" rx="10" fill="#f7f4e3" />
-        <path d="M332 114h64M332 132h64M332 150h34" stroke="#a9a494" strokeWidth="3.4" />
-        <circle cx="398" cy="160" r="13" fill="#a6e5c0" />
-        <path d="M392 160l4.6 5 7.6-9" strokeWidth="3" />
+        <rect x="300" y="64" width="104" height="68" rx="9" fill="#f7f4e3" />
+        <path d="M316 82h60M316 94h60M316 106h30" stroke="#a9a494" strokeWidth="3.2" />
+        <circle cx="380" cy="118" r="11" fill="#a6e5c0" />
+        <path d="M375 118l4 4.4 6.6-7.8" strokeWidth="2.8" />
 
-        {/* something growing: what the list protects */}
-        <path d="M448 158h72l-8 22h-56z" fill="#f2a63c" />
-        <path d="M446 163h76" strokeWidth="2" opacity="0.4" />
-        <path d="M484 16v70" stroke="#a6e5c0" strokeWidth="3.6" />
+        {/* something growing: what the list protects, stem into the pot */}
+        <path d="M440 112h68l-7 22h-54z" fill="#f2a63c" />
+        <path d="M438 116h72" strokeWidth="2" opacity="0.42" />
+        <path d="M474 114V44" stroke="#a6e5c0" strokeWidth="3.4" />
       </g>
       <g stroke="#f1f1e8" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M484 44c-19 0-28-11-28-24 18 0 28 10 28 24z" fill="#a6e5c0" />
-        <path d="M486 36c18 0 25-10 25-22-16 0-25 10-25 22z" fill="#7ac48a" />
+        <path d="M473 64c-17 0-25-10-25-22 16 0 25 9 25 22z" fill="#a6e5c0" />
+        <path d="M475 56c16 0 22-9 22-20-14 0-22 9-22 20z" fill="#7ac48a" />
       </g>
 
       {/* a lens over the page, because a person actually checks it */}
       <g>
-        <circle cx="372" cy="122" r="38" fill="#9fd0f5" fillOpacity="0.18" stroke="#9fd0f5" strokeWidth="4.4" />
-        <path d="M400 150l20 20" stroke="#9fd0f5" strokeWidth="8" strokeLinecap="round" />
-        <path d="M358 110a15 15 0 0 1 10-6" stroke="#f1f1e8" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
+        <circle cx="340" cy="88" r="26" fill="#9fd0f5" fillOpacity="0.18" stroke="#9fd0f5" strokeWidth="4.2" />
+        <path d="M359 107l13 13" stroke="#9fd0f5" strokeWidth="7" strokeLinecap="round" />
+        <path d="M328 78a11 11 0 0 1 7-4.4" stroke="#f1f1e8" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
       </g>
     </svg>
   )

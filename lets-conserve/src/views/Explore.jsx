@@ -186,24 +186,22 @@ export default function Explore({ go }) {
       </section>
 
       <section className="shell pb-10">
-        <div className="card-chalk relative overflow-hidden p-5 sm:p-6">
-          {/* The drawing is anchored to the right edge and cropped by it, at a
-              fixed height. That removes the dead middle and stops the scene
-              reading as loose icons: part of it is simply outside the frame. */}
-          <div className="relative z-10 max-w-[32rem] sm:max-w-[26rem]">
-            <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
-            <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
-            <Btn variant="leaf" className="mt-3" onClick={() => go('quest')}>
-              {t('explore.turnOne')}
-              <Icon name="arrow" className="h-4 w-4" />
-            </Btn>
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none relative mt-4 h-[9rem] w-full overflow-hidden rounded-[14px] sm:absolute sm:inset-y-0 sm:right-0 sm:mt-0 sm:h-full sm:w-[52%] sm:rounded-none"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_35%,rgba(159,208,245,0.16),transparent_62%)]" />
-            <CartoonTools className="relative h-full w-full" />
+        <div className="card-chalk p-5 sm:p-6">
+          {/* Text and drawing share one row with no fixed split: the drawing
+              takes whatever width is left, so there is no dead stretch of dark
+              green between the button and the first object. */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="min-w-0 sm:max-w-[22rem] sm:shrink-0">
+              <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
+              <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
+              <Btn variant="leaf" className="mt-3" onClick={() => go('quest')}>
+                {t('explore.turnOne')}
+                <Icon name="arrow" className="h-4 w-4" />
+              </Btn>
+            </div>
+            <div aria-hidden="true" className="h-[9rem] w-full overflow-hidden rounded-[14px] bg-paper/[0.05] p-1.5 sm:h-[9.5rem] sm:min-w-0 sm:flex-1">
+              <CartoonTools className="h-full w-full" />
+            </div>
           </div>
         </div>
       </section>
