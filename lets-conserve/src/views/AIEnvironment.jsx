@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Btn, Chapter, Chip, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
-import { AIBanner } from '../components/AIBanner.jsx'
 import { useT } from '../i18n.jsx'
 import { AI_COSTS, AI_FACTS, AI_GAINS, AI_LINKS, AI_STEPS, AI_VIDEOS } from '../data/aiEnvironment.js'
 
@@ -130,8 +129,20 @@ export default function AIEnvironment({ go }) {
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
-        <div className="overflow-hidden rounded-[22px] border-[1.5px] border-line" data-ai-banner>
-          <AIBanner className="h-auto w-full" />
+        {/* A photograph, not a drawing: the aisle of racks with the grid it
+            draws from visible at the end. Two crops so a phone is not a strip.
+            A light bottom scrim only, so the picture still reads. */}
+        <div className="relative overflow-hidden rounded-[22px] border-[1.5px] border-line" data-ai-banner>
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/art/ui/ai-datacentre-tall.webp" />
+            <img
+              src="/art/ui/ai-datacentre-wide.webp"
+              alt="A data centre aisle of racks lit by status lights, with high-voltage pylons visible through the window at the far end."
+              loading="lazy"
+              className="block h-[210px] w-full object-cover sm:h-[250px] md:h-[300px]"
+            />
+          </picture>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0a1a13]/55 to-transparent" />
         </div>
       </section>
 
