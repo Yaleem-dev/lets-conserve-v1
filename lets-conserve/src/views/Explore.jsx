@@ -186,10 +186,12 @@ export default function Explore({ go }) {
       </section>
 
       <section className="shell pb-10">
-        <div className="card-chalk relative overflow-hidden p-5">
-          <Doodle name="wind" className="absolute right-5 top-4 h-6 w-9 opacity-40" />
-          <div className="grid items-center gap-5 md:grid-cols-[1fr_auto]">
-            <div>
+        <div className="card-chalk overflow-hidden p-5 sm:p-6">
+          {/* One row, a capped measure on the words and a framed stage for the
+              drawing, so a wide screen shows a balanced pair instead of a
+              paragraph on the left and a cluster stranded on the right. */}
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="min-w-0 sm:max-w-[27rem]">
               <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
               <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
               <Btn variant="leaf" className="mt-3" onClick={() => go('quest')}>
@@ -197,7 +199,11 @@ export default function Explore({ go }) {
                 <Icon name="arrow" className="h-4 w-4" />
               </Btn>
             </div>
-            <CartoonTools className="h-32 w-full max-w-[280px]" />
+            {/* the plate takes whatever width is left, so the drawing sits
+                beside the words instead of leaving a dead stretch between them */}
+            <div className="h-[9rem] w-full rounded-[16px] border border-paper/15 bg-paper/[0.06] px-2 py-1.5 sm:min-w-0 sm:flex-1 md:h-[10rem]">
+              <CartoonTools className="h-full w-full" />
+            </div>
           </div>
         </div>
       </section>

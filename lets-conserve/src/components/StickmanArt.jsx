@@ -1078,34 +1078,51 @@ export function BannerArt({ variant = 'park', className = 'h-24 w-full' }) {
 =================================================== */
 export function CartoonTools({ className = 'h-32 w-full' }) {
   return (
-    <svg viewBox="0 0 220 140" className={className} fill="none" aria-hidden="true" focusable="false">
-      {/* telescope */}
-      <g stroke="#123c2a" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M74 64l52-24 12 24-52 24z" fill="#f2a63c" />
-        <path d="M126 40l12-6 12 30-12 6z" fill="#ffd27a" />
-        <path d="M78 66l-6 6 8 6 6-6" fill="#e8932a" />
-        <path d="M92 76l-10 34M108 70l6 40" strokeWidth="2.4" />
-        <path d="M74 112h40" strokeWidth="2.4" />
-        <circle cx="152" cy="44" r="3.4" fill="#dff3ff" />
+    <svg viewBox="0 0 260 150" className={className} fill="none" aria-hidden="true" focusable="false">
+      {/* one ground line ties the three objects into a single scene */}
+      <path d="M16 128h228" stroke="#f1f1e8" strokeWidth="2" strokeLinecap="round" opacity="0.22" strokeDasharray="3 7" />
+
+      {/* a short stack of books: the list itself */}
+      <g stroke="#0f2318" strokeWidth="1.6" strokeLinejoin="round">
+        <rect x="24" y="112" width="62" height="12" rx="3" fill="#9fd0f5" />
+        <rect x="28" y="100" width="54" height="12" rx="3" fill="#ffd27a" />
+        <rect x="33" y="88" width="45" height="12" rx="3" fill="#a6e5c0" />
       </g>
-      {/* compass */}
-      <g stroke="#123c2a" strokeWidth="2.6" strokeLinejoin="round">
-        <circle cx="46" cy="92" r="17" fill="#9fd0f5" />
-        <path d="M46 80l7 19-7-5-7 5z" fill="#1d5fa8" />
+      <g stroke="#0f2318" strokeWidth="1.4" strokeLinecap="round" opacity="0.5">
+        <path d="M34 118h10M44 106h8M46 94h8" />
       </g>
-      {/* leaf buddy */}
-      <g stroke="#123c2a" strokeWidth="2.6" strokeLinejoin="round">
-        <path d="M170 104c0-16 12-28 28-28 0 16-12 28-28 28z" fill="#a6e5c0" />
-        <path d="M170 104l16-16" strokeWidth="2" />
-        <circle cx="186" cy="88" r="1.8" fill="#123c2a" stroke="none" />
-        <circle cx="193" cy="95" r="1.8" fill="#123c2a" stroke="none" />
+
+      {/* the checked page, read through a lens */}
+      <g>
+        <rect x="98" y="74" width="66" height="52" rx="7" fill="#f7f4e3" stroke="#0f2318" strokeWidth="1.6" />
+        <g stroke="#b9b39a" strokeWidth="2.2" strokeLinecap="round">
+          <path d="M107 88h40M107 98h40M107 108h22" />
+        </g>
+        <circle cx="152" cy="116" r="8" fill="#a6e5c0" stroke="#0f2318" strokeWidth="1.6" />
+        <path d="M148.5 116l2.6 3 4.4-5" stroke="#0f2318" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M146 112l12 12" stroke="#9fd0f5" strokeWidth="5" strokeLinecap="round" opacity="0" />
       </g>
-      {/* sparkles */}
-      <g stroke="#e8932a" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M40 40v-10M35 35h10M192 26v-8M188 22h8M118 116v-8M114 112h8" />
+      <g>
+        <circle cx="130" cy="94" r="21" fill="#9fd0f5" fillOpacity="0.26" stroke="#9fd0f5" strokeWidth="3" />
+        <path d="M145 109l11 11" stroke="#9fd0f5" strokeWidth="6" strokeLinecap="round" />
+        <path d="M122 88a10 10 0 016-4" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.85" />
       </g>
-      <circle cx="60" cy="58" r="2.6" fill="#b8536f" />
-      <circle cx="206" cy="70" r="2.2" fill="#5b3fa8" />
+
+      {/* something growing, because the list is about living things */}
+      <g>
+        <path d="M198 108h36l-5 20h-26z" fill="#f2a63c" stroke="#0f2318" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M216 108V84" stroke="#a6e5c0" strokeWidth="3" strokeLinecap="round" />
+        <path d="M216 92c-11 0-16-7-16-14 10 0 16 6 16 14z" fill="#a6e5c0" stroke="#0f2318" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M217 86c10 0 14-6 14-13-9 0-14 6-14 13z" fill="#7ac48a" stroke="#0f2318" strokeWidth="1.4" strokeLinejoin="round" />
+      </g>
+
+      {/* two marks of interest, kept close to the objects they touch */}
+      <g stroke="#ffd27a" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M88 56v-9M83.5 51.5h9" />
+        <path d="M170 44v-7M166.5 40.5h7" />
+      </g>
+      <circle cx="66" cy="70" r="2.4" fill="#c9b8f2" />
+      <circle cx="243" cy="96" r="2.2" fill="#e39ab8" />
     </svg>
   )
 }
