@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Btn, Chapter, Chip, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
+import { AIBanner } from '../components/AIBanner.jsx'
 import { useT } from '../i18n.jsx'
 import { AI_COSTS, AI_FACTS, AI_GAINS, AI_LINKS, AI_STEPS, AI_VIDEOS } from '../data/aiEnvironment.js'
 
@@ -129,14 +130,8 @@ export default function AIEnvironment({ go }) {
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
-        <div className="relative overflow-hidden rounded-[22px] border-[1.5px] border-line bg-[#eae4fb]">
-          <img
-            src="/art/ui/ai-abstract.webp"
-            alt=""
-            aria-hidden="true"
-            className="h-[170px] w-full object-cover sm:h-[230px] md:h-[290px]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2318]/45 via-transparent to-transparent" />
+        <div className="overflow-hidden rounded-[22px] border-[1.5px] border-line" data-ai-banner>
+          <AIBanner className="h-auto w-full" />
         </div>
       </section>
 
