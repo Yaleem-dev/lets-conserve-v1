@@ -187,10 +187,10 @@ export default function Explore({ go }) {
 
       <section className="shell pb-10">
         <div className="card-chalk p-5 sm:p-6">
-          {/* Text and drawing share one row with no fixed split: the drawing
-              takes whatever width is left, so there is no dead stretch of dark
-              green between the button and the first object. */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+          {/* Text and drawing share one row. The drawing takes all the width
+              that is left, and on a phone it is width-driven so the whole scene
+              fits instead of being cropped by a fixed height. */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <div className="min-w-0 sm:max-w-[22rem] sm:shrink-0">
               <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
               <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
@@ -199,8 +199,11 @@ export default function Explore({ go }) {
                 <Icon name="arrow" className="h-4 w-4" />
               </Btn>
             </div>
-            <div aria-hidden="true" className="h-[9rem] w-full overflow-hidden rounded-[14px] bg-paper/[0.05] p-1.5 sm:h-[9.5rem] sm:min-w-0 sm:flex-1">
-              <CartoonTools className="h-full w-full" />
+            <div
+              aria-hidden="true"
+              className="w-full overflow-hidden rounded-[14px] bg-paper/[0.05] p-2 sm:h-[9.75rem] sm:min-w-0 sm:flex-1"
+            >
+              <CartoonTools className="h-auto w-full sm:h-full" />
             </div>
           </div>
         </div>

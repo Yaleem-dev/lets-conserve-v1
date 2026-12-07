@@ -1079,45 +1079,46 @@ export function BannerArt({ variant = 'park', className = 'h-24 w-full' }) {
 export function CartoonTools({ className = 'h-auto w-full' }) {
   return (
     <svg
-      viewBox="0 0 560 156"
+      viewBox="0 0 600 150"
       className={className}
       fill="none"
       preserveAspectRatio="xMaxYMid slice"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Everything stands on one surface line and nothing leaves the safe
-          band (y 26 to 136), so the panel never crops a stem or a pot. */}
-      <path d="M132 132h412" stroke="#f1f1e8" strokeWidth="2.4" strokeLinecap="round" opacity="0.2" strokeDasharray="4 10" />
+      {/* One desk, drawn from the far left edge to the far right edge of the
+          viewBox, so the panel never shows an empty lead-in. Nothing sits
+          outside y 30 to 132, so a short panel cannot cut a leaf or a pot. */}
+      <path d="M4 130h592" stroke="#f1f1e8" strokeWidth="2.6" strokeLinecap="round" opacity="0.22" strokeDasharray="4 11" />
 
-      <g stroke="#f1f1e8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+      <g stroke="#f1f1e8" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
         {/* the list itself, as a short stack of books */}
-        <rect x="150" y="116" width="104" height="16" rx="4" fill="#9fd0f5" />
-        <rect x="158" y="100" width="88" height="16" rx="4" fill="#ffd27a" />
-        <rect x="166" y="84" width="76" height="16" rx="4" fill="#a6e5c0" />
-        <path d="M166 124h14M174 108h12M180 92h10" strokeWidth="2" opacity="0.6" />
+        <rect x="8" y="110" width="112" height="20" rx="5" fill="#9fd0f5" />
+        <rect x="16" y="88" width="96" height="20" rx="5" fill="#ffd27a" />
+        <rect x="24" y="66" width="80" height="20" rx="5" fill="#a6e5c0" />
+        <path d="M24 120h16M30 98h14M36 76h12" strokeWidth="2.2" opacity="0.62" />
 
         {/* one page, read and ticked */}
-        <rect x="300" y="64" width="104" height="68" rx="9" fill="#f7f4e3" />
-        <path d="M316 82h60M316 94h60M316 106h30" stroke="#a9a494" strokeWidth="3.2" />
-        <circle cx="380" cy="118" r="11" fill="#a6e5c0" />
-        <path d="M375 118l4 4.4 6.6-7.8" strokeWidth="2.8" />
+        <rect x="236" y="46" width="112" height="84" rx="10" fill="#f7f4e3" />
+        <path d="M254 66h70M254 80h70M254 94h34" stroke="#a9a494" strokeWidth="3.4" />
+        <circle cx="330" cy="112" r="13" fill="#a6e5c0" />
+        <path d="M324 112l4.6 5 7.6-9.2" strokeWidth="3" />
 
-        {/* something growing: what the list protects, stem into the pot */}
-        <path d="M440 112h68l-7 22h-54z" fill="#f2a63c" />
-        <path d="M438 116h72" strokeWidth="2" opacity="0.42" />
-        <path d="M474 114V44" stroke="#a6e5c0" strokeWidth="3.4" />
+        {/* something growing: what the list protects */}
+        <path d="M456 108h82l-8 22h-64z" fill="#f2a63c" />
+        <path d="M452 114h90" strokeWidth="2.2" opacity="0.42" />
+        <path d="M496 110V44" stroke="#a6e5c0" strokeWidth="3.6" />
       </g>
-      <g stroke="#f1f1e8" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M473 64c-17 0-25-10-25-22 16 0 25 9 25 22z" fill="#a6e5c0" />
-        <path d="M475 56c16 0 22-9 22-20-14 0-22 9-22 20z" fill="#7ac48a" />
+      <g stroke="#f1f1e8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M495 66c-19 0-28-11-28-24 18 0 28 10 28 24z" fill="#a6e5c0" />
+        <path d="M497 58c18 0 25-10 25-22-16 0-25 10-25 22z" fill="#7ac48a" />
       </g>
 
       {/* a lens over the page, because a person actually checks it */}
       <g>
-        <circle cx="340" cy="88" r="26" fill="#9fd0f5" fillOpacity="0.18" stroke="#9fd0f5" strokeWidth="4.2" />
-        <path d="M359 107l13 13" stroke="#9fd0f5" strokeWidth="7" strokeLinecap="round" />
-        <path d="M328 78a11 11 0 0 1 7-4.4" stroke="#f1f1e8" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+        <circle cx="288" cy="80" r="30" fill="#9fd0f5" fillOpacity="0.18" stroke="#9fd0f5" strokeWidth="4.6" />
+        <path d="M310 102l15 15" stroke="#9fd0f5" strokeWidth="8" strokeLinecap="round" />
+        <path d="M274 69a12 12 0 0 1 8-5" stroke="#f1f1e8" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
       </g>
     </svg>
   )
