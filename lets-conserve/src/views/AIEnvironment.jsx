@@ -141,11 +141,6 @@ export default function AIEnvironment({ go }) {
       </section>
 
       <section className="shell mt-4">
-        <Btn variant="ghost" onClick={() => go('news')} className="!px-3 !py-2 !text-xs">
-          <Icon name="chevron" className="h-3.5 w-3.5" />
-          Daily News
-        </Btn>
-        <Chapter>Under Daily News</Chapter>
         <h1 className="display mt-2 max-w-2xl text-[2rem] md:text-[2.6rem]">
           <span className="doodle-underline">AI and the environment.</span>
         </h1>
