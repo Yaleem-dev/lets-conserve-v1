@@ -7,7 +7,13 @@
  */
 import fs from 'node:fs/promises'
 
+/* Every feed below was requested with curl on 2026-12-08 and returned a real
+   channel with items, so none of them are guesses. Guardian and UNEP were
+   tested too and dropped: both answer 403/404 to a plain server request. */
 const FEEDS = [
+  { source: 'Mongabay', url: 'https://news.mongabay.com/feed/', base: 'https://news.mongabay.com' },
+  { source: 'Yale Environment 360', url: 'https://e360.yale.edu/feed.xml', base: 'https://e360.yale.edu' },
+  { source: 'BBC Science & Environment', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', base: 'https://www.bbc.co.uk' },
   { source: 'Inside Climate News', url: 'https://insideclimatenews.org/feed/' },
   { source: 'Carbon Brief', url: 'https://www.carbonbrief.org/feed/' },
   { source: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/earth_climate.xml', base: 'https://www.sciencedaily.com' },
@@ -92,13 +98,13 @@ async function readFeed(feed) {
       return []
     }
     const xml = await res.text()
-    const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || []
+    const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || xml.match(/<entry[\s\S]*?<\/entry>/gi) || []
     return blocks.slice(0, 6).map((block) => {
       const title = pick(block, 'title')
       let link = pick(block, 'link') || attr(block, 'link', 'href')
       if (link.startsWith('/') && feed.base) link = feed.base + link
-      const date = pick(block, 'pubDate') || pick(block, 'dc:date')
-      const summary = pick(block, 'description').slice(0, 220)
+      const date = pick(block, 'pubDate') || pick(block, 'dc:date') || pick(block, 'published') || pick(block, 'updated')
+      const summary = (pick(block, 'description') || pick(block, 'summary') || pick(block, 'content')).slice(0, 220)
       return { source: feed.source, title, link, date, summary, image: feedImage(block), credit: '' }
     })
   } catch (error) {
