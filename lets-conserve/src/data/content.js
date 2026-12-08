@@ -594,6 +594,15 @@ export const organizations = [
   { id: 'gpintl', name: 'Greenpeace International', category: 'News', region: 'Global', kind: 'vol', art: 'climate', url: 'https://www.greenpeace.org/international/', note: 'Campaigns and organising.' },
   { id: 'ebird', name: 'eBird', category: 'Learning', region: 'Global', kind: 'vol', art: 'explore', url: 'https://ebird.org/home', note: 'Share your bird lists.' },
 
+
+  /* Added in the directory expansion pass. Every URL was crawled and answered
+     in this session before it was written here. */
+  { id: 'kab', name: 'Keep America Beautiful', region: 'US', kind: 'vol', art: 'cleanup', url: 'https://kab.org/', note: 'Local cleanups, plantings and recycling drives.' },
+  { id: 'earthwatch', name: 'Earthwatch Institute', region: 'US', kind: 'vol', art: 'explore', url: 'https://earthwatch.org/', note: 'Field research fellowships for teachers and students.' },
+  { id: 'buglife', name: 'Buglife', region: 'UK', kind: 'vol', art: 'pollinator', url: 'https://buglife.org.uk/', note: 'Invertebrate surveys and B-Lines habitat work.' },
+  { id: 'naturecanada', name: 'Nature Canada', region: 'CA', kind: 'org', art: 'nature', url: 'https://naturecanada.ca/', note: 'Wildlife protection and youth nature jobs.' },
+  { id: 'cva', name: 'Conservation Volunteers Australia', region: 'AU', kind: 'vol', art: 'outdoors', url: 'https://conservationvolunteers.com.au/', note: 'Practical conservation days since 1982.' },
+  { id: 'gbm', name: 'Green Belt Movement', region: 'KE', kind: 'vol', art: 'plant', url: 'https://greenbeltmovement.org/', note: 'Wangari Maathai tree planting with communities.' },
 ]
 
 export const guideGroups = [
@@ -689,6 +698,14 @@ export const resources = [
   { id: 'our-planet', name: 'Our Planet', category: 'Documentaries', art: 'nature', region: 'Global', url: 'https://www.ourplanet.com/en/', why: 'WWF and Netflix series on habitats and the species in them.' , poster: '/art/docs/our-planet.jpg', video: 'aETNYyrqNYE' },
   { id: 'kiss-the-ground', name: 'Kiss the Ground', category: 'Documentaries', art: 'harvest', region: 'Global', url: 'https://kissthegroundmovie.com/', why: 'How soil and farming can hold carbon.' , poster: '/art/docs/kiss-the-ground.jpg', video: 'K3-V1j-zMZw' },
   { id: 'before-the-flood', name: 'Before the Flood', category: 'Documentaries', art: 'climate', region: 'Global', url: 'https://www.natgeotv.com/uk/shows/natgeo/before-the-flood', why: 'Leonardo DiCaprio traces climate impacts across five continents.' , poster: '/art/docs/before-the-flood.jpg', video: 'D9xFFyUOpXo' },
+
+  /* Added in the resources expansion pass, all URL-checked this session. */
+  { id: 'climatetrace', name: 'Climate TRACE', category: 'Data', art: 'climate', region: 'Global', url: 'https://climatetrace.org/', why: 'Independent emissions traced to individual plants, cities and countries.' },
+  { id: 'electricitymaps', name: 'Electricity Maps', category: 'Data', art: 'energy', region: 'Global', url: 'https://www.electricitymaps.com/', why: 'Live carbon intensity of the grid where you are.' },
+  { id: 'coolclimate', name: 'CoolClimate Calculator', category: 'Calculators', art: 'home', region: 'US', url: 'https://coolclimate.berkeley.edu/calculator', why: 'Household footprint from UC Berkeley, down to travel and diet.' },
+  { id: 'carbonbrief', name: 'Carbon Brief', category: 'News', art: 'learn', region: 'Global', url: 'https://www.carbonbrief.org/', why: 'Science and policy explainers with the data behind each story.' },
+  { id: 'emf', name: 'Ellen MacArthur Foundation', category: 'Learning', art: 'waste', region: 'Global', url: 'https://www.ellenmacarthurfoundation.org/', why: 'The circular economy explained from first principles.' },
+  { id: 'toogoodtogo', name: 'Too Good To Go', category: 'Other', art: 'harvest', region: 'Global', url: 'https://www.toogoodtogo.com/', why: 'Rescue surplus food and goods from shops near you.' },
 ]
 /* Khan Academy lessons. Every id below was checked against the @khanacademy
    channel before it was added, so none of them point at a re-upload. */

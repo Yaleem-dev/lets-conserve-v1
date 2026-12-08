@@ -317,7 +317,7 @@ export default function Learn({ quiz, recordQuiz, go }) {
 
           {/* Their own course illustration, straight from climatescience.org,
               sitting under the wordmark and scaled up from the old 64px chip. */}
-          <div className="mt-3 overflow-hidden rounded-[14px] border-[1.5px] border-line bg-[#fdfcf5]">
+          <div className="mt-3 overflow-hidden rounded-[14px] border-[1.5px] border-[var(--color-plum-edge)] bg-[var(--color-plum)]">
             <img
               src="/art/ui/climatescience-course.webp"
               alt="ClimateScience course illustration: a cutaway Earth with its core, waves, rain, sun and leaves."
