@@ -10,10 +10,52 @@ import fs from 'node:fs/promises'
 /* Every feed below was requested with curl on 2026-12-08 and returned a real
    channel with items, so none of them are guesses. Guardian and UNEP were
    tested too and dropped: both answer 403/404 to a plain server request. */
+/* CNN carries no RSS for climate, so its climate front page is read directly
+ * and each candidate link is resolved through its own og: tags. BBC is read
+ * over RSS. Both are asked for first, so the cards lead with the outlets the
+ * reader recognises. */
+const CNN_CLIMATE = 'https://www.cnn.com/climate'
+
+async function readCnn() {
+  try {
+    const res = await fetch(CNN_CLIMATE, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(12000) })
+    if (!res.ok) {
+      console.warn(`skip CNN Climate: HTTP ${res.status}`)
+      return []
+    }
+    const html = await res.text()
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
+    const links = [...new Set(hrefs.filter((h) => /\/\d{4}\/\d{2}\/\d{2}\/climate\//.test(h)))]
+      .map((h) => (h.startsWith('http') ? h : `https://www.cnn.com${h.startsWith('/') ? '' : '/'}${h}`))
+      .slice(0, 6)
+    const out = []
+    for (const link of links) {
+      try {
+        const r = await fetch(link, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(9000) })
+        if (!r.ok) continue
+        const h = await r.text()
+        const grab = (re) => decodeEntities((h.match(re) || [])[1] || '')
+        const title = grab(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) || grab(/<title[^>]*>([\s\S]*?)<\/title>/i)
+        const summary = grab(/<meta[^>]+(?:property|name)=["'](?:og:)?description["'][^>]+content=["']([^"']+)["']/i)
+        const date = grab(/<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)["']/i)
+        if (!title) continue
+        const image = await ogImage(link)
+        out.push({ source: 'CNN Climate', title, link, date, summary: summary.slice(0, 220), image, credit: image ? 'Image: CNN' : '' })
+      } catch {
+        /* one dead article never sinks the run */
+      }
+    }
+    return out
+  } catch (error) {
+    console.warn(`skip CNN Climate: ${error.message}`)
+    return []
+  }
+}
+
 const FEEDS = [
+  { source: 'BBC News', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', base: 'https://www.bbc.co.uk' },
   { source: 'Mongabay', url: 'https://news.mongabay.com/feed/', base: 'https://news.mongabay.com' },
   { source: 'Yale Environment 360', url: 'https://e360.yale.edu/feed.xml', base: 'https://e360.yale.edu' },
-  { source: 'BBC Science & Environment', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', base: 'https://www.bbc.co.uk' },
   { source: 'Inside Climate News', url: 'https://insideclimatenews.org/feed/' },
   { source: 'Carbon Brief', url: 'https://www.carbonbrief.org/feed/' },
   { source: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/earth_climate.xml', base: 'https://www.sciencedaily.com' },
@@ -126,7 +168,7 @@ async function readFeed(feed) {
   }
 }
 
-const all = []
+const all = [...(await readCnn())]
 for (const feed of FEEDS) all.push(...(await readFeed(feed)))
 
 const seen = new Set()
@@ -154,7 +196,15 @@ for (const n of candidates) {
 
 /* One story per newsroom first, then fill up to five from whatever is left.
    A covered story outranks an uncovered one everywhere. */
-const rank = (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))
+/* CNN Climate and BBC News lead the card row when they have a story that
+   carries a picture; the rest fill in behind them. */
+const LEAD = ['CNN Climate', 'BBC News']
+const lead = (n) => {
+  const i = LEAD.indexOf(n.source)
+  return i === -1 ? LEAD.length : i
+}
+const rank = (a, b) =>
+  lead(a) - lead(b) || Number(Boolean(b.image)) - Number(Boolean(a.image))
 const bySource = [...candidates].sort(rank)
 const picked = []
 for (const n of bySource) {

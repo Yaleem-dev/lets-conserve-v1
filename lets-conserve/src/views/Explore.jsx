@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useT } from '../i18n.jsx'
-import { Art, Doodle, Icon, CartoonTools, TopArt } from '../components/StickmanArt.jsx'
+import { Art, Doodle, Icon, TopArt } from '../components/StickmanArt.jsx'
 import { Btn, Chapter, Chip, Pill, Ext, LangNotice } from '../components/ui.jsx'
 import { resources, exploreCategories } from '../data/content.js'
 
@@ -185,28 +185,19 @@ export default function Explore({ go }) {
         </div>
       </section>
 
+      {/* Floor panel: a painted landscape instead of a text box. It takes the
+          same full-width shelf with the same rounded frame, so the page ends on
+          a wide band rather than a gap where the card used to sit. */}
       <section className="shell pb-10">
-        <div className="card-chalk p-5 sm:p-6">
-          {/* Text and drawing share one row. The drawing takes all the width
-              that is left, and on a phone it is width-driven so the whole scene
-              fits instead of being cropped by a fixed height. */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <div className="min-w-0 sm:max-w-[22rem] sm:shrink-0">
-              <Chapter tone="dark">{t('explore.whyFew')}</Chapter>
-              <h3 className="mt-1.5 text-xl text-paper">{t('explore.shortList')}</h3>
-              <Btn variant="leaf" className="mt-3" onClick={() => go('quest')}>
-                {t('explore.turnOne')}
-                <Icon name="arrow" className="h-4 w-4" />
-              </Btn>
-            </div>
-            <div
-              aria-hidden="true"
-              className="w-full overflow-hidden rounded-[14px] bg-paper/[0.05] p-2 sm:h-[9.75rem] sm:min-w-0 sm:flex-1"
-            >
-              <CartoonTools className="h-auto w-full sm:h-full" />
-            </div>
-          </div>
-        </div>
+        <figure className="overflow-hidden rounded-[22px] border-[1.5px] border-line">
+          <img
+            src="/art/ui/explore-painting.webp"
+            alt="A painted landscape of green hills, a winding footpath and a pond beneath a warm gold sky."
+            loading="lazy"
+            decoding="async"
+            className="block h-[190px] w-full object-cover sm:h-[250px] md:h-[290px]"
+          />
+        </figure>
       </section>
     </div>
   )
