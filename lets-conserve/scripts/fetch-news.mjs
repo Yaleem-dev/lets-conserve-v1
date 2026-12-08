@@ -43,7 +43,11 @@ async function readCnn() {
           .replace(/\s*\|\s*CNN\s*$/i, '')
         if (!title) continue
         const summary = grab(/<meta[^>]+(?:property|name)=["'](?:og:)?description["'][^>]+content=["']([^"']+)["']/i)
-        const date = grab(/<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)["']/i)
+        const fromUrl = (link.match(/\/(\d{4})\/(\d{2})\/(\d{2})\//) || []).slice(1).join('-')
+        const date =
+          grab(/<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)["']/i) ||
+          grab(/<meta[^>]+(?:property|name)=["'](?:og:)?(?:updated_time|last-modified)["'][^>]+content=["']([^"']+)["']/i) ||
+          (fromUrl ? `${fromUrl}T09:00:00Z` : '')
         let image = grab(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
         if (image.startsWith('//')) image = `https:${image}`
         if (!usableImage(image)) image = ''
@@ -194,9 +198,17 @@ const clean_items = all.filter((n) => {
 
 clean_items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
 
+/* CNN Climate and BBC News lead the card row, so they are always shortlisted;
+   the freshest of everything else fills the rest of the pool. */
+const LEAD = ['CNN Climate', 'BBC News']
+
 /* Resolve a cover for the most recent stories first, so the cards we end up
    choosing are the ones that can actually show a picture. */
 const candidates = clean_items.slice(0, 18)
+for (const source of LEAD) {
+  const own = clean_items.filter((n) => n.source === source).slice(0, 2)
+  for (const n of own) if (!candidates.includes(n)) candidates.push(n)
+}
 for (const n of candidates) {
   if (!n.image) n.image = await ogImage(n.link)
   if (n.image) n.credit = `Image: ${n.source}`
@@ -204,9 +216,7 @@ for (const n of candidates) {
 
 /* One story per newsroom first, then fill up to five from whatever is left.
    A covered story outranks an uncovered one everywhere. */
-/* CNN Climate and BBC News lead the card row when they have a story that
-   carries a picture; the rest fill in behind them. */
-const LEAD = ['CNN Climate', 'BBC News']
+/* Lead outlets first, then whichever stories actually carry a picture. */
 const lead = (n) => {
   const i = LEAD.indexOf(n.source)
   return i === -1 ? LEAD.length : i

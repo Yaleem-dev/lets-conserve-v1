@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-08T23:15:28.079Z",
+  "updated": "2026-12-08T23:16:07.624Z",
   "items": [
+    {
+      "source": "CNN Climate",
+      "title": "Earth protects us from planet-warming pollution. El Niño is getting in the way",
+      "link": "https://www.cnn.com/2026/12/08/climate/el-nino-climate-co2-heat-greenhouse",
+      "date": "2026-12-08T12:00:15.867Z",
+      "summary": "El Niño makes CO2 accumulate faster in the atmosphere and blocks the planet’s natural storage systems.",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2291436264.jpg?c=16x9&q=w_800,c_fill",
+      "credit": "Image: CNN Climate"
+    },
     {
       "source": "BBC News",
       "title": "Why are data centres such a big deal in Scotland?",
@@ -36,15 +45,6 @@
       "summary": "An analysis of online listings for traditional medicines in China found hundreds that claimed to contain parts of pangolins, leopards, and other threatened species. The sheer number of licensed products raises suspicions",
       "image": "https://yale-threesixty.transforms.svdcdn.com/production/Pangolin-SA_Wikipedia.jpg?w=1200&q=60&auto=format&fit=max&dm=1796741854&s=3912414c189452a2a653eb37041a494e",
       "credit": "Image: Yale Environment 360"
-    },
-    {
-      "source": "Carbon Brief",
-      "title": "Explainer: How climate change is affecting the Earth’s ‘carbon sinks’",
-      "link": "https://interactive.carbonbrief.org/carbon-sinks-explainer/index.html",
-      "date": "2026-12-08T13:41:41.000Z",
-      "summary": "Every year, billions of tonnes of carbon move between the land, atmosphere and ocean in a set of processes called… The post Explainer: How climate change is affecting the Earth’s ‘carbon sinks’ appeared first on Carbon B",
-      "image": "https://interactive.carbonbrief.org/carbon-sinks-explainer/images/carbon-sinks-preview-card_1.jpg",
-      "credit": "Image: Carbon Brief"
     }
   ]
 }
