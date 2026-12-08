@@ -10,15 +10,15 @@ import fs from 'node:fs/promises'
 /* Every feed below was requested with curl on 2026-12-08 and returned a real
    channel with items, so none of them are guesses. Guardian and UNEP were
    tested too and dropped: both answer 403/404 to a plain server request. */
-/* CNN carries no RSS for climate, so its climate front page is read directly
- * and each candidate link is resolved through its own og: tags. BBC is read
- * over RSS. Both are asked for first, so the cards lead with the outlets the
- * reader recognises. */
+/* CNN carries no RSS for climate, so its climate front page is read and each
+ * candidate story is resolved from its own page. One request per story: the
+ * og:image is taken from the same HTML, so a 5 MB article is never fetched twice.
+ * BBC still arrives over its science feed. */
 const CNN_CLIMATE = 'https://www.cnn.com/climate'
 
 async function readCnn() {
   try {
-    const res = await fetch(CNN_CLIMATE, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(12000) })
+    const res = await fetch(CNN_CLIMATE, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(25000) })
     if (!res.ok) {
       console.warn(`skip CNN Climate: HTTP ${res.status}`)
       return []
@@ -28,23 +28,31 @@ async function readCnn() {
     const links = [...new Set(hrefs.filter((h) => /\/\d{4}\/\d{2}\/\d{2}\/climate\//.test(h)))]
       .map((h) => (h.startsWith('http') ? h : `https://www.cnn.com${h.startsWith('/') ? '' : '/'}${h}`))
       .slice(0, 6)
+    if (!links.length) {
+      console.warn('skip CNN Climate: no climate links on the front page')
+      return []
+    }
     const out = []
     for (const link of links) {
       try {
-        const r = await fetch(link, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(9000) })
+        const r = await fetch(link, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(25000) })
         if (!r.ok) continue
         const h = await r.text()
         const grab = (re) => decodeEntities((h.match(re) || [])[1] || '')
-        const title = grab(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) || grab(/<title[^>]*>([\s\S]*?)<\/title>/i)
+        const title = grab(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)
+          .replace(/\s*\|\s*CNN\s*$/i, '')
+        if (!title) continue
         const summary = grab(/<meta[^>]+(?:property|name)=["'](?:og:)?description["'][^>]+content=["']([^"']+)["']/i)
         const date = grab(/<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)["']/i)
-        if (!title) continue
-        const image = await ogImage(link)
+        let image = grab(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
+        if (image.startsWith('//')) image = `https:${image}`
+        if (!usableImage(image)) image = ''
         out.push({ source: 'CNN Climate', title, link, date, summary: summary.slice(0, 220), image, credit: image ? 'Image: CNN' : '' })
       } catch {
-        /* one dead article never sinks the run */
+        /* one dead story never sinks the run */
       }
     }
+    console.log(`CNN Climate: ${out.length} stories from ${links.length} links`)
     return out
   } catch (error) {
     console.warn(`skip CNN Climate: ${error.message}`)

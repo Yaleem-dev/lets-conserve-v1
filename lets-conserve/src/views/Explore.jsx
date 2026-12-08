@@ -193,7 +193,6 @@ export default function Explore({ go }) {
           <img
             src="/art/ui/explore-painting.webp"
             alt="A painted landscape of green hills, a winding footpath and a pond beneath a warm gold sky."
-            loading="lazy"
             decoding="async"
             className="block h-[190px] w-full object-cover sm:h-[250px] md:h-[290px]"
           />
