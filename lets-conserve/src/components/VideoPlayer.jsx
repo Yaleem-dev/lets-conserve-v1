@@ -265,7 +265,7 @@ export default function VideoPlayer({ videoId, start = 0, title }) {
               <path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4z" />
               <path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8" />
             </svg>
-            Play our theme song
+            Play this theme song
           </button>
         )}
       </div>

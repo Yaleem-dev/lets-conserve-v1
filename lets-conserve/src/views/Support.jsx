@@ -34,7 +34,7 @@ const USES = [
 const PROMISES = [
   { icon: 'sun', label: 'No ads', bg: '#fde7e2', edge: '#f0b9ad', ink: '#7a2b24' },
   { icon: 'globe', label: 'No paywall', bg: '#dbeafa', edge: '#a9cbee', ink: '#17456f' },
-  { icon: 'atom', label: 'No email selling', bg: '#eae4fb', edge: '#c6b5ee', ink: '#432c7a' },
+  { icon: 'atom', label: 'No data selling', bg: '#eae4fb', edge: '#c6b5ee', ink: '#432c7a' },
 ]
 
 /* One pastel per card, so the four asks read as four separate objects rather

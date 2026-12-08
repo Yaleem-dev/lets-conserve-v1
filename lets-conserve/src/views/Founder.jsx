@@ -97,7 +97,7 @@ const ARTICLES = [
     title: 'Tariq Lawal, Young Planet Leader',
     source: 'Young Planet Leaders',
     url: 'https://youngplanetleaders.org/leaders/tariq-lawal',
-    note: 'His profile in a global network of young conservation leaders.',
+    note: 'His profile in a global network of Young Planet Leaders.',
   },
 ]
 
