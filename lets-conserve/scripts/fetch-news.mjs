@@ -23,6 +23,16 @@ const FEEDS = [
 
 const UA = 'Mozilla/5.0 (compatible; LetsConserveNews/1.0; +https://lets-conserve.vercel.app)'
 
+const decodeEntities = (s = '') =>
+  s
+    .replace(/&amp;/gi, '&')
+    .replace(/&#0*38;/g, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .trim()
+
 const clean = (s = '') =>
   s
     .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -47,7 +57,7 @@ function pick(block, tag) {
 
 function attr(block, tag, name) {
   const m = block.match(new RegExp(`<${tag}[^>]*\\b${name}=["']([^"']+)["']`, 'i'))
-  return m ? m[1] : ''
+  return m ? decodeEntities(m[1]) : ''
 }
 
 function feedImage(block) {
@@ -76,13 +86,16 @@ async function ogImage(link) {
     const res = await fetch(link, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(9000) })
     if (!res.ok) return ''
     const html = await res.text()
+    // Every branch must yield a STRING. Two of these used to return a match
+    // array, so callers got ['...', 'https://...'] and silently lost the URL.
+    const grab = (re) => (html.match(re) || [])[1] || ''
     const m =
-      html.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
-      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
-      html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i) ||
-      html.match(/<meta[^>]+itemprop=["']image["'][^>]+content=["']([^"']+)["']/i) ||
-      html.match(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/i)
-    let img = m ? m[1].replace(/\\\//g, '/') : ''
+      decodeEntities(grab(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i)) ||
+      decodeEntities(grab(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)) ||
+      decodeEntities(grab(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i)) ||
+      decodeEntities(grab(/<meta[^>]+itemprop=["']image["'][^>]+content=["']([^"']+)["']/i)) ||
+      decodeEntities(grab(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/i))
+    let img = m ? String(m).replace(/\\\//g, '/') : ''
     if (img.startsWith('//')) img = `https:${img}`
     return usableImage(img) ? img : ''
   } catch {

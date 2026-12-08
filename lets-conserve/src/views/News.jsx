@@ -110,6 +110,7 @@ export default function News({ go }) {
   const [items, setItems] = useState([])
   const [updated, setUpdated] = useState('')
   const [state, setState] = useState('loading')
+  const [broken, setBroken] = useState(() => new Set())
   const lang = typeof document !== 'undefined' ? document.documentElement.lang : 'en'
 
   useEffect(() => {
@@ -167,13 +168,15 @@ export default function News({ go }) {
               rel="noopener noreferrer"
               className="group flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-line bg-panel"
             >
-              {n.image ? (
+              {n.image && !broken.has(n.link) ? (
                 <img
                   src={n.image}
                   alt=""
                   aria-hidden="true"
                   loading="eager"
                   decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setBroken((prev) => new Set(prev).add(n.link))}
                   className="h-40 w-full object-cover"
                 />
               ) : (
@@ -190,7 +193,9 @@ export default function News({ go }) {
                   {t('news.read')} {n.source}
                   <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
                 </span>
-                {n.image && n.credit && <span className="mt-1 text-[0.625rem] text-slate">{n.credit}</span>}
+                {n.image && !broken.has(n.link) && n.credit && (
+                  <span className="mt-1 text-[0.625rem] text-slate">{n.credit}</span>
+                )}
               </div>
             </a>
           ))}
