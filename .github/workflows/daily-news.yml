@@ -1,5 +1,8 @@
 name: Refresh daily news
 
+# Runs once a day at 05:20 UTC and can also be started by hand from the
+# Actions tab. The site is static, so the job fetches the feeds, rewrites
+# public/news.json and commits it; Vercel then redeploys automatically.
 on:
   schedule:
     - cron: '20 5 * * *'
@@ -8,9 +11,16 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
 jobs:
   news:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lets-conserve
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +34,7 @@ jobs:
       - name: Commit when the feed has changed
         run: |
           if git diff --quiet -- public/news.json; then
-            echo "No new stories today."
+            echo "No new stories in this run."
             exit 0
           fi
           git config user.name "lets-conserve-bot"
