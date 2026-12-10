@@ -185,14 +185,14 @@ export default function Explore({ go }) {
         </div>
       </section>
 
-      {/* Floor panel: a painted landscape instead of a text box. It takes the
-          same full-width shelf with the same rounded frame, so the page ends on
-          a wide band rather than a gap where the card used to sit. */}
+      {/* Floor panel: a flat geometric print instead of a text box. Same
+          full-width shelf and rounded frame as before, so the page still ends
+          on a wide band and the dark green footer has something to sit against. */}
       <section className="shell pb-10">
         <figure className="overflow-hidden rounded-[22px] border-[1.5px] border-line">
           <img
-            src="/art/ui/explore-painting.webp"
-            alt="A painted landscape of green hills, a winding footpath and a pond beneath a warm gold sky."
+            src="/art/ui/explore-abstract.webp"
+            alt="A flat geometric landscape in green, mint and ochre: a low sun, layered hills and a winding river."
             decoding="async"
             className="block h-[190px] w-full object-cover sm:h-[250px] md:h-[290px]"
           />
