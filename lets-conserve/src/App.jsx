@@ -336,7 +336,7 @@ function AppInner() {
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-leaf bg-leaf px-3.5 py-1.5 text-[0.75rem] font-bold text-green-deep transition-colors hover:bg-leaf-2"
               >
                 <Icon name="hand" className="h-3.5 w-3.5" strokeWidth={2} />
-                Give us feedback
+                {tr('support.feedback')}
                 <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
               </a>
               <a
