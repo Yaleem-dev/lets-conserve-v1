@@ -134,7 +134,7 @@ export default function Support({ go }) {
                   style={{ background: p.bg, borderColor: p.edge, color: p.ink }}
                 >
                   <Icon name={p.icon} className="h-4 w-4" strokeWidth={2} />
-                  {t(`support.promise${i + 1}`)}
+                  {t(`support.promise${i + 1}`) || p.label}
                 </li>
               ))}
             </ul>
