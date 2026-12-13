@@ -704,7 +704,6 @@ export const resources = [
   { id: 'electricitymaps', name: 'Electricity Maps', category: 'Data', art: 'energy', region: 'Global', url: 'https://www.electricitymaps.com/', why: 'Live carbon intensity of the grid where you are.' },
   { id: 'coolclimate', name: 'CoolClimate Calculator', category: 'Calculators', art: 'home', region: 'US', url: 'https://coolclimate.berkeley.edu/calculator', why: 'Household footprint from UC Berkeley, down to travel and diet.' },
   { id: 'carbonbrief', name: 'Carbon Brief', category: 'News', art: 'learn', region: 'Global', url: 'https://www.carbonbrief.org/', why: 'Science and policy explainers with the data behind each story.' },
-  { id: 'emf', name: 'Ellen MacArthur Foundation', category: 'Learning', art: 'waste', region: 'Global', url: 'https://www.ellenmacarthurfoundation.org/', why: 'The circular economy explained from first principles.' },
   { id: 'toogoodtogo', name: 'Too Good To Go', category: 'Other', art: 'harvest', region: 'Global', url: 'https://www.toogoodtogo.com/', why: 'Rescue surplus food and goods from shops near you.' },
 ]
 /* Khan Academy lessons. Every id below was checked against the @khanacademy

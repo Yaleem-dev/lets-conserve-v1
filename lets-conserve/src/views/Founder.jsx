@@ -142,22 +142,6 @@ export default function Founder({ go }) {
         >
           The Earth-loving human behind Let&rsquo;s Conserve.
         </h1>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#12406e] bg-[#1d5fa8] px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-white">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" />
-            Founder &middot; Tariq Lawal
-          </span>
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById('collaboration')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-            }
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#2f7da6] bg-white px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-[#1d5fa8]"
-          >
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2f7da6]" />
-            Built with Abdulhaleem Saheed-Yusuf
-          </button>
-        </div>
       </section>
 
       <section className="shell mt-5">
