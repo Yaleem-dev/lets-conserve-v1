@@ -159,6 +159,9 @@ export default function News({ go }) {
         {state !== 'loading' && items.length === 0 && (
           <p className="rounded-[18px] border-[1.5px] border-line bg-butter p-4 text-sm text-warm-ink">{t('news.error')}</p>
         )}
+        {items.length > 0 && (
+          <p className="mb-2 text-[0.75rem] font-semibold text-slate">{t('ai.feedNote')}</p>
+        )}
         <div className="grid gap-3 md:grid-cols-2">
           {items.map((n) => (
             <a
@@ -187,8 +190,14 @@ export default function News({ go }) {
                   <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-slate">{n.source}</span>
                   <span className="shrink-0 text-[0.625rem] tabular-nums text-slate">{when(n.date, lang)}</span>
                 </div>
-                <h2 className="mt-1 text-[1rem] leading-snug">{n.title}</h2>
-                {n.summary && <p className="mt-1 line-clamp-3 text-[0.8125rem] leading-snug text-ink-soft">{n.summary}</p>}
+                {/* Publisher copy: keep its own language and let the browser
+                    pick the right font and direction for it. */}
+                <h2 lang="en" dir="auto" className="mt-1 text-[1rem] leading-snug">{n.title}</h2>
+                {n.summary && (
+                  <p lang="en" dir="auto" className="mt-1 line-clamp-3 text-[0.8125rem] leading-snug text-ink-soft">
+                    {n.summary}
+                  </p>
+                )}
                 <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-[0.75rem] font-bold text-green-deep">
                   {t('news.read')} {n.source}
                   <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
@@ -213,14 +222,11 @@ export default function News({ go }) {
           className="flex flex-col gap-3 rounded-[18px] border-[2px] border-[#17603c] bg-[#eef9dc] p-4 transition-colors hover:bg-[#e3f6c6] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <h2 className="text-[1.0625rem] leading-snug">AI and the environment</h2>
-            <p className="mt-1 max-w-lg text-[0.8125rem] leading-snug text-ink-soft">
-              What training and running a model costs in electricity and water, what it gives back, and
-              ten ways to use it without making things worse.
-            </p>
+            <h2 className="text-[1.0625rem] leading-snug">{t('ai.teaserTitle')}</h2>
+            <p className="mt-1 max-w-lg text-[0.8125rem] leading-snug text-ink-soft">{t('ai.teaserBody')}</p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#17603c] bg-white px-3.5 py-2 text-[0.8125rem] font-bold text-green-deep">
-            Open
+            {t('ai.open')}
             <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2.4} />
           </span>
         </a>

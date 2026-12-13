@@ -82,6 +82,7 @@ function VideoCard({ v }) {
 /* Home-page entry point. Same shape as the El Nino and News teasers, given its
    own lilac accent so the three read as three different places to go. */
 export function AITeaser({ go }) {
+  const t = useT()
   return (
     <section className="shell mt-4" aria-labelledby="ai-teaser-title" data-ai-teaser>
       <button
@@ -90,13 +91,10 @@ export function AITeaser({ go }) {
         className="ai-teaser flex w-full flex-wrap items-center justify-between gap-4 rounded-[20px] border-[1.5px] border-[#5b3fa8] bg-[#eae4fb] p-5 text-left text-[#3b2870] transition-colors hover:bg-[#e2d9f8]"
       >
         <div className="min-w-0 flex-1">
-          <h2 id="ai-teaser-title" className="text-xl">AI and the environment</h2>
-          <p className="mt-1 max-w-lg text-sm">
-            What training and running a model costs in electricity and water, what it gives back, and
-            ten ways to use it without making things worse.
-          </p>
+          <h2 id="ai-teaser-title" className="text-xl">{t('ai.teaserTitle')}</h2>
+          <p className="mt-1 max-w-lg text-sm">{t('ai.teaserBody')}</p>
           <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
-            Open
+            {t('ai.open')}
             <Icon name="arrow" className="h-4 w-4" />
           </span>
         </div>
@@ -148,13 +146,9 @@ export default function AIEnvironment({ go }) {
 
       <section className="shell mt-4">
         <h1 className="display mt-2 max-w-2xl text-[2rem] md:text-[2.6rem]">
-          <span className="doodle-underline">AI and the environment.</span>
+          <span className="doodle-underline">{t('ai.title')}</span>
         </h1>
-        <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-soft">
-          The same technology that helps forecast a storm also drinks from a river to do it. Here is
-          both sides, with the numbers attached, and a short guide to using it without making things
-          worse.
-        </p>
+        <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-soft">{t('ai.lede')}</p>
       </section>
 
       {/* the three hard numbers */}
@@ -180,8 +174,8 @@ export default function AIEnvironment({ go }) {
       {/* three films, poster first so nothing streams until asked */}
       <section className="shell mt-6">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Watch first</Chapter>
-          <h2 className="mt-1 text-xl">Three films on what AI costs.</h2>
+          <Chapter>{t('ai.watchKicker')}</Chapter>
+          <h2 className="mt-1 text-xl">{t('ai.watchTitle')}</h2>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           {AI_VIDEOS.map((v) => (
@@ -193,12 +187,12 @@ export default function AIEnvironment({ go }) {
       {/* both sides */}
       <section className="shell mt-6">
         <div className="mb-4 border-b-[1.5px] border-line pb-3">
-          <Chapter>Two sides</Chapter>
-          <h2 className="mt-1 text-xl">What it costs, and what it gives back.</h2>
+          <Chapter>{t('ai.sidesKicker')}</Chapter>
+          <h2 className="mt-1 text-xl">{t('ai.sidesTitle')}</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
-          <Column heading="Where it costs the planet" tone={{ bg: '#fde7e2', edge: '#b8452f', ink: '#7a2b24' }} items={AI_COSTS} />
-          <Column heading="Where it helps" tone={{ bg: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b' }} items={AI_GAINS} />
+          <Column heading={t('ai.costsHeading')} tone={{ bg: '#fde7e2', edge: '#b8452f', ink: '#7a2b24' }} items={AI_COSTS} />
+          <Column heading={t('ai.gainsHeading')} tone={{ bg: '#eef9dc', edge: '#5f9c33', ink: '#1c4a2b' }} items={AI_GAINS} />
         </div>
       </section>
 
@@ -206,12 +200,12 @@ export default function AIEnvironment({ go }) {
       <section className="shell mt-7">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-line pb-3">
           <div>
-            <Chapter>Your part</Chapter>
-            <h2 className="mt-1 text-xl">Use AI without costing the Earth.</h2>
-            <p className="mt-1 text-[0.8125rem] text-slate">Ten steps. Tap one to read it.</p>
+            <Chapter>{t('ai.partKicker')}</Chapter>
+            <h2 className="mt-1 text-xl">{t('ai.partTitle')}</h2>
+            <p className="mt-1 text-[0.8125rem] text-slate">{t('ai.partLede')}</p>
           </div>
           <span className="text-[0.75rem] font-bold text-slate">
-            {step + 1} of {total}
+            {t('ai.of', { n: step + 1, total })}
           </span>
         </div>
 
@@ -249,10 +243,10 @@ export default function AIEnvironment({ go }) {
         <div className="mt-3 flex items-center gap-2">
           <Btn variant="ghost" onClick={() => setStep((v) => (v <= 0 ? total - 1 : v - 1))} className="!px-3 !py-2 !text-[0.8125rem]">
             <Icon name="chevron" className="h-3.5 w-3.5 rotate-180" />
-            Previous
+            {t('ai.prev')}
           </Btn>
           <Btn onClick={() => setStep((v) => (v + 1 >= total ? 0 : v + 1))} className="!px-3.5 !py-2 !text-[0.8125rem]">
-            Next step
+            {t('ai.next')}
             <Icon name="arrow" className="h-3.5 w-3.5" />
           </Btn>
         </div>
@@ -261,7 +255,7 @@ export default function AIEnvironment({ go }) {
       {/* links */}
       <section className="shell mt-7 pb-10">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Read more</Chapter>
+          <Chapter>{t('ai.moreKicker')}</Chapter>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {AI_LINKS.map((l) => (
@@ -275,15 +269,15 @@ export default function AIEnvironment({ go }) {
               <span className="text-[0.875rem] font-bold text-green-deep">{l.name}</span>
               <span className="mt-1 text-[0.8125rem] leading-snug text-slate">{l.note}</span>
               <span className="mt-2 inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-slate">
-                Open
+                {t('ai.open')}
                 <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
               </span>
             </a>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Chip>Figures dated 2024 to 2026</Chip>
-          <Chip>Sources linked, no estimates</Chip>
+          <Chip>{t('ai.chipDated')}</Chip>
+          <Chip>{t('ai.chipSources')}</Chip>
         </div>
       </section>
     </div>
