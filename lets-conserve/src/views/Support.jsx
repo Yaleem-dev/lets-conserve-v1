@@ -1,6 +1,7 @@
 import { Btn, Chapter, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
 import { DONATE_URL } from '../data/content.js'
+import { useT } from '../i18n.jsx'
 
 /* The crowdfunding page. Donations are collected on Crowdr, so this page makes
    the case and hands over to the campaign rather than pretending to take card
@@ -101,6 +102,7 @@ function HeroDoodles() {
 }
 
 export default function Support({ go }) {
+  const t = useT()
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
@@ -114,21 +116,20 @@ export default function Support({ go }) {
         >
           <HeroDoodles />
           <div className="relative">
-            <Chapter>Support us</Chapter>
+            <Chapter>{t('support.eyebrow')}</Chapter>
             <h1 className="display mt-2 max-w-2xl text-[2rem] leading-tight md:text-[2.8rem]">
-              <span style={{ color: '#10402a' }}>Keep Let&rsquo;s Conserve</span>{' '}
-              <span style={{ color: '#1d5fa8' }}>free</span>{' '}
-              <span style={{ color: '#7a2b24' }}>for everyone.</span>
+              <span style={{ color: '#10402a' }}>{t('support.hero1')}</span>{' '}
+              <span style={{ color: '#1d5fa8' }}>{t('support.hero2')}</span>{' '}
+              <span style={{ color: '#7a2b24' }}>{t('support.hero3')}</span>
             </h1>
             <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
-              The app runs on support from people who want eco-action to be ordinary rather than
-              exclusive.
+              {t('support.lede')}
             </p>
 
             <ul className="mt-3.5 flex flex-wrap gap-2">
-              {PROMISES.map((p) => (
+              {PROMISES.map((p, i) => (
                 <li
-                  key={p.label}
+                  key={t(`support.promise${i + 1}`)}
                   className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-1.5 text-[0.8125rem] font-bold"
                   style={{ background: p.bg, borderColor: p.edge, color: p.ink }}
                 >
@@ -146,17 +147,17 @@ export default function Support({ go }) {
                 className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-warm-edge bg-warm px-5 py-2.5 text-sm font-bold text-warm-ink transition-colors hover:bg-warm-2"
               >
                 <Icon name="arrow" className="h-4 w-4" strokeWidth={2.4} />
-                Donate to the campaign
+                {t('support.donate')}
               </a>
               <a
                 href="mailto:team-tariqlawal@proton.me"
                 className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-leaf-edge bg-leaf px-5 py-2.5 text-sm font-bold text-green-deep transition-colors hover:bg-leaf-2"
               >
-                Talk to us first
+                {t('support.talk')}
               </a>
             </div>
             <p className="mt-2.5 text-[0.75rem] font-semibold text-slate">
-              Donations are handled by Crowdr, which opens in a new tab.
+              {t('support.donateNote')}
             </p>
           </div>
         </div>
@@ -164,13 +165,13 @@ export default function Support({ go }) {
 
       <section className="shell mt-5 pb-7">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Where it goes</Chapter>
+          <Chapter>{t('support.where')}</Chapter>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {USES.map((u) => (
+          {USES.map((u, i) => (
             <div key={u.title} className="rounded-[18px] border-[2px] bg-white p-4" style={{ borderColor: u.tone }}>
-              <h2 className="text-[1rem]" style={{ color: u.tone }}>{u.title}</h2>
-              <p className="mt-1 text-[0.875rem] leading-snug text-ink-soft">{u.body}</p>
+              <h2 className="text-[1rem]" style={{ color: u.tone }}>{t(`support.use${i + 1}t`)}</h2>
+              <p className="mt-1 text-[0.875rem] leading-snug text-ink-soft">{t(`support.use${i + 1}b`)}</p>
             </div>
           ))}
         </div>
@@ -178,28 +179,26 @@ export default function Support({ go }) {
 
       <section className="shell pb-7">
         <div className="rounded-[18px] border-[2px] border-[#5b3fa8] bg-[#f4f0ff] p-4">
-          <h2 className="text-[1rem] text-[#432c7a]">What supporters unlock</h2>
+          <h2 className="text-[1rem] text-[#432c7a]">{t('support.unlockTitle')}</h2>
           <p className="mt-1 text-[0.875rem] leading-snug text-ink-soft">
-            Every supporter gets all nine journal colours, and a line in the credits if they want one.
-            The colours stay locked in the journal until a donation is confirmed, which needs a payment
-            check on our side.
+            {t('support.unlockBody')}
           </p>
           <button
             type="button"
             onClick={() => go('quest')}
             className="mt-2.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-green-deep underline decoration-2 underline-offset-4"
           >
-            Open the journal
+            {t('support.openJournal')}
           </button>
         </div>
       </section>
 
       <section className="shell pb-7">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Other ways to help</Chapter>
+          <Chapter>{t('support.ways')}</Chapter>
         </div>
         <ul className="grid gap-2.5 text-[0.875rem] sm:grid-cols-2">
-          {WAYS.map((w) => (
+          {WAYS.map((w, i) => (
             <li
               key={w.text}
               className="flex items-start gap-2.5 rounded-[16px] border-[2px] p-3 leading-snug"
@@ -211,7 +210,7 @@ export default function Support({ go }) {
               >
                 <Icon name={w.icon} className="h-4 w-4" strokeWidth={2} />
               </span>
-              <span className="font-semibold">{w.text}</span>
+              <span className="font-semibold">{t(`support.way${i + 1}`)}</span>
             </li>
           ))}
         </ul>
@@ -219,10 +218,9 @@ export default function Support({ go }) {
 
       <section className="shell pb-7">
         <div className="rounded-[18px] border-[2px] border-[#5b3fa8] bg-[#eae4fb] p-4">
-          <Chapter className="!text-[#5b3fa8]">Tell us what to fix</Chapter>
+          <Chapter className="!text-[#5b3fa8]">{t('support.fixTitle')}</Chapter>
           <p className="mt-1.5 max-w-xl text-[0.875rem] leading-relaxed text-[#3b2870]">
-            A broken page, a wrong fact, a language that reads badly. Two questions, and a person reads
-            every answer.
+            {t('support.fixBody')}
           </p>
           <a
             href="https://docs.google.com/forms/d/e/1FAIpQLSdJVaSxzIgQorXD924EEiFDmvdgn4j2e5OHPmKWb947XK-VJg/viewform"
@@ -232,7 +230,7 @@ export default function Support({ go }) {
             className="mt-3 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#5b3fa8] bg-[#c9ee9c] px-4 py-2 text-[0.8125rem] font-bold text-[#1c5238] transition-colors hover:bg-[#b6e57f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b3fa8]"
           >
             <Icon name="hand" className="h-4 w-4" strokeWidth={2} />
-            Give us feedback
+            {t('support.feedback')}
             <Icon name="external" className="h-3.5 w-3.5" strokeWidth={2.4} />
           </a>
         </div>
@@ -241,10 +239,10 @@ export default function Support({ go }) {
       <section className="shell pb-10">
         <div className="flex flex-wrap items-center gap-2">
           <Btn variant="ghost" onClick={() => go('founder')}>
-            Meet our founder
+            {t('support.meetFounder')}
           </Btn>
           <Btn variant="ghost" onClick={() => go('home')}>
-            Back home
+            {t('support.back')}
           </Btn>
         </div>
       </section>

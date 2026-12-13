@@ -2,6 +2,7 @@ import { Btn, Chapter, Ext } from '../components/ui.jsx'
 import { Icon } from '../components/StickmanArt.jsx'
 import VideoPlayer from '../components/VideoPlayer.jsx'
 import { DONATE_URL } from '../data/content.js'
+import { useT } from '../i18n.jsx'
 
 /* "Meet Our Founder". The palette is deliberately blue with green growing out of
    it: stars, a moon, a ringed planet and a small ship above, living trees below.
@@ -124,6 +125,7 @@ const COLLAB = {
 }
 
 export default function Founder({ go }) {
+  const t = useT()
   return (
     <div className="route-view">
       <section className="shell pt-4 md:pt-6">
@@ -135,12 +137,12 @@ export default function Founder({ go }) {
       </section>
 
       <section className="shell mt-4">
-        <Chapter>Meet our founder</Chapter>
+        <Chapter>{t('founder.chapter')}</Chapter>
         <h1
           className="display mt-2 max-w-2xl text-[2rem] leading-tight md:text-[2.7rem]"
           style={{ color: '#12406e' }}
         >
-          The Earth-loving human behind Let&rsquo;s Conserve.
+          {t('founder.title')}
         </h1>
       </section>
 
@@ -151,7 +153,7 @@ export default function Founder({ go }) {
               <source srcSet="/founder/tariq-lawal.webp" type="image/webp" />
               <img
                 src="/founder/tariq-lawal.jpg"
-                alt="Tariq Lawal laughing outdoors with a friend under tall trees, with a drawn picture of him taking a selfie beside him"
+                alt={t('founder.alt')}
                 width="1024"
                 height="572"
                 className="h-full w-full object-cover"
@@ -168,11 +170,7 @@ export default function Founder({ go }) {
         <div className="grid gap-4 md:grid-cols-2 md:items-start">
           <div className="rounded-[18px] border-[2px] border-[#12406e] bg-[#1d5fa8] p-4 md:p-5">
             <p className="text-[0.9375rem] leading-relaxed text-white">
-              Tariq Lawal is the Earth-loving human behind Let&rsquo;s Conserve. He grew up on Lagos
-              Island, a coastal area of Nigeria&rsquo;s commercial capital. At 17, he organized the
-              first-ever public demonstration for climate change in his community, bringing together
-              kids and teens. Ever since, he has been committed to mobilizing people to take action to
-              protect our natural world.
+              {t('founder.bio1')}
             </p>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
               However, he soon realized that taking action wasn&rsquo;t accessible to everyone. Efforts
@@ -181,19 +179,13 @@ export default function Founder({ go }) {
               with that, and it left him feeling restless.
             </p>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
-              Over the past two years, he has been relentlessly committed to addressing this gap. This
-              led him to start Let&rsquo;s Conserve, an effort to make taking eco-action accessible to
-              everyday people through technology, culture, and public engagement. He strongly believes
-              that conserving our only home will require the participation of all its inhabitants.
+              {t('founder.bio3')}
             </p>
           </div>
 
           <figure className="rounded-[18px] border-[2px] border-[#17603c] bg-[#eef9dc] p-4 md:p-5">
             <blockquote className="text-[0.9375rem] leading-relaxed text-green-deep">
-              He lives by this quote from Mary Oliver&rsquo;s <em>Wild Geese</em>: &ldquo;Whoever you
-              are, no matter how lonely, the world offers itself to your imagination, calls to you like
-              the wild geese, harsh &amp; exciting, over &amp; over announcing your place in the family
-              of things.&rdquo;
+              {t('founder.quote')}
             </blockquote>
           </figure>
         </div>
@@ -202,20 +194,19 @@ export default function Founder({ go }) {
       {/* The film sits below the bio: read who he is first, then watch. */}
       <section className="shell mt-5">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Something he keeps coming back to</Chapter>
+          <Chapter>{t('founder.film')}</Chapter>
         </div>
         <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[16px] border-[1.5px] border-line bg-chalk p-1.5">
           <VideoPlayer videoId="FW91v-Y7AEM" start={5} title="Welcome to Zootopia" />
         </div>
         <p className="mx-auto mt-3 max-w-[520px] text-[0.8125rem] leading-[1.7] text-slate md:mt-2 md:text-[0.75rem] md:leading-relaxed">
-          A whole city built on the idea that every kind of creature belongs in it. That is the
-          picture Let&rsquo;s Conserve keeps in mind.
+          {t('founder.filmNote')}
         </p>
       </section>
 
       <section className="shell mt-9 pb-7 md:mt-0">
         <div className="mb-3 border-b-[1.5px] border-line pb-3">
-          <Chapter>Read more about him</Chapter>
+          <Chapter>{t('founder.read')}</Chapter>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           {ARTICLES.map((a, i) => {
@@ -245,7 +236,7 @@ export default function Founder({ go }) {
                   className="mt-auto inline-flex items-center gap-1.5 pt-2 text-[0.75rem] font-bold"
                   style={{ color: tone.edge }}
                 >
-                  Learn more
+                  {t('founder.learnMore')}
                   <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
                 </span>
               </a>
@@ -270,10 +261,10 @@ export default function Founder({ go }) {
           <div className="relative flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3a63b8] px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-white">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#fdf1c6]" />
-              {COLLAB.eyebrow}
+              {t('founder.collabEyebrow')}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#8a3fb0] bg-[#f7e9ff] px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-[#4d1c69]">
-              Co-designer and builder
+              {t('founder.collabBadge')}
             </span>
           </div>
 
@@ -281,13 +272,13 @@ export default function Founder({ go }) {
             {COLLAB.name}
           </h2>
           <p className="relative mt-0.5 text-[0.75rem] font-bold" style={{ color: '#3b2870' }}>
-            {COLLAB.role}
+            {t('founder.collabRole')}
           </p>
 
           <div className="relative mt-2 grid gap-2 md:grid-cols-2">
             {COLLAB.body.map((para, i) => (
               <p key={i} className="text-[0.875rem] leading-relaxed" style={{ color: '#22303c' }}>
-                {para}
+                {t('founder.collabBody1')}
               </p>
             ))}
           </div>
@@ -318,19 +309,18 @@ export default function Founder({ go }) {
       <section className="shell pb-10">
         <div className="card-chalk flex flex-wrap items-center justify-between gap-3 p-5">
           <div className="min-w-0">
-            <Chapter tone="dark">Keep it going</Chapter>
+            <Chapter tone="dark">{t('founder.keepGoing')}</Chapter>
             <p className="mt-1 max-w-md text-[0.9375rem] text-leaf-3">
-              Let&rsquo;s Conserve is led by Tariq Lawal in collaboration with Abdulhaleem
-              Saheed-Yusuf and a growing circle of supporters.
+              {t('founder.keepGoingBody')}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Btn variant="leaf" onClick={() => go('support')}>
-              Support us
+              {t('founder.support')}
               <Icon name="arrow" className="h-4 w-4" strokeWidth={2.4} />
             </Btn>
             <Btn variant="ghostLight" onClick={() => go('home')}>
-              Back home
+              {t('founder.back')}
             </Btn>
           </div>
         </div>
