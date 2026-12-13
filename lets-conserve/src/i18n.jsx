@@ -10,6 +10,7 @@ import { WEATHER } from './i18n/ui/weather.js'
 import { DIARY } from './i18n/ui/diary.js'
 import { SF } from './i18n/ui/support-form.js'
 import { AI } from './i18n/ui/ai-news.js'
+import { NEWSX } from './i18n/ui/news-strings.js'
 import { de, it, nl, pl } from './i18n/ui/europe1.js'
 import * as EA from './i18n/ui/europe-asia.js'
 
@@ -881,7 +882,7 @@ const NEW = {
 Object.assign(BASE, NEW)
 
 export const STRINGS = Object.keys(BASE).reduce((acc, id) => {
-  const merged = { ...BASE[id], ...(ABOUT[id] || {}), ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}), ...(SF[id] || {}), ...(AI[id] || {}) }
+  const merged = { ...BASE[id], ...(ABOUT[id] || {}), ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}), ...(SF[id] || {}), ...(AI[id] || {}), ...(NEWSX[id] || {}) }
   if (id !== 'en') {
     for (const k of Object.keys(en)) if (!merged[k]) merged[k] = en[k]
   }
