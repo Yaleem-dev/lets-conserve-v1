@@ -13,6 +13,7 @@ import { AI } from './i18n/ui/ai-news.js'
 import { NEWSX } from './i18n/ui/news-strings.js'
 import { SUPP } from './i18n/ui/support.js'
 import { FLASH, FOUND } from './i18n/ui/flash-founder.js'
+import { FOUNDX } from './i18n/ui/founder-more.js'
 import { de, it, nl, pl } from './i18n/ui/europe1.js'
 import * as EA from './i18n/ui/europe-asia.js'
 
@@ -883,11 +884,16 @@ const NEW = {
 
 Object.assign(BASE, NEW)
 
+/* The English fallback must include the late packs, not just the inline `en`
+   object. Without this a locale that lacks founder.* prints the raw key. */
+const EN_ALL = { ...en, ...(ABOUT.en || {}), ...(EXTRAS.en || {}), ...(GAPS.en || {}),
+  ...(SHARING.en || {}), ...(WEATHER.en || {}), ...(DIARY.en || {}), ...(SF.en || {}),
+  ...(AI.en || {}), ...(NEWSX.en || {}), ...(SUPP.en || {}), ...(FLASH.en || {}),
+  ...(FOUND.en || {}), ...(FOUNDX.en || {}) }
+
 export const STRINGS = Object.keys(BASE).reduce((acc, id) => {
-  const merged = { ...BASE[id], ...(ABOUT[id] || {}), ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}), ...(SF[id] || {}), ...(AI[id] || {}), ...(NEWSX[id] || {}), ...(SUPP[id] || {}), ...(FLASH[id] || {}), ...(FOUND[id] || {}) }
-  if (id !== 'en') {
-    for (const k of Object.keys(en)) if (!merged[k]) merged[k] = en[k]
-  }
+  const merged = { ...BASE[id], ...(ABOUT[id] || {}), ...(EXTRAS[id] || {}), ...(GAPS[id] || {}), ...(SHARING[id] || {}), ...(WEATHER[id] || {}), ...(DIARY[id] || {}), ...(SF[id] || {}), ...(AI[id] || {}), ...(NEWSX[id] || {}), ...(SUPP[id] || {}), ...(FLASH[id] || {}), ...(FOUND[id] || {}), ...(FOUNDX[id] || {}) }
+  for (const k of Object.keys(EN_ALL)) if (!merged[k]) merged[k] = EN_ALL[k]
   acc[id] = merged
   return acc
 }, {})
@@ -921,7 +927,7 @@ export function useC() {
 export function makeT(lang) {
   const table = STRINGS[lang] || en
   return (key, vars) => {
-    let out = table[key] || en[key] || key
+    let out = table[key] || EN_ALL[key] || key
     if (vars) {
       for (const k of Object.keys(vars)) out = out.split(`{${k}}`).join(String(vars[k]))
     }

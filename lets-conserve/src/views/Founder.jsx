@@ -173,10 +173,7 @@ export default function Founder({ go }) {
               {t('founder.bio1')}
             </p>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
-              However, he soon realized that taking action wasn&rsquo;t accessible to everyone. Efforts
-              to engage people were often focused on educated audiences, while recommended strategies
-              sometimes overlooked the realities of those in the Global Majority. He wasn&rsquo;t okay
-              with that, and it left him feeling restless.
+              {t('founder.bio2')}
             </p>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-white">
               {t('founder.bio3')}
