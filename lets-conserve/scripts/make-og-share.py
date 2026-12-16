@@ -5,7 +5,7 @@ Left panel: mark, wordmark, gold rule, tagline, domain.
 Right panel: a hand-drawn figure holding an open map, over flat geometric hills.
 Type is Nimbus Sans (Helvetica metrics), embedded so the render cannot substitute.
 
-Run:  python3 scripts/make-og-share.py   ->  public/og-share-4.jpg
+Run:  python3 scripts/make-og-share.py   ->  public/og-share-5.jpg
 """
 from playwright.sync_api import sync_playwright
 import base64, pathlib, io
@@ -46,7 +46,7 @@ body{font-family:'HN','Helvetica Neue',Helvetica,Arial,sans-serif;
   <div class="dom">lets-conserve.guide</div>
 </div></body></html>"""
 
-# ── the scene: sun, layered hills, a figure reading a map ──────────────────
+# ── the scene: a small sun, rounded tree canopies, a figure reading a map ──
 ART = """
 <svg viewBox="0 0 560 630" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -57,15 +57,22 @@ ART = """
   </defs>
   <rect width="560" height="630" fill="url(#sky)"/>
 
-  <!-- sun -->
-  <circle cx="392" cy="118" r="88" fill="#f2a63c"/>
-  <circle cx="392" cy="118" r="118" fill="none" stroke="#f2a63c" stroke-opacity=".30" stroke-width="2.5"/>
-  <g stroke="#e0a63a" stroke-opacity=".42" stroke-width="2.2" stroke-linecap="round">
-    <path d="M392 6v-22"/><path d="M474 52l16-16"/><path d="M486 118h22"/><path d="M300 118h-22"/>
+  <!-- sun, kept small so the figure carries the frame -->
+  <circle cx="392" cy="120" r="48" fill="#f2a63c"/>
+  <circle cx="392" cy="120" r="68" fill="none" stroke="#f2a63c" stroke-opacity=".28" stroke-width="2"/>
+  <g transform="translate(392 120)" stroke="#e2ab52" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round">
+    <line x1="0" y1="-76" x2="0" y2="-88"/>
+    <line x1="54" y1="-54" x2="62" y2="-62"/>
+    <line x1="76" y1="0" x2="88" y2="0"/>
+    <line x1="54" y1="54" x2="62" y2="62"/>
+    <line x1="0" y1="76" x2="0" y2="88"/>
+    <line x1="-54" y1="54" x2="-62" y2="62"/>
+    <line x1="-76" y1="0" x2="-88" y2="0"/>
+    <line x1="-54" y1="-54" x2="-62" y2="-62"/>
   </g>
-  <g fill="#fdf7e0" opacity=".95"><circle cx="118" cy="86" r="8"/><circle cx="166" cy="52" r="4.5"/></g>
-  <g fill="none" stroke="#e2b978" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round">
-    <path d="M236 150q7-7 14 0t14 0"/><path d="M268 136q7-7 14 0t14 0"/>
+  <g fill="#fdf7e0" opacity=".95"><circle cx="118" cy="86" r="7"/><circle cx="162" cy="54" r="4"/></g>
+  <g fill="none" stroke="#e2b978" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round">
+    <path d="M240 168q7-7 14 0t14 0"/><path d="M272 154q7-7 14 0t14 0"/>
   </g>
 
   <!-- hills -->
@@ -74,10 +81,15 @@ ART = """
   <path d="M0 568 Q146 514 300 566 T560 554 V630 H0Z" fill="#2f7a4a"/>
   <path d="M0 604 Q160 566 314 604 T560 596 V630 H0Z" fill="#1d5c38"/>
 
-  <!-- trees -->
+  <!-- trees: round canopies on soft trunks, no sharp tips -->
+  <g stroke="#17492c" stroke-width="5" stroke-linecap="round">
+    <path d="M44 492v-28"/><path d="M120 500v-24"/><path d="M468 476v-28"/><path d="M518 496v-22"/>
+  </g>
   <g fill="#17492c">
-    <path d="M56 470 l17-126 17 126z"/><path d="M104 486 l13-94 13 94z"/>
-    <path d="M470 452 l16-116 16 116z"/><path d="M512 476 l11-80 11 80z"/>
+    <circle cx="44" cy="432" r="29"/><circle cx="22" cy="452" r="17"/><circle cx="66" cy="452" r="17"/>
+    <circle cx="120" cy="450" r="23"/><circle cx="102" cy="466" r="13"/><circle cx="138" cy="466" r="13"/>
+    <circle cx="468" cy="416" r="25"/><circle cx="448" cy="434" r="15"/><circle cx="488" cy="434" r="15"/>
+    <circle cx="518" cy="450" r="19"/><circle cx="502" cy="464" r="11"/><circle cx="534" cy="464" r="11"/>
   </g>
 
   <!-- a path leading off into the hills -->
@@ -99,16 +111,16 @@ ART = """
     <path d="M288 282v98" stroke="#c3b184" stroke-width="2" stroke-dasharray="5 5"/>
     <path d="M250 352c14-2 20-26 34-26s18 20 32 16" fill="none" stroke="#e0862f" stroke-width="3.5"
           stroke-linecap="round" stroke-dasharray="7 6"/>
-    <g stroke="#22543a" stroke-width="3" fill="none">
+    <g stroke="#22543a" stroke-width="3" fill="none" stroke-linecap="round">
       <path d="M256 306h14"/><path d="M256 318h9"/><path d="M306 306h16"/><path d="M306 318h10"/>
     </g>
     <circle cx="330" cy="340" r="7" fill="#b8452f" stroke="none"/>
   </g>
 
-  <!-- grass tufts in front -->
-  <g stroke="#1d5c38" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85">
-    <path d="M206 528v-16"/><path d="M214 528q4-14 12-18"/><path d="M198 528q-4-13-12-17"/>
-    <path d="M404 520v-14"/><path d="M412 520q4-12 11-16"/>
+  <!-- grass tufts in front, drawn as soft arcs -->
+  <g stroke="#1d5c38" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8">
+    <path d="M206 530q-1-10 1-17"/><path d="M214 530q4-12 12-16"/><path d="M198 530q-4-11-12-15"/>
+    <path d="M404 522q0-9 1-15"/><path d="M412 522q4-10 11-14"/>
   </g>
 </svg>"""
 
@@ -132,5 +144,5 @@ for q in (90,86,82,78):
     kb = len(buf.getvalue())/1024
     print(' q',q,round(kb),'KB')
     if kb <= 235:
-        (ROOT/'public/og-share-4.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-4.jpg', round(kb),'KB'); break
-print('final', Image.open(ROOT/'public/og-share-4.jpg').size)
+        (ROOT/'public/og-share-5.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-4.jpg', round(kb),'KB'); break
+print('final', Image.open(ROOT/'public/og-share-5.jpg').size)
