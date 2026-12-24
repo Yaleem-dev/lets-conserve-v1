@@ -5,7 +5,7 @@ Left panel: mark, wordmark, gold rule, tagline, domain.
 Right panel: a hand-drawn figure holding an open map, over flat geometric hills.
 Type is Nimbus Sans (Helvetica metrics), embedded so the render cannot substitute.
 
-Run:  python3 scripts/make-og-share.py   ->  public/og-share-6.jpg
+Run:  python3 scripts/make-og-share.py   ->  public/og-share-7.jpg
 """
 from playwright.sync_api import sync_playwright
 import base64, pathlib, io
@@ -42,7 +42,7 @@ body{font-family:'HN','Helvetica Neue',Helvetica,Arial,sans-serif;
   <div class="art">@@ART@@</div>
   <div class="mark"><img src="data:image/svg+xml;base64,@@LOGO@@" alt=""><div class="word">Let&#8217;s Conserve</div></div>
   <div class="rule"></div>
-  <div class="tag">Your personal guide<br/><b>for eco-action</b></div>
+  <div class="tag">Your personal guide<br/><b>for eco-action.</b></div>
   <div class="dom">lets-conserve.guide</div>
 </div></body></html>"""
 
@@ -81,15 +81,23 @@ ART = """
   <path d="M0 568 Q146 514 300 566 T560 554 V630 H0Z" fill="#2f7a4a"/>
   <path d="M0 604 Q160 566 314 604 T560 596 V630 H0Z" fill="#1d5c38"/>
 
-  <!-- trees: round canopies on soft trunks, no sharp tips -->
-  <g stroke="#17492c" stroke-width="5" stroke-linecap="round">
-    <path d="M44 492v-28"/><path d="M120 500v-24"/><path d="M468 476v-28"/><path d="M518 496v-22"/>
-  </g>
+  <!-- bushes: low, trunkless mounds of foliage resting on the grass -->
   <g fill="#17492c">
-    <circle cx="44" cy="432" r="29"/><circle cx="22" cy="452" r="17"/><circle cx="66" cy="452" r="17"/>
-    <circle cx="120" cy="450" r="23"/><circle cx="102" cy="466" r="13"/><circle cx="138" cy="466" r="13"/>
-    <circle cx="468" cy="416" r="25"/><circle cx="448" cy="434" r="15"/><circle cx="488" cy="434" r="15"/>
-    <circle cx="518" cy="450" r="19"/><circle cx="502" cy="464" r="11"/><circle cx="534" cy="464" r="11"/>
+    <circle cx="48" cy="468" r="26"/><circle cx="24" cy="472" r="20"/><circle cx="72" cy="472" r="20"/>
+    <circle cx="6" cy="483" r="14"/><circle cx="92" cy="483" r="14"/>
+    <circle cx="468" cy="462" r="24"/><circle cx="445" cy="466" r="19"/><circle cx="491" cy="466" r="19"/>
+    <circle cx="428" cy="477" r="13"/><circle cx="510" cy="477" r="13"/>
+  </g>
+  <g fill="#2b6f44">
+    <circle cx="108" cy="495" r="19"/><circle cx="89" cy="498" r="15"/><circle cx="127" cy="498" r="15"/>
+    <circle cx="74" cy="507" r="10"/>
+    <circle cx="522" cy="480" r="18"/><circle cx="504" cy="483" r="14"/><circle cx="540" cy="483" r="14"/>
+    <circle cx="490" cy="491" r="10"/><circle cx="554" cy="491" r="10"/>
+    <circle cx="392" cy="492" r="14"/><circle cx="378" cy="495" r="11"/><circle cx="406" cy="495" r="11"/>
+  </g>
+  <g fill="none" stroke="#8cc38a" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round">
+    <path d="M100 490q6-5 12 0"/><path d="M116 500q6-5 12 0"/>
+    <path d="M514 476q6-5 12 0"/><path d="M528 486q5-4 10 0"/>
   </g>
 
   <!-- a path leading off into the hills -->
@@ -144,5 +152,5 @@ for q in (90,86,82,78):
     kb = len(buf.getvalue())/1024
     print(' q',q,round(kb),'KB')
     if kb <= 235:
-        (ROOT/'public/og-share-6.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-6.jpg', round(kb),'KB'); break
-print('final', Image.open(ROOT/'public/og-share-6.jpg').size)
+        (ROOT/'public/og-share-7.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-7.jpg', round(kb),'KB'); break
+print('final', Image.open(ROOT/'public/og-share-7.jpg').size)
