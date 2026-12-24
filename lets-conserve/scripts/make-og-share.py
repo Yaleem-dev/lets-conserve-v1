@@ -5,7 +5,7 @@ Left panel: mark, wordmark, gold rule, tagline, domain.
 Right panel: a hand-drawn figure holding an open map, over flat geometric hills.
 Type is Nimbus Sans (Helvetica metrics), embedded so the render cannot substitute.
 
-Run:  python3 scripts/make-og-share.py   ->  public/og-share-5.jpg
+Run:  python3 scripts/make-og-share.py   ->  public/og-share-6.jpg
 """
 from playwright.sync_api import sync_playwright
 import base64, pathlib, io
@@ -96,9 +96,9 @@ ART = """
   <path d="M150 508 q54-16 108-6 t128-26" fill="none" stroke="#f7fbe8"
         stroke-opacity=".75" stroke-width="3" stroke-dasharray="10 11" stroke-linecap="round"/>
 
-  <!-- figure, standing on the second hill, map held up in the right hand -->
-  <g stroke="#1d4a31" stroke-width="10" stroke-linecap="round" fill="none">
-    <circle cx="176" cy="352" r="25" fill="#1d4a31" stroke="none"/>
+  <!-- figure, standing on the second hill, map held up in the right hand; blue = the logo ring -->
+  <g stroke="#1d5fa8" stroke-width="10" stroke-linecap="round" fill="none">
+    <circle cx="176" cy="352" r="25" fill="#1d5fa8" stroke="none"/>
     <path d="M176 380v78"/>
     <path d="M176 458l-26 50"/><path d="M176 458l28 48"/>
     <path d="M176 402l-34 34"/>
@@ -144,5 +144,5 @@ for q in (90,86,82,78):
     kb = len(buf.getvalue())/1024
     print(' q',q,round(kb),'KB')
     if kb <= 235:
-        (ROOT/'public/og-share-5.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-4.jpg', round(kb),'KB'); break
-print('final', Image.open(ROOT/'public/og-share-5.jpg').size)
+        (ROOT/'public/og-share-6.jpg').write_bytes(buf.getvalue()); print(' wrote og-share-6.jpg', round(kb),'KB'); break
+print('final', Image.open(ROOT/'public/og-share-6.jpg').size)
