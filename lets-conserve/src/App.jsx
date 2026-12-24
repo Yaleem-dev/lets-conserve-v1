@@ -340,7 +340,8 @@ function AppInner() {
                 <Icon name="external" className="h-3 w-3" strokeWidth={2.4} />
               </a>
               <a
-                href="mailto:team-tariqlawal@proton.me"
+                {...linkProps('support')}
+                data-support-link
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-paper/25 px-3.5 py-1.5 text-[0.75rem] font-bold text-paper/90 transition-colors hover:border-leaf hover:bg-leaf hover:text-ink"
               >
                 {tr('footer.support')}
